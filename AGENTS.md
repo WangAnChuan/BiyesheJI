@@ -4,8 +4,9 @@
 
 1. **读 [README.md](README.md)**：了解仓库结构与当前已完成模块。
 2. **读 [docs/01_datasets/02_dataset_deep_audit.md](docs/01_datasets/02_dataset_deep_audit.md)**：获取 2016 与 2023 两个数据集的**全部实测硬事实**（不要重复猜或依赖二手描述）。
-3. **读 [docs/03_experiments/PROGRESS_AND_FINDINGS.md](docs/03_experiments/PROGRESS_AND_FINDINGS.md)**：获取基线审计（7 个历史 Bug 修复）、无泄漏基线套件（`1,752/1,752`）与 Thermal-Mamba V4 SCI 套件（`280/280`）的全部实测指标、诚实评估与下一步计划。
-4. **读 `logs/` 下的问答日志**：[2026-12-20_dataset_analysis_qa.md](logs/2026-12-20_dataset_analysis_qa.md)（数据集专题）与 [2026-12-21_baselines_and_v4_qa.md](logs/2026-12-21_baselines_and_v4_qa.md)（基线与 V4 改进专题），了解用户目标（SCI Q1 期刊，本科毕设为阶段性目标）与历史提问脉络。
+3. **读 [docs/02_proposal/01_开题报告_系统直填与答辩讲稿.md](docs/02_proposal/01_开题报告_系统直填与答辩讲稿.md)**：获取教务系统正式锁定的毕业论文题目、五章论文大纲及学院硬性格式/时间节点要求。
+4. **读 [docs/03_experiments/PROGRESS_AND_FINDINGS.md](docs/03_experiments/PROGRESS_AND_FINDINGS.md)**：获取基线审计（7 个历史 Bug 修复）、无泄漏基线套件（`1,752/1,752`）与 Thermal-Mamba V4 SCI 套件（`280/280`）的全部实测指标、诚实评估与下一步计划。
+5. **读 `logs/` 下的三份问答日志**：[2026-12-20_dataset_analysis_qa.md](logs/2026-12-20_dataset_analysis_qa.md)（数据集专题）、[2026-12-21_baselines_and_v4_qa.md](logs/2026-12-21_baselines_and_v4_qa.md)（基线与 V4 改进专题）与 [2026-12-21_advisor_proposal_defense_qa.md](logs/2026-12-21_advisor_proposal_defense_qa.md)（导师把关与开题答辩专题）。
 
 ## 必须遵守的硬事实（已核实，勿写错）
 
@@ -21,6 +22,12 @@
   - `1,561 / 1,564` 帧含精确 `0.0 °C` 掉零像素（`Pore L≥12` 中位 `37.0` 个 vs `Neg L≥12` `25.0` 个），高频集中在固定竖列（如 `col=21`）。
   - 背景存在 `3.53×` 纵向固定模式条纹噪声。
   - `Frame 216`（Layer 8，`MP Area=7274`）是全画幅测温上漂异常帧；`Frame 1001`（Layer 37 末）是 `Tmax=2107 °C` 极端高温帧；`Frames 1000, 1030, 1070, 1177, 1178` 的 `MP Area=0` 是因为未超过约 `1640 °C` 阈值。
+
+## 本科毕设官方锁定信息与学院硬红线（一票否决项，后续写论文必守）
+
+- **正式锁定题目**：`基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究`（指导教师：`马梦楠`｜应用研究型｜非立项｜主模型锁定：`Thermal-Mamba`）。
+- **参考文献硬性红线**：**中文文献不少于 10 条、外文文献不少于 2 条，且全部文献发表年限不得早于 2021 年**；英文文献用半角标点，中文文献用全角标点（依新大《附件 2》）。
+- **工作进度与关键节点**：`2026-12-22 23:59:59` 前完成学院系统（`biyesheji.top`）开题填报与导师审核；`2026-12-31` 前完成开题答辩（自述 ≤5 分钟，去 AI 模板化白底学术 PPT，按开题报告顺序涵盖 6 大检查点）；`1 月前`做好分析设计，`3 月前`项目完成 80%（`3.22–3.26` 中期检查），`5 月初`实现项目完成 100% 且毕业论文撰写完成 100%（`4.23–4.30` 查重，`5.7–5.16` 答辩）。
 
 ## 协作与提交约定
 

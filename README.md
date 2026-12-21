@@ -1,6 +1,6 @@
 # BiyesheJI — 毕业设计知识库与多智能体进度同步仓
 
-本仓库用于集中沉淀本科毕业设计（**Ti–6Al–4V LENS 增材制造熔池热像孔隙缺陷分析与评估**）的资料、实测数据分析、图表、阶段性结论与问答记录，方便在不同智能体、不同对话之间共享统一上下文、持续跟进进度。
+本仓库用于集中沉淀本科毕业设计（教务系统正式锁定题目：**《基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究》**，指导教师：**马梦楠**，应用研究型 / 非立项）的资料、实测数据分析、实验套件、开题/答辩交付材料与问答记录，方便在不同智能体、不同对话之间共享统一上下文、持续跟进进度。
 
 > **安全约定**：严禁在本仓库提交任何服务器密码、SSH 私钥、API Token 或大体积原始数据集压缩包（原始数据集存放于远程服务器 `/root/autodl-tmp/Ti6Al4V_LENS_datasets/`）。
 
@@ -22,14 +22,25 @@ BiyesheJI/
 │   │       ├── 02_raw_vs_cropped_and_noise.png
 │   │       ├── 03_ir_wall_growth_and_heat.png
 │   │       └── 04_dataset_overview_and_porosity.png
+│   ├── 02_proposal/                           # 导师把关、开题报告系统直填稿、Word 正式版与 9 页学术答辩 PPT
+│   │   ├── 01_开题报告_系统直填与答辩讲稿.md    # biyesheji.top 五框合规直填文本（17篇2021+文献）+ 逐页计时讲稿
+│   │   ├── 02_服务器工作梳理_Thermal_Mamba.md   # 服务器 13 目录分级盘点与 Thermal-Mamba 主模型规范架构
+│   │   ├── 03_AUDIT_REPORT.md                 # 历史实验数据泄漏、重复孔径与容量公平性审查报告
+│   │   ├── 04_run_thermal_mamba_clean.py      # Thermal-Mamba 清洁无泄漏评估规范源码
+│   │   ├── 开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.doc
+│   │   ├── 开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pdf
+│   │   ├── 开题答辩PPT_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pptx
+│   │   ├── figures/                           # 开题答辩 3 张 300 DPI 服务器实测配图
+│   │   └── school_templates/                  # 新疆大学 2027 届论文范例（附件2）、开题模板（附件5）、流程（附件8）
 │   └── 03_experiments/
 │       ├── PROGRESS_AND_FINDINGS.md           # 实验总控：7 个历史 Bug 审计、1,752 基线与 280 V4 实测结论、下一步路线
 │       ├── SCI_Research_Plan_and_GPU_Design.md# SCI Q1 文献调研、误差解剖、V4 架构设计与验收标准
 │       ├── baselines_clean_20261220/          # 无泄漏基线套件（46 配置，1,752/1,752 零报错）脚本与汇总表
 │       └── tm_v4_sci_20261221/                # Thermal-Mamba V4 SCI 套件（280/280 零报错）消融、多 seed 与推理延迟
 └── logs/
-    ├── 2026-12-20_dataset_analysis_qa.md      # 数据集分析专题对话的完整提问与结论归档（已脱敏）
-    └── 2026-12-21_baselines_and_v4_qa.md      # 基线审计与 Thermal-Mamba V4 改进专题的完整提问与决策归档（已脱敏）
+    ├── 2026-12-20_dataset_analysis_qa.md          # 数据集分析专题对话的完整提问与结论归档（已脱敏）
+    ├── 2026-12-21_baselines_and_v4_qa.md          # 基线审计与 Thermal-Mamba V4 改进专题的完整提问与决策归档（已脱敏）
+    └── 2026-12-21_advisor_proposal_defense_qa.md  # 导师视角全局收口、学院开题新规对齐与开题/PPT定稿问答归档（已脱敏）
 ```
 
 ---
@@ -49,6 +60,15 @@ BiyesheJI/
 
 ---
 
+### 02 · 导师视角把关、开题报告与开题答辩全套材料（已按学院新规完成合规交付）
+- **学院系统直填稿 & 逐页计时讲稿**：[docs/02_proposal/01_开题报告_系统直填与答辩讲稿.md](docs/02_proposal/01_开题报告_系统直填与答辩讲稿.md)（严格满足 **11 篇中文 + 6 篇外文且全部 ≥ 2021 年**，显式包含 **1 月前做好分析设计、3 月前完成 80%、5 月初项目 100% 且论文撰写 100%**）
+- **新大官方模板 Word / PDF 版开题报告**：[docs/02_proposal/开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.doc](docs/02_proposal/开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.doc)、[docs/02_proposal/开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pdf](docs/02_proposal/开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pdf)
+- **9 页纯工科学术风（去 AI 模板化）开题答辩 PPT**：[docs/02_proposal/开题答辩PPT_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pptx](docs/02_proposal/开题答辩PPT_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pptx)（按开题报告顺序完整覆盖 6 大检查点、文献理论支撑、逾 `1,900+` 次训练的量化工作量与三大创新点，自述约 3 分 45 秒）
+- **服务器全局工作盘点与历史审计**：[docs/02_proposal/02_服务器工作梳理_Thermal_Mamba.md](docs/02_proposal/02_服务器工作梳理_Thermal_Mamba.md)、[docs/02_proposal/03_AUDIT_REPORT.md](docs/02_proposal/03_AUDIT_REPORT.md)
+- **对话问答归档**：[logs/2026-12-21_advisor_proposal_defense_qa.md](logs/2026-12-21_advisor_proposal_defense_qa.md)
+
+---
+
 ### 03 · 基线模型审计与 Thermal-Mamba V4 SCI 实验套件（已完成首轮全量 GPU 实验）
 - **实验总控与核实结论**：[docs/03_experiments/PROGRESS_AND_FINDINGS.md](docs/03_experiments/PROGRESS_AND_FINDINGS.md)
 - **SCI 文献调研与 V4 方案设计**：[docs/03_experiments/SCI_Research_Plan_and_GPU_Design.md](docs/03_experiments/SCI_Research_Plan_and_GPU_Design.md)
@@ -57,6 +77,6 @@ BiyesheJI/
 - **对话问答归档（25 条提问全记录）**：[logs/2026-12-21_baselines_and_v4_qa.md](logs/2026-12-21_baselines_and_v4_qa.md)
 
 ## 后续建议补充目录（按进度扩展）
-- `docs/02_proposal/` — 开题报告、文献综述、选题与答辩材料
 - `docs/03_experiments/` — 合并 3-seed 显著性检验、V4 `S4b` 误差诊断与 SCI 论文图表
+- `docs/04_thesis_draft/` — 毕业论文五章正文撰写、物理归因可视化与查重定稿（目标：5 月初论文撰写完成 100%）
 - `logs/` — 按日期归档后续各智能体对话的关键提问与决策记录
