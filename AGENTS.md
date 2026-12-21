@@ -4,7 +4,8 @@
 
 1. **读 [README.md](README.md)**：了解仓库结构与当前已完成模块。
 2. **读 [docs/01_datasets/02_dataset_deep_audit.md](docs/01_datasets/02_dataset_deep_audit.md)**：获取 2016 与 2023 两个数据集的**全部实测硬事实**（不要重复猜或依赖二手描述）。
-3. **读 [logs/2026-12-20_dataset_analysis_qa.md](logs/2026-12-20_dataset_analysis_qa.md)**：了解用户目前的知识背景（零基础入门阶段，偏好直观、大白话、先看数据事实）与历史提问脉络。
+3. **读 [docs/03_experiments/PROGRESS_AND_FINDINGS.md](docs/03_experiments/PROGRESS_AND_FINDINGS.md)**：获取基线审计（7 个历史 Bug 修复）、无泄漏基线套件（`1,752/1,752`）与 Thermal-Mamba V4 SCI 套件（`280/280`）的全部实测指标、诚实评估与下一步计划。
+4. **读 `logs/` 下的问答日志**：[2026-12-20_dataset_analysis_qa.md](logs/2026-12-20_dataset_analysis_qa.md)（数据集专题）与 [2026-12-21_baselines_and_v4_qa.md](logs/2026-12-21_baselines_and_v4_qa.md)（基线与 V4 改进专题），了解用户目标（SCI Q1 期刊，本科毕设为阶段性目标）与历史提问脉络。
 
 ## 必须遵守的硬事实（已核实，勿写错）
 

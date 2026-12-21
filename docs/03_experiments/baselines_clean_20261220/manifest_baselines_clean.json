@@ -1,0 +1,829 @@
+{
+  "suite": "baselines_clean_20261220",
+  "nframes": 1564,
+  "positive_frames": 71,
+  "unique_positive_diameters": 54,
+  "independent_pore_ids": "not present; distinct sizes are NOT independent pore IDs",
+  "negative_nonzero_sizes_after_cleanup": 0,
+  "ir_matching": "strictly causal (future_count=0, fallback_future=0, max_lag=-0.076s)",
+  "overlap_free_protocols": "S3b/S4b drop test positive diameters from BOTH train AND val",
+  "scaling": "fit_apply_scaler(train_idx only, constant-safe, clipped [-6,6])",
+  "thresholding": "validation-only PR-F1 optimal threshold in [0.05, 0.95]",
+  "checkpoint_selection": "validation-only every epoch: val_AP - 25.0 * val_PosMAE",
+  "tta": false,
+  "epochs": 35,
+  "determinism": "seed_all + cudnn.deterministic=True + cudnn.benchmark=False",
+  "versions": {
+    "python": "3.10.8",
+    "torch": "2.1.2+cu118",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "mamba_ssm": "1.2.0.post1",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "source_sha256": {
+    "run_clean_baselines.py": "b2fb6fdbc3e2ac9159c83e22a9e50b23b43413f548c38acb55855b29b78ac1fe",
+    "summarize_baselines.py": "a3bfbd78375398fee089cd7cab4e5fc2ac1af78e4cfb326303ae54c9032fa79c"
+  },
+  "models": [
+    {
+      "name": "tab_lr_3d",
+      "kind": "tabular",
+      "family": "lr",
+      "phys_key": "3d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_rf_3d",
+      "kind": "tabular",
+      "family": "rf",
+      "phys_key": "3d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_hgb_3d",
+      "kind": "tabular",
+      "family": "hgb",
+      "phys_key": "3d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_xgb_3d",
+      "kind": "tabular",
+      "family": "xgb",
+      "phys_key": "3d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_lgb_3d",
+      "kind": "tabular",
+      "family": "lgb",
+      "phys_key": "3d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_cat_3d",
+      "kind": "tabular",
+      "family": "cat",
+      "phys_key": "3d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_lr_19d",
+      "kind": "tabular",
+      "family": "lr",
+      "phys_key": "19d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_rf_19d",
+      "kind": "tabular",
+      "family": "rf",
+      "phys_key": "19d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_hgb_19d",
+      "kind": "tabular",
+      "family": "hgb",
+      "phys_key": "19d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_xgb_19d",
+      "kind": "tabular",
+      "family": "xgb",
+      "phys_key": "19d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_lgb_19d",
+      "kind": "tabular",
+      "family": "lgb",
+      "phys_key": "19d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_cat_19d",
+      "kind": "tabular",
+      "family": "cat",
+      "phys_key": "19d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_lr_27d",
+      "kind": "tabular",
+      "family": "lr",
+      "phys_key": "27d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_rf_27d",
+      "kind": "tabular",
+      "family": "rf",
+      "phys_key": "27d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_hgb_27d",
+      "kind": "tabular",
+      "family": "hgb",
+      "phys_key": "27d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_xgb_27d",
+      "kind": "tabular",
+      "family": "xgb",
+      "phys_key": "27d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_lgb_27d",
+      "kind": "tabular",
+      "family": "lgb",
+      "phys_key": "27d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_cat_27d",
+      "kind": "tabular",
+      "family": "cat",
+      "phys_key": "27d",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_lr_bala16",
+      "kind": "tabular",
+      "family": "lr",
+      "phys_key": "bala16",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_rf_bala16",
+      "kind": "tabular",
+      "family": "rf",
+      "phys_key": "bala16",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_hgb_bala16",
+      "kind": "tabular",
+      "family": "hgb",
+      "phys_key": "bala16",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_xgb_bala16",
+      "kind": "tabular",
+      "family": "xgb",
+      "phys_key": "bala16",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_lgb_bala16",
+      "kind": "tabular",
+      "family": "lgb",
+      "phys_key": "bala16",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "tab_cat_bala16",
+      "kind": "tabular",
+      "family": "cat",
+      "phys_key": "bala16",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "jim_cat_jim18",
+      "kind": "tabular",
+      "family": "cat",
+      "phys_key": "jim18",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2",
+        "S1"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "jim_xgb_jim18",
+      "kind": "tabular",
+      "family": "xgb",
+      "phys_key": "jim18",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2",
+        "S1"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "jim_lgb_jim18",
+      "kind": "tabular",
+      "family": "lgb",
+      "phys_key": "jim18",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2",
+        "S1"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "jim_rf_jim18",
+      "kind": "tabular",
+      "family": "rf",
+      "phys_key": "jim18",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2",
+        "S1"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "jim_lr_jim18",
+      "kind": "tabular",
+      "family": "lr",
+      "phys_key": "jim18",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2",
+        "S1"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "jim_cat_jim21",
+      "kind": "tabular",
+      "family": "cat",
+      "phys_key": "jim21",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2",
+        "S1"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "jim_xgb_jim21",
+      "kind": "tabular",
+      "family": "xgb",
+      "phys_key": "jim21",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2",
+        "S1"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "jim_lgb_jim21",
+      "kind": "tabular",
+      "family": "lgb",
+      "phys_key": "jim21",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2",
+        "S1"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "jim_rf_jim21",
+      "kind": "tabular",
+      "family": "rf",
+      "phys_key": "jim21",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2",
+        "S1"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "jim_lr_jim21",
+      "kind": "tabular",
+      "family": "lr",
+      "phys_key": "jim21",
+      "img_key": null,
+      "model_kw": {},
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2",
+        "S1"
+      ],
+      "phase": 1
+    },
+    {
+      "name": "dl_pyronet2d_3ch_27d",
+      "kind": "deep",
+      "family": null,
+      "phys_key": "27d",
+      "img_key": "3ch",
+      "model_kw": {
+        "in_channels": 3,
+        "phys_dim": 27,
+        "head_kind": "bounded"
+      },
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 2
+    },
+    {
+      "name": "dl_analyserpyropp_3ch_27d",
+      "kind": "deep",
+      "family": null,
+      "phys_key": "27d",
+      "img_key": "3ch",
+      "model_kw": {
+        "in_channels": 3,
+        "phys_dim": 27,
+        "head_kind": "bounded"
+      },
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 2
+    },
+    {
+      "name": "dl_res_rcnn_3ch_imgonly",
+      "kind": "deep",
+      "family": null,
+      "phys_key": "27d",
+      "img_key": "3ch",
+      "model_kw": {
+        "in_channels": 3,
+        "phys_dim": 0,
+        "head_kind": "bounded"
+      },
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 2
+    },
+    {
+      "name": "dl_cnn_bilstm_3ch_27d",
+      "kind": "deep",
+      "family": null,
+      "phys_key": "27d",
+      "img_key": "3ch",
+      "model_kw": {
+        "in_channels": 3,
+        "phys_dim": 27,
+        "head_kind": "bounded"
+      },
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 2
+    },
+    {
+      "name": "dl_resnet18_3ch_27d",
+      "kind": "deep",
+      "family": null,
+      "phys_key": "27d",
+      "img_key": "3ch",
+      "model_kw": {
+        "in_channels": 3,
+        "phys_dim": 27,
+        "head_kind": "bounded"
+      },
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 2
+    },
+    {
+      "name": "dl_mfn_mamba_3ch_27d",
+      "kind": "deep",
+      "family": null,
+      "phys_key": "27d",
+      "img_key": "3ch",
+      "model_kw": {
+        "in_channels": 3,
+        "phys_dim": 27,
+        "head_kind": "bounded"
+      },
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 2
+    },
+    {
+      "name": "dl_tm_v3_bounded_3ch_27d",
+      "kind": "deep",
+      "family": null,
+      "phys_key": "27d",
+      "img_key": "3ch",
+      "model_kw": {
+        "in_channels": 3,
+        "phys_dim": 27,
+        "head_kind": "bounded"
+      },
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 2
+    },
+    {
+      "name": "ctrl_pyronet2d_3ch_27d_relu",
+      "kind": "deep",
+      "family": null,
+      "phys_key": "27d",
+      "img_key": "3ch",
+      "model_kw": {
+        "in_channels": 3,
+        "phys_dim": 27,
+        "head_kind": "relu"
+      },
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 3
+    },
+    {
+      "name": "ctrl_analyserpyropp_3ch_27d_relu",
+      "kind": "deep",
+      "family": null,
+      "phys_key": "27d",
+      "img_key": "3ch",
+      "model_kw": {
+        "in_channels": 3,
+        "phys_dim": 27,
+        "head_kind": "relu"
+      },
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 3
+    },
+    {
+      "name": "ctrl_analyserpyropp_3ch_19d",
+      "kind": "deep",
+      "family": null,
+      "phys_key": "19d",
+      "img_key": "3ch",
+      "model_kw": {
+        "in_channels": 3,
+        "phys_dim": 19,
+        "head_kind": "bounded"
+      },
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 3
+    },
+    {
+      "name": "ctrl_tm_v3_bounded_3ch_19d",
+      "kind": "deep",
+      "family": null,
+      "phys_key": "19d",
+      "img_key": "3ch",
+      "model_kw": {
+        "in_channels": 3,
+        "phys_dim": 19,
+        "head_kind": "bounded"
+      },
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 3
+    },
+    {
+      "name": "ctrl_pyronet2d_1ch_3d",
+      "kind": "deep",
+      "family": null,
+      "phys_key": "3d",
+      "img_key": "1ch",
+      "model_kw": {
+        "in_channels": 1,
+        "phys_dim": 3,
+        "head_kind": "bounded"
+      },
+      "protocols": [
+        "S3",
+        "S4",
+        "S3b",
+        "S4b",
+        "S2"
+      ],
+      "phase": 3
+    }
+  ]
+}

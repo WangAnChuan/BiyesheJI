@@ -1,0 +1,16 @@
+{
+  "suite": "tm_v4_sci_20261221",
+  "nframes": 1564,
+  "positive_frames": 71,
+  "unique_positive_diameters": 54,
+  "epochs": 35,
+  "tta": false,
+  "thresholding": "validation-only logit Margin-Midpoint (also logs raw PR threshold)",
+  "torch": "2.1.2+cu118",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "source_sha256": {
+    "recalibrate_all_baselines_fair.py": "76bb6b23ab39ae512330061ff41433153847898a549aa8815db0aa677bac3a20",
+    "run_tm_v4_sci_suite.py": "0e20cc10f8d809f86efe9db866ef6918276ce7cbcf2606d279fd7ba84362919d",
+    "summarize_tm_v4.py": "cdbf15662929c2c06f64a957ba7e3d1a012f990b8a4db4fd2819f2bf86ffca0b"
+  }
+}

@@ -1,0 +1,24 @@
+# Conversation Q&A & Decision Log
+
+> Chronological record of all user questions, requests, and key conclusions from the Baseline & Thermal-Mamba V4 analysis session (2026-12-20 to 2026-12-21).  
+> *Note: Server passwords and sensitive credentials have been redacted (`<REDACTED>`).*
+
+| # | User Request / Question | Key Findings, Actions Taken & Decisions |
+| :-: | :--- | :--- |
+| 1 | 这个对话专门用来分析毕设所需的基线模型，需要详细进行分析；连接服务器获取基线模型的指标 (`ssh -p 36551 root@connect.nmb2.seetacloud.com`, `<REDACTED>`) | Connected to SeetaCloud RTX 3090 server; inventoried all historical and active baseline directories (`paperspine_pilot_20261215`, `hurdle_revision_20261216`, `hurdle_revision2_20261220`, `thermal_mamba_clean_20261220`). |
+| 2–3 | 把基线模型的实验代码都看看，检查是否有错误 | Audited 10 scripts line-by-line; uncovered 7 critical bugs (in-sample leak mislabeled as 5-fold CV, wrong ±45° diagonal center, test-set oracle threshold & global z-score leak, Frame 44 label noise, SMOTE + `scale_pos_weight` double-weighting, unique diameter count 55 vs 54, and `S3b/S4b` overlap left in `val`). |
+| 4 | 把现在的任务停止，然后全力跑修复后的基线，一定要保证：基线实验可复现，可以写入论文的标准 | Stopped legacy `run_revision2.py` (preserving its 227/370 completed JSONs untouched); built & launched leak-free `baselines_clean_20261220` (`46` configs, `1,752` runs, train-only scaling, val-only checkpoint/threshold, `tta=False`). |
+| 5–6 | 预计要多久 / 现在情况如何 | Monitored GPU progress (`1,752` runs, ~4.5 hours total, zero errors). |
+| 7 | 这些基线都是什么模型？ | Documented all 46 configs: Phase 1 (34 tabular Hurdle models: LR/RF/HGB/XGB/LGB/CatBoost × `{3d, 19d, 27d, bala16}` + clean `jim18/jim21`), Phase 2 (7 fair deep models: `PyroNet-2D`, `AnalyserPyro++`, `Res-RCNN`, `CNN-BiLSTM`, `ResNet-18`, `MFN-Mamba`, `Thermal-Mamba V3`), Phase 3 (5 scientific controls). |
+| 8 | 全部跑完了吗 | Checked progress; confirmed all `1,752 / 1,752` runs completed cleanly in `16,367.6s` with **zero errors**, and backed up summaries to `baselines_clean_20261220/`. |
+| 9 | 使用的是2023年的数据集吗 | Verified `0.0` max pixel difference between `Pyro.npy[:, 146:346, 371:572]` and 2023 Ti-6Al-4V LENS CSVs (`1,564` frames, `60` layers, `71` positive frames, `54` unique positive diameters); `27d` adds 8D strictly causal off-axis IR from the same build (`future_count=0`). |
+| 10 | 数据集是如何划分的 | Documented all 5 protocols (`S3` 10-fold contiguous 6-layer block CV, `S3b` zero-diameter-overlap `S3`, `S4` forward-expanding `B5..B10`, `S4b` zero-diameter-overlap `S4`, `S2` within-layer 5-fold random CV) and verified `split_audit_baselines.csv`. |
+| 11–14 | 现在跑完了吗 / 无卡模式连接测试 | Confirmed clean baseline completion and reconnected after user toggled GPU/no-GPU mode. |
+| 15 | 我的模型Thermal-Mamba有优势吗？ | Honest analysis: `TM-V3` ranked **#1 in PosMAE across ALL 5 protocols** (`S4b`: `67.5 µm`, 53% lower than #2 `CNN-BiLSTM 143.6 µm`) and #1 in `S4b PoolAP (84.5%)`; diagnosed why raw `S4 F1` (`0.480 -> 0.8571` with fixed th=0.5) and `S3 PoolAP` (`61.8% -> 78.6%` with val-only logit centering) were artificially depressed. |
+| 16 | 能否再继续改进一下呢 | Proposed targeted, evidence-driven improvements (midpoint threshold calibration, Mean+Max pooling, asymmetric task routing for IR vs coax, bimodal mixture regression head, orthogonality regularization). |
+| 17 | 规划任务：1. 广泛阅读文献看顶刊顶会如何证明模型优势；2. 基于现有数据深入推理反思；3. 设计好GPU实验，完成后开GPU训练（等我确定后开始） | Formulated 5-stage SCI mentorship plan and awaited user confirmation of target venue. |
+| 18 | SCI期刊，毕业论文只是我们的阶段性目标 | Locked SCI Q1 journal rigor; completed Stage 1 (AM/DED + NeurIPS/ICLR/CVPR literature survey), Stage 2 (`recalibrate_all_baselines_fair.py` failure anatomy), Stage 3–4 (`SCI_Research_Plan_and_GPU_Design.md`, `run_tm_v4_sci_suite.py`, `summarize_tm_v4.py`). |
+| 19 | 已经开启GPU | Passed 4/4 smoke test (`22.1s`), ran RTX 3090 hardware efficiency profiling for all 8 models, and launched the full 280-run `tm_v4_sci_20261221` suite (`v4a/v4b/v4c/v4d` ablations + multi-seed `v4c` vs `CNN-BiLSTM` & `PyroNet-2D`). |
+| 20 | 现在告诉我其他论文都是如何证明自己模型的优势的，从哪些方面 | Synthesized top-venue (*AM*, *JIM*, *KBS*, *NeurIPS*, *ICLR*, *CVPR*) evidence pillars: multi-protocol generalization, ablation ladders, multi-seed statistical significance, calibration/threshold analysis, modality-contribution & physical interpretability, failure anatomy, and hardware real-time deployment margin. |
+| 21–24 | 现在情况如何 / 现在跑完了吗（多次进度跟踪） | Tracked progress from `75/280` -> `140/280` -> `218/280` -> **`280/280 DONE (18:45, 0 errors)`**; reported interim and final metrics transparently (including `S3/S3b` -50% PosMAE wins and `S4b` Step-5 trade-off). |
+| 25 | 将以上内容放入一个Github仓库，便于持续跟进，包括我的提问？仓库：`https://github.com/WangAnChuan/BiyesheJI` | Downloaded all final V4 SCI summaries & scripts to `tm_v4_sci_20261221/`, created `.gitignore`, `README.md`, `docs/PROGRESS_AND_FINDINGS.md`, and `docs/CONVERSATION_QA_LOG.md` (with credentials redacted), and pushed the entire structured workspace to `WangAnChuan/BiyesheJI`. |

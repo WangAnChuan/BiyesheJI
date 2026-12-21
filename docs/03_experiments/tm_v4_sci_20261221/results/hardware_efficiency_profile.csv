@@ -1,0 +1,9 @@
+model,params_m,latency_b1_ms,fps_b32,lens_realtime_margin_x
+PyroNet-2D (3ch+27D),0.4316,1.31,7003.2,114.5
+AnalyserPyro++ (3ch+27D),0.4396,1.425,6987.5,105.2
+Res-RCNN (3ch img-only),2.4241,2.028,3194.4,74.0
+CNN-BiLSTM (3ch+27D),0.118,1.42,22354.3,105.6
+ResNet-18 (3ch+27D),11.2564,2.809,5461.4,53.4
+MFN-Mamba (3ch+27D),0.0978,1.913,16599.6,78.4
+Thermal-Mamba V3 (3ch+27D),0.4328,5.764,5527.9,26.0
+Thermal-Mamba V4c (Proposed),0.4546,6.877,4743.8,21.8

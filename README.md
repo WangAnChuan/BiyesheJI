@@ -14,16 +14,22 @@ BiyesheJI/
 ├── AGENTS.md                                  # 给后续所有智能体看的上下文索引与约定
 ├── .gitignore                                 # 忽略临时文件、大体积原始数据与密钥
 ├── docs/
-│   └── 01_datasets/
-│       ├── 01_dataset_overview_beginner.md    # 小白入门版：物理背景、结构关系、字段字典、色带与看图导读
-│       ├── 02_dataset_deep_audit.md           # 深度体检版：全量 1,564 帧像素审计、反向核验、重复孔径与跨模态漂移
-│       └── figures/                           # 从服务器真实数据生成的高清可视化图包
-│           ├── 01_pyrometer_frame_gallery.png
-│           ├── 02_raw_vs_cropped_and_noise.png
-│           ├── 03_ir_wall_growth_and_heat.png
-│           └── 04_dataset_overview_and_porosity.png
+│   ├── 01_datasets/
+│   │   ├── 01_dataset_overview_beginner.md    # 小白入门版：物理背景、结构关系、字段字典、色带与看图导读
+│   │   ├── 02_dataset_deep_audit.md           # 深度体检版：全量 1,564 帧像素审计、反向核验、重复孔径与跨模态漂移
+│   │   └── figures/                           # 从服务器真实数据生成的高清可视化图包
+│   │       ├── 01_pyrometer_frame_gallery.png
+│   │       ├── 02_raw_vs_cropped_and_noise.png
+│   │       ├── 03_ir_wall_growth_and_heat.png
+│   │       └── 04_dataset_overview_and_porosity.png
+│   └── 03_experiments/
+│       ├── PROGRESS_AND_FINDINGS.md           # 实验总控：7 个历史 Bug 审计、1,752 基线与 280 V4 实测结论、下一步路线
+│       ├── SCI_Research_Plan_and_GPU_Design.md# SCI Q1 文献调研、误差解剖、V4 架构设计与验收标准
+│       ├── baselines_clean_20261220/          # 无泄漏基线套件（46 配置，1,752/1,752 零报错）脚本与汇总表
+│       └── tm_v4_sci_20261221/                # Thermal-Mamba V4 SCI 套件（280/280 零报错）消融、多 seed 与推理延迟
 └── logs/
-    └── 2026-12-20_dataset_analysis_qa.md      # 数据集分析专题对话的完整提问与结论归档（已脱敏）
+    ├── 2026-12-20_dataset_analysis_qa.md      # 数据集分析专题对话的完整提问与结论归档（已脱敏）
+    └── 2026-12-21_baselines_and_v4_qa.md      # 基线审计与 Thermal-Mamba V4 改进专题的完整提问与决策归档（已脱敏）
 ```
 
 ---
@@ -43,7 +49,14 @@ BiyesheJI/
 
 ---
 
+### 03 · 基线模型审计与 Thermal-Mamba V4 SCI 实验套件（已完成首轮全量 GPU 实验）
+- **实验总控与核实结论**：[docs/03_experiments/PROGRESS_AND_FINDINGS.md](docs/03_experiments/PROGRESS_AND_FINDINGS.md)
+- **SCI 文献调研与 V4 方案设计**：[docs/03_experiments/SCI_Research_Plan_and_GPU_Design.md](docs/03_experiments/SCI_Research_Plan_and_GPU_Design.md)
+- **无泄漏基线套件汇总（`1,752/1,752` 零报错）**：[docs/03_experiments/baselines_clean_20261220/summary/BASELINE_SUMMARY.md](docs/03_experiments/baselines_clean_20261220/summary/BASELINE_SUMMARY.md)
+- **Thermal-Mamba V4 SCI 套件汇总（`280/280` 零报错）**：[docs/03_experiments/tm_v4_sci_20261221/summary/V4_SCI_SUMMARY.md](docs/03_experiments/tm_v4_sci_20261221/summary/V4_SCI_SUMMARY.md)
+- **对话问答归档（25 条提问全记录）**：[logs/2026-12-21_baselines_and_v4_qa.md](logs/2026-12-21_baselines_and_v4_qa.md)
+
 ## 后续建议补充目录（按进度扩展）
 - `docs/02_proposal/` — 开题报告、文献综述、选题与答辩材料
-- `docs/03_experiments/` — 实验设计、评估协议、消融与结果汇总
+- `docs/03_experiments/` — 合并 3-seed 显著性检验、V4 `S4b` 误差诊断与 SCI 论文图表
 - `logs/` — 按日期归档后续各智能体对话的关键提问与决策记录
