@@ -4,7 +4,7 @@
 
 1. **读 [README.md](README.md)**：了解仓库结构与当前已完成模块。
 2. **读 [docs/01_datasets/02_dataset_deep_audit.md](docs/01_datasets/02_dataset_deep_audit.md)**：获取 2016 与 2023 两个数据集的**全部实测硬事实**（不要重复猜或依赖二手描述）。
-3. **读 [docs/02_proposal/01_开题报告_系统直填与答辩讲稿.md](docs/02_proposal/01_开题报告_系统直填与答辩讲稿.md)**：获取教务系统正式锁定的毕业论文题目、五章论文大纲及学院硬性格式/时间节点要求。
+3. **读 [docs/02_proposal/01_开题报告_系统直填与答辩讲稿.md](docs/02_proposal/01_开题报告_系统直填与答辩讲稿.md) 与 [docs/02_proposal/school_templates/](docs/02_proposal/school_templates/)**：获取教务系统正式锁定的毕业论文题目、五章论文大纲、学院硬性格式/时间节点要求，以及新疆大学官方毕业论文排版范例（`附件2`）、开题模板（`附件5`）、全年工作流程（`附件8`）与教务系统操作流程 1–7（`附件9`）。
 4. **读 [docs/03_experiments/PROGRESS_AND_FINDINGS.md](docs/03_experiments/PROGRESS_AND_FINDINGS.md)**：获取基线审计（7 个历史 Bug 修复）、无泄漏基线套件（`1,752/1,752`）与 Thermal-Mamba V4 SCI 套件（`280/280`）的全部实测指标、诚实评估与下一步计划。
 5. **读 `logs/` 下的三份问答日志**：[2026-12-20_dataset_analysis_qa.md](logs/2026-12-20_dataset_analysis_qa.md)（数据集专题）、[2026-12-21_baselines_and_v4_qa.md](logs/2026-12-21_baselines_and_v4_qa.md)（基线与 V4 改进专题）与 [2026-12-21_advisor_proposal_defense_qa.md](logs/2026-12-21_advisor_proposal_defense_qa.md)（导师把关与开题答辩专题）。
 

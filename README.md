@@ -31,7 +31,13 @@ BiyesheJI/
 │   │   ├── 开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pdf
 │   │   ├── 开题答辩PPT_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pptx
 │   │   ├── figures/                           # 开题答辩 3 张 300 DPI 服务器实测配图
-│   │   └── school_templates/                  # 新疆大学 2027 届论文范例（附件2）、开题模板（附件5）、流程（附件8）
+│   │   └── school_templates/                  # 新疆大学官方模板全集：论文范例(附件2)、开题模板(附件5)、流程(附件8)、教务操作流程1-7(附件9原包+解压版)
+│   │       ├── README.md
+│   │       ├── 附件2：新疆大学本科毕业论文(设计)范例-2026年新版（订正版权使用授权书）.docx
+│   │       ├── 附件5：新疆大学本科毕业论文（设计）开题报告（新修订).doc
+│   │       ├── 附件8：新疆大学本科毕业论文（设计）工作流程 （2027届发布版）.doc
+│   │       ├── 附件9：教务管理系统操作流程1-7.zip
+│   │       └── 附件9_教务管理系统操作流程1-7/   # 操作流程1~7 独立 .docx（免解压直读）
 │   └── 03_experiments/
 │       ├── PROGRESS_AND_FINDINGS.md           # 实验总控：7 个历史 Bug 审计、1,752 基线与 280 V4 实测结论、下一步路线
 │       ├── SCI_Research_Plan_and_GPU_Design.md# SCI Q1 文献调研、误差解剖、V4 架构设计与验收标准
@@ -65,6 +71,7 @@ BiyesheJI/
 - **新大官方模板 Word / PDF 版开题报告**：[docs/02_proposal/开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.doc](docs/02_proposal/开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.doc)、[docs/02_proposal/开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pdf](docs/02_proposal/开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pdf)
 - **9 页纯工科学术风（去 AI 模板化）开题答辩 PPT**：[docs/02_proposal/开题答辩PPT_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pptx](docs/02_proposal/开题答辩PPT_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pptx)（按开题报告顺序完整覆盖 6 大检查点、文献理论支撑、逾 `1,900+` 次训练的量化工作量与三大创新点，自述约 3 分 45 秒）
 - **服务器全局工作盘点与历史审计**：[docs/02_proposal/02_服务器工作梳理_Thermal_Mamba.md](docs/02_proposal/02_服务器工作梳理_Thermal_Mamba.md)、[docs/02_proposal/03_AUDIT_REPORT.md](docs/02_proposal/03_AUDIT_REPORT.md)
+- **新疆大学官方模板与教务流程全集**：[docs/02_proposal/school_templates/](docs/02_proposal/school_templates/)（含 `附件2` 2026新版毕业论文排版范例、`附件5` 开题报告空白模板、`附件8` 2027届全年工作流程、`附件9` 教务系统操作流程 1–7 压缩包及解压版 `.docx`）
 - **对话问答归档**：[logs/2026-12-21_advisor_proposal_defense_qa.md](logs/2026-12-21_advisor_proposal_defense_qa.md)
 
 ---

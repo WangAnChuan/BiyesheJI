@@ -9,6 +9,7 @@ desktop.ini
 
 # Large raw datasets & archives (stored on remote server)
 *.zip
+!docs/02_proposal/school_templates/*.zip
 *.avi
 *.pt
 *.pth
