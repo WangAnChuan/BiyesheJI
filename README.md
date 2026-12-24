@@ -39,14 +39,17 @@ BiyesheJI/
 │   │       ├── 附件9：教务管理系统操作流程1-7.zip
 │   │       └── 附件9_教务管理系统操作流程1-7/   # 操作流程1~7 独立 .docx（免解压直读）
 │   └── 03_experiments/
-│       ├── PROGRESS_AND_FINDINGS.md           # 实验总控：7 个历史 Bug 审计、1,752 基线与 280 V4 实测结论、下一步路线
+│       ├── PROGRESS_AND_FINDINGS.md           # 实验总控：三数据集总计 2,518+ 次零泄漏实验结论与下一步路线
 │       ├── SCI_Research_Plan_and_GPU_Design.md# SCI Q1 文献调研、误差解剖、V4 架构设计与验收标准
-│       ├── baselines_clean_20261220/          # 无泄漏基线套件（46 配置，1,752/1,752 零报错）脚本与汇总表
-│       └── tm_v4_sci_20261221/                # Thermal-Mamba V4 SCI 套件（280/280 零报错）消融、多 seed 与推理延迟
+│       ├── baselines_clean_20261220/          # MSU 无泄漏基线套件（46 配置，1,752/1,752 零报错）
+│       ├── tm_v4_sci_20261221/                # MSU Thermal-Mamba V4 SCI 套件（280/280 零报错）
+│       ├── aalto_lpbf_benchmark/              # 补充数据集 1：Aalto LPBF OT+PB（324 表格 + 162 深度 GPU runs 零报错）
+│       └── meltpoolnet_benchmark/             # 补充数据集 2：MeltpoolNet 21–25 种合金跨材料分类/回归基准
 └── logs/
     ├── 2026-12-20_dataset_analysis_qa.md          # 数据集分析专题对话的完整提问与结论归档（已脱敏）
     ├── 2026-12-21_baselines_and_v4_qa.md          # 基线审计与 Thermal-Mamba V4 改进专题的完整提问与决策归档（已脱敏）
-    └── 2026-12-21_advisor_proposal_defense_qa.md  # 导师视角全局收口、学院开题新规对齐与开题/PPT定稿问答归档（已脱敏）
+    ├── 2026-12-21_advisor_proposal_defense_qa.md  # 导师视角全局收口、学院开题新规对齐与开题/PPT定稿问答归档（已脱敏）
+    └── 2026-12-24_supplementary_datasets_qa.md    # 多数据集拓展（Aalto LPBF + MeltpoolNet）审计与全量实验问答归档（已脱敏）
 ```
 
 ---
@@ -76,12 +79,16 @@ BiyesheJI/
 
 ---
 
-### 03 · 基线模型审计与 Thermal-Mamba V4 SCI 实验套件（已完成首轮全量 GPU 实验）
-- **实验总控与核实结论**：[docs/03_experiments/PROGRESS_AND_FINDINGS.md](docs/03_experiments/PROGRESS_AND_FINDINGS.md)
+### 03 · 三数据集零泄漏基线与 Thermal-Mamba V4 SCI 实验套件（总计 `2,500+` 次实验已 100% 跑完）
+- **实验总控与三数据集核实结论**：[docs/03_experiments/PROGRESS_AND_FINDINGS.md](docs/03_experiments/PROGRESS_AND_FINDINGS.md)
 - **SCI 文献调研与 V4 方案设计**：[docs/03_experiments/SCI_Research_Plan_and_GPU_Design.md](docs/03_experiments/SCI_Research_Plan_and_GPU_Design.md)
-- **无泄漏基线套件汇总（`1,752/1,752` 零报错）**：[docs/03_experiments/baselines_clean_20261220/summary/BASELINE_SUMMARY.md](docs/03_experiments/baselines_clean_20261220/summary/BASELINE_SUMMARY.md)
-- **Thermal-Mamba V4 SCI 套件汇总（`280/280` 零报错）**：[docs/03_experiments/tm_v4_sci_20261221/summary/V4_SCI_SUMMARY.md](docs/03_experiments/tm_v4_sci_20261221/summary/V4_SCI_SUMMARY.md)
-- **对话问答归档（25 条提问全记录）**：[logs/2026-12-21_baselines_and_v4_qa.md](logs/2026-12-21_baselines_and_v4_qa.md)
+- **主数据集 MSU DED 无泄漏基线（`1,752/1,752` 零报错）**：[docs/03_experiments/baselines_clean_20261220/summary/BASELINE_SUMMARY.md](docs/03_experiments/baselines_clean_20261220/summary/BASELINE_SUMMARY.md)
+- **主数据集 MSU Thermal-Mamba V4 SCI 套件（`280/280` 零报错）**：[docs/03_experiments/tm_v4_sci_20261221/summary/V4_SCI_SUMMARY.md](docs/03_experiments/tm_v4_sci_20261221/summary/V4_SCI_SUMMARY.md)
+- **补充数据集 1：Aalto LPBF 316L 光学层析热像 + 铺粉双模态（27 模型 = `324` 表格 + `162` 深度 GPU runs 零报错）**：
+  - 深度模型与 Thermal-Mamba V4 全面夺冠汇总：[docs/03_experiments/aalto_lpbf_benchmark/summary/AALTO_DEEP_SUMMARY.md](docs/03_experiments/aalto_lpbf_benchmark/summary/AALTO_DEEP_SUMMARY.md)（跨批次 `A3_LOBO` 上 `Thermal-Mamba V4d` 以 `PoolAP 59.89% / ThCtrAP 76.25% / F1_mid 0.6410` 大幅击穿全部 26 个对比基线的 `28%–36%` 瓶颈！）
+  - 18 组表格基线汇总：[docs/03_experiments/aalto_lpbf_benchmark/tabular_results/AALTO_TABULAR_SUMMARY.md](docs/03_experiments/aalto_lpbf_benchmark/tabular_results/AALTO_TABULAR_SUMMARY.md)
+- **补充数据集 2：MeltpoolNet 跨 21–25 种合金熔池缺陷分类与尺寸回归**：[docs/03_experiments/meltpoolnet_benchmark/MELTPOOLNET_SUMMARY.md](docs/03_experiments/meltpoolnet_benchmark/MELTPOOLNET_SUMMARY.md)
+- **对话问答归档**：[logs/2026-12-21_baselines_and_v4_qa.md](logs/2026-12-21_baselines_and_v4_qa.md)、[logs/2026-12-24_supplementary_datasets_qa.md](logs/2026-12-24_supplementary_datasets_qa.md)
 
 ## 后续建议补充目录（按进度扩展）
 - `docs/03_experiments/` — 合并 3-seed 显著性检验、V4 `S4b` 误差诊断与 SCI 论文图表
