@@ -1,0 +1,11 @@
+# Multi-Dataset Supplementary Benchmarks Q&A Log (2026-12-24)
+
+> Continuation of `logs/2026-12-21_baselines_and_v4_qa.md`. All server credentials redacted.
+
+| # | User Request / Question | Key Findings, Actions Taken & Decisions |
+| :-: | :--- | :--- |
+| 1 | 算法设计型工作的毕设要丰富自己的对比基线，不要用单个数据集。搜索一下还有没有可以使用的补充数据集 | Surveyed Hugging Face, Zenodo, NIST PDR, Figshare, Harvard Dataverse, and GitHub. Shortlisted **ORNL-LPBF-Cylinders** (64 builds, NIR+XCT), **Aalto ADDLAB LPBF OT** (`10.5281/zenodo.14996805`, 2,674 OT + 2,638 PB images across 3 builds), **NIST AMMT (`M32044`)**, and **MeltpoolNet** (21–25 alloys, PBF+DED). |
+| 2 | 看看能否进行下载，能否下载完全，我打开服务器的无卡模式了 | Audited server disk (`37 GB` free) and network: ruled out `ORNL-LPBF-Cylinders` (`119.03 GB` monolithic HDF5 > 37 GB) and `ppak10/melt-pool-classification` (verified 22 MB sample was NLP text prompts, deleted); confirmed `MeltpoolNet` (0.58 MB) direct GitHub download and `Aalto Zenodo` (`1.6 GB` total) via browser download + SFTP. |
+| 3 | 这三个都下载吗（附图 Zenodo 14996806 文件列表） | Recommended downloading all 3 zips (only `1.6 GB` total), emphasizing `Original Images and Manual Labels.zip` is essential for zero-leakage layer/build splitting and avoiding crop-scale shortcuts. |
+| 4 | `zenodo_14996806-20261224T133705Z-1-001.zip` 已经下载 | Verified 100% MD5 match for all 3 inner zips; uploaded `1,532.6 MB` to server; discovered **critical crop-scale shortcut trap** in `Croped Defects` (tiny defect crops vs full `2000×2000` Good images) and **2 empty-XML label noise files** in `Original Images/OT_label` (cleaned to `1,122 / 2,674` true positives across 3 builds: `3.0%`, `44.1%`, `69.8%`, with `2,636` exact OT+PB aligned pairs). |
+| 5 | 现在完成除GPU训练之外的所有工作，完成后告诉我，我打开GPU开始训练 | Built `aalto_ot_pb_cache_128.pt` (`248 MB`, `3ch 128×128` + `27D` = `19D OT + 8D PB`) and `split_audit_aalto.csv` (`A1/A2/A3`); completed **MeltpoolNet** 6-model cross-material benchmark (`M1` MacroF1 `84.5%` -> `M2` Cross-Material `32.8–44.5%`; `M3` R² `0.997` -> `M4` `-0.28..0.13`); completed **Aalto** 18-config CPU tabular benchmark (`A1` `99.1%` -> `A2` `3D 43.6–53.8%` vs `27D 76.8% / ThCtrAP 79.3%` -> `A3 LOBO` `28.6–36.2%`); prepared and verified 9-model `run_aalto_deep_suite.py` via `--dry-run-cpu` (0 errors); synced all artifacts to GitHub `BiyesheJI`. |

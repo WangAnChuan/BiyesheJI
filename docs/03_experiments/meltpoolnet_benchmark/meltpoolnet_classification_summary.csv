@@ -1,0 +1,13 @@
+Task,Protocol,Model,N_Samples,Acc_pct,MacroF1_pct,FoldF1_Std,MacroAUC_pct
+Classification_4Class,M1_Random5Fold,LR,1241,57.13,57.75,2.35,81.87
+Classification_4Class,M1_Random5Fold,RF,1241,84.69,83.94,2.33,96.63
+Classification_4Class,M1_Random5Fold,HGB,1241,85.41,83.88,2.39,96.8
+Classification_4Class,M1_Random5Fold,XGB,1241,85.01,83.94,2.76,96.94
+Classification_4Class,M1_Random5Fold,LGB,1241,85.41,84.47,1.27,96.9
+Classification_4Class,M1_Random5Fold,CatBoost,1241,80.42,79.73,2.66,95.13
+Classification_4Class,M2_CrossMaterial5Fold,LR,1241,39.32,34.47,9.79,65.74
+Classification_4Class,M2_CrossMaterial5Fold,RF,1241,41.42,32.83,6.99,63.91
+Classification_4Class,M2_CrossMaterial5Fold,HGB,1241,47.46,43.92,10.03,69.13
+Classification_4Class,M2_CrossMaterial5Fold,XGB,1241,45.93,39.05,6.73,67.26
+Classification_4Class,M2_CrossMaterial5Fold,LGB,1241,46.82,44.53,10.42,68.12
+Classification_4Class,M2_CrossMaterial5Fold,CatBoost,1241,42.55,39.41,8.25,64.07
