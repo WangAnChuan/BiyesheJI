@@ -5,7 +5,7 @@
 
 | # | User Request / Question | Key Findings, Actions Taken & Decisions |
 | :-: | :--- | :--- |
-| 1 | 这个对话专门用来分析毕设所需的基线模型，需要详细进行分析；连接服务器获取基线模型的指标 (`ssh -p 36551 root@connect.nmb2.seetacloud.com`, `<REDACTED>`) | Connected to SeetaCloud RTX 3090 server; inventoried all historical and active baseline directories (`paperspine_pilot_20261215`, `hurdle_revision_20261216`, `hurdle_revision2_20261220`, `thermal_mamba_clean_20261220`). |
+| 1 | 这个对话专门用来分析毕设所需的基线模型，需要详细进行分析；连接服务器获取基线模型的指标 (`ssh -p <REDACTED_PORT> root@<REDACTED_HOST>`, `<REDACTED>`) | Connected to remote RTX 3090 server; inventoried all historical and active baseline directories (`paperspine_pilot_20261215`, `hurdle_revision_20261216`, `hurdle_revision2_20261220`, `thermal_mamba_clean_20261220`). |
 | 2–3 | 把基线模型的实验代码都看看，检查是否有错误 | Audited 10 scripts line-by-line; uncovered 7 critical bugs (in-sample leak mislabeled as 5-fold CV, wrong ±45° diagonal center, test-set oracle threshold & global z-score leak, Frame 44 label noise, SMOTE + `scale_pos_weight` double-weighting, unique diameter count 55 vs 54, and `S3b/S4b` overlap left in `val`). |
 | 4 | 把现在的任务停止，然后全力跑修复后的基线，一定要保证：基线实验可复现，可以写入论文的标准 | Stopped legacy `run_revision2.py` (preserving its 227/370 completed JSONs untouched); built & launched leak-free `baselines_clean_20261220` (`46` configs, `1,752` runs, train-only scaling, val-only checkpoint/threshold, `tta=False`). |
 | 5–6 | 预计要多久 / 现在情况如何 | Monitored GPU progress (`1,752` runs, ~4.5 hours total, zero errors). |

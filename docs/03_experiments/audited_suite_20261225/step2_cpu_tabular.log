@@ -1,0 +1,7 @@
+[MSU Tabular] Launching 1038 zero-cross-history jobs across memory-safe 2-worker CPU pool (resumable)...
+[MSU Tabular] Completed 1038 runs + Frame-44 sensitivity in 374.6s (max_ap_recompute_diff=0.00e+00).
+[Aalto Tabular] Launching 324 jobs with full-precision CSVs & sample IDs (2 workers, resumable)...
+[Aalto Tabular] Completed 324/324 runs in 7.7s (max_ap_recompute_diff=0.00e+00).
+[MeltPoolNet Tabular] Completed all audited classification & regression runs in 352.2s (0 skipped cols, 0 CondGroup dups).
+
+=== ALL STEP 2 CPU TABULAR SUITES COMPLETED IN 734.5s (0 ERRORS) ===

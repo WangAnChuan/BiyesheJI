@@ -1,0 +1,30 @@
+[MSU CPU DRY-RUN] Checking model instantiation...
+  [INIT OK] dl_pyronet2d_3ch_27d               | is_v4=False | phys=27d | params=0.4316M
+  [INIT OK] dl_analyserpyropp_3ch_27d          | is_v4=False | phys=27d | params=0.4396M
+  [INIT OK] dl_res_rcnn_3ch_imgonly            | is_v4=False | phys=27d | params=2.4241M
+  [INIT OK] dl_resnet18_3ch_27d                | is_v4=False | phys=27d | params=11.2564M
+  [INIT OK] dl_cnn_bilstm_3ch_27d              | is_v4=False | phys=27d | params=0.1180M
+  [INIT OK] dl_mfn_mamba_3ch_27d               | is_v4=False | phys=27d | params=0.0978M
+  [INIT OK] dl_tm_v3_3ch_27d                   | is_v4=False | phys=27d | params=0.4328M
+  [INIT OK] tm_v4c_asym_bimodal                | is_v4=True  | phys=27d | params=0.4546M
+  [INIT OK] tm_v4d_asym_bimodal_orth           | is_v4=True  | phys=27d | params=0.4546M
+  [INIT OK] tm_v4a_meanmax_calib               | is_v4=True  | phys=27d | params=0.4356M
+  [INIT OK] tm_v4b_asym_route                  | is_v4=True  | phys=27d | params=0.4545M
+  [INIT OK] ctrl_pyronet2d_3ch_27d_relu        | is_v4=False | phys=27d | params=0.4316M
+  [INIT OK] ctrl_analyserpyropp_3ch_27d_relu   | is_v4=False | phys=27d | params=0.4396M
+  [INIT OK] ctrl_analyserpyropp_3ch_19d        | is_v4=False | phys=19d | params=0.4391M
+  [INIT OK] ctrl_tm_v3_3ch_19d                 | is_v4=False | phys=19d | params=0.4320M
+  [DRY-RUN & CKPT RELOAD OK] dl_pyronet2d_3ch_27d_s0_S3_1 | max_prob_diff=0.00e+00 | (30.024s)
+  [DRY-RUN & CKPT RELOAD OK] dl_cnn_bilstm_3ch_27d_s0_S3_1 | max_prob_diff=0.00e+00 | (1.217s)
+[AALTO CPU DRY-RUN] Checking model instantiation...
+  [INIT OK] dl_pyronet2d_3ch_27d               | is_v4=False | phys=27d | params=0.4316M
+  [INIT OK] dl_analyserpyropp_3ch_27d          | is_v4=False | phys=27d | params=0.4396M
+  [INIT OK] dl_res_rcnn_3ch_imgonly            | is_v4=False | phys=27d | params=2.4241M
+  [INIT OK] dl_resnet18_3ch_27d                | is_v4=False | phys=27d | params=11.2564M
+  [INIT OK] dl_cnn_bilstm_3ch_27d              | is_v4=False | phys=27d | params=0.1180M
+  [INIT OK] dl_mfn_mamba_3ch_27d               | is_v4=False | phys=27d | params=0.0978M
+  [INIT OK] dl_tm_v3_3ch_27d                   | is_v4=False | phys=27d | params=0.4328M
+  [INIT OK] tm_v4c_asym_bimodal                | is_v4=True  | phys=27d | params=0.4546M
+  [INIT OK] tm_v4d_asym_bimodal_orth           | is_v4=True  | phys=27d | params=0.4546M
+  [DRY-RUN & CKPT RELOAD OK] dl_pyronet2d_3ch_27d_s0_A3_LOBO3F_0 | max_prob_diff=0.00e+00 | (11.701s)
+  [DRY-RUN & CKPT RELOAD OK] dl_cnn_bilstm_3ch_27d_s0_A3_LOBO3F_0 | max_prob_diff=0.00e+00 | (0.707s)
