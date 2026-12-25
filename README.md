@@ -29,7 +29,7 @@ BiyesheJI/
 │   │   ├── 04_run_thermal_mamba_clean.py      # Thermal-Mamba 清洁无泄漏评估规范源码
 │   │   ├── 开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.doc
 │   │   ├── 开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pdf
-│   │   ├── 开题答辩PPT_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pptx
+│   │   ├── 开题答辩PPT_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pptx # 10页可视化纯学术风答辩PPT（融合2,518次双数据集实测与V4d）
 │   │   ├── figures/                           # 开题答辩 3 张 300 DPI 服务器实测配图
 │   │   └── school_templates/                  # 新疆大学官方模板全集：论文范例(附件2)、开题模板(附件5)、流程(附件8)、教务操作流程1-7(附件9原包+解压版)
 │   │       ├── README.md
@@ -76,7 +76,7 @@ BiyesheJI/
 ### 02 · 导师视角把关、开题报告与开题答辩全套材料（已按学院新规完成合规交付）
 - **学院系统直填稿 & 逐页计时讲稿**：[docs/02_proposal/01_开题报告_系统直填与答辩讲稿.md](docs/02_proposal/01_开题报告_系统直填与答辩讲稿.md)（严格满足 **11 篇中文 + 6 篇外文且全部 ≥ 2021 年**，显式包含 **1 月前做好分析设计、3 月前完成 80%、5 月初项目 100% 且论文撰写 100%**）
 - **新大官方模板 Word / PDF 版开题报告**：[docs/02_proposal/开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.doc](docs/02_proposal/开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.doc)、[docs/02_proposal/开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pdf](docs/02_proposal/开题报告_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pdf)
-- **9 页纯工科学术风（去 AI 模板化）开题答辩 PPT**：[docs/02_proposal/开题答辩PPT_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pptx](docs/02_proposal/开题答辩PPT_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pptx)（按开题报告顺序完整覆盖 6 大检查点、文献理论支撑、逾 `1,900+` 次训练的量化工作量与三大创新点，自述约 3 分 45 秒）
+- **10 页可视化纯工科学术风（去 AI 模板化）开题答辩 PPT（v3 定稿）**：[docs/02_proposal/开题答辩PPT_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pptx](docs/02_proposal/开题答辩PPT_基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究.pptx)（融合 GitHub `dissertation2ppt` 与 `academic-pptx` 学术幻灯片规范：含标准 Booktabs 三线表、一句话结论横幅、三泳道矢量架构图、双工艺 `2,518` 次实验与 300 DPI 可追溯 `Fig1`–`Fig5` 实测图及五节点里程碑时间轴，自述约 4 分 00 秒）
 - **服务器全局工作盘点与历史审计**：[docs/02_proposal/02_服务器工作梳理_Thermal_Mamba.md](docs/02_proposal/02_服务器工作梳理_Thermal_Mamba.md)、[docs/02_proposal/03_AUDIT_REPORT.md](docs/02_proposal/03_AUDIT_REPORT.md)
 - **新疆大学官方模板与教务流程全集**：[docs/02_proposal/school_templates/](docs/02_proposal/school_templates/)（含 `附件2` 2026新版毕业论文排版范例、`附件5` 开题报告空白模板、`附件8` 2027届全年工作流程、`附件9` 教务系统操作流程 1–7 压缩包及解压版 `.docx`）
 - **对话问答归档**：[logs/2026-12-21_advisor_proposal_defense_qa.md](logs/2026-12-21_advisor_proposal_defense_qa.md)
