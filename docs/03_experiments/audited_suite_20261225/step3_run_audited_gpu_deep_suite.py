@@ -982,6 +982,8 @@ def run_dataset_suite(dataset_kind: str, args) -> None:
                 imgs_source, phys_d, y_all, size_all, meta_cols, out_root,
                 epochs=epochs, dev=dev, save_artifacts=True
             )
+            if dev.type == "cuda":
+                torch.cuda.empty_cache()
             print(
                 f"[{j_i}/{len(shard_jobs)}] {tag} | best_ep={res['best_epoch']:2d} | "
                 f"AP={res['pr_auc']} F1_mid={res['f1_mid']:.4f} F1_raw={res['f1_raw']:.4f} "

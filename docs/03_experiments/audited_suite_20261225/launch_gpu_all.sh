@@ -6,6 +6,7 @@ PY=/root/miniconda3/bin/python
 
 echo "=== [GPU SUITE LAUNCH] Starting 4 parallel CUDA shards on RTX 3090 ==="
 date -u +"%Y-%m-%dT%H:%M:%SZ"
+rm -f GPU_ALL_DONE GPU_FAILED msu_deep/failures_shard*.jsonl aalto_deep/failures_shard*.jsonl gpu_shard_*.log
 nvidia-smi
 
 NUM_SHARDS=4
@@ -32,6 +33,7 @@ for sid in 0 1 2 3; do
 done
 
 if [ "$fail" -ne 0 ]; then
+    touch GPU_FAILED
     echo "=== GPU SUITE ENCOUNTERED ERRORS; CHECK failures_shard*.jsonl ==="
     exit 1
 fi
@@ -41,5 +43,6 @@ $PY step3_run_audited_gpu_deep_suite.py --profile-only | tee gpu_hardware_profil
 
 echo "=== Running Step 4 Full Forensic Verification & Multi-Seed Summarizer ==="
 $PY step4_verify_and_summarize.py --mode full | tee step4_full_verification.log
+touch GPU_ALL_DONE
 echo "=== ALL AUDITED GPU EXPERIMENTS & VERIFICATION 100% COMPLETE ==="
 date -u +"%Y-%m-%dT%H:%M:%SZ"
