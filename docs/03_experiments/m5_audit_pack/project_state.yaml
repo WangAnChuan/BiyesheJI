@@ -1,0 +1,12 @@
+project_id: biyesheji-thermal-mamba-2026
+title_zh: "基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究"
+advisor_zh: "马梦楠"
+paper_family: M
+current_stage: M6
+passed_stages: [M1, M2, M3, M4, M5]
+pending_stages: [M6, M7]
+data_status: SUFFICIENT
+figure_gate:
+  result_figures_M5: RENDERED_AND_QA_PASSED_AWAITING_FINAL_INSERTION_APPROVAL
+  explanatory_figures_M6: PLAN_READY_AWAITING_RENDER_APPROVAL
+last_updated: "2026-12-25"

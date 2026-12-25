@@ -40,6 +40,9 @@ BiyesheJI/
 │   │       └── 附件9_教务管理系统操作流程1-7/   # 操作流程1~7 独立 .docx（免解压直读）
 │   └── 03_experiments/
 │       ├── PROGRESS_AND_FINDINGS.md           # 实验总控：三数据集总计 2,518+ 次零泄漏实验结论与下一步路线
+│       ├── ALL_PAPER_TABLES.md                # 定稿 7 张核心三线表（含 95% Bootstrap CI、配对精确检验与透明边界说明）
+│       ├── SCI_SKILLS_AUDIT_REPORT.md         # SCI-Skills (v3.0.2) 全流程阶段诊断、M5 闭环修复与通关验收报告（进入 M6）
+│       ├── m5_audit_pack/                     # M5 统计区间计算源码、执行存证、5 张 300 DPI+矢量 RESULT 图及像素追溯台账
 │       ├── SCI_Research_Plan_and_GPU_Design.md# SCI Q1 文献调研、误差解剖、V4 架构设计与验收标准
 │       ├── baselines_clean_20261220/          # MSU 无泄漏基线套件（46 配置，1,752/1,752 零报错）
 │       ├── tm_v4_sci_20261221/                # MSU Thermal-Mamba V4 SCI 套件（280/280 零报错）
@@ -49,7 +52,8 @@ BiyesheJI/
     ├── 2026-12-20_dataset_analysis_qa.md          # 数据集分析专题对话的完整提问与结论归档（已脱敏）
     ├── 2026-12-21_baselines_and_v4_qa.md          # 基线审计与 Thermal-Mamba V4 改进专题的完整提问与决策归档（已脱敏）
     ├── 2026-12-21_advisor_proposal_defense_qa.md  # 导师视角全局收口、学院开题新规对齐与开题/PPT定稿问答归档（已脱敏）
-    └── 2026-12-24_supplementary_datasets_qa.md    # 多数据集拓展（Aalto LPBF + MeltpoolNet）审计与全量实验问答归档（已脱敏）
+    ├── 2026-12-24_supplementary_datasets_qa.md    # 多数据集拓展（Aalto LPBF + MeltpoolNet）审计与全量实验问答归档（已脱敏）
+    └── 2026-12-25_sci_skills_m5_audit_qa.md       # 定稿表精简、SCI-Skills 3.0.2 专家审核与 M5 统计/结果图闭环归档（已脱敏）
 ```
 
 ---
@@ -79,7 +83,9 @@ BiyesheJI/
 
 ---
 
-### 03 · 三数据集零泄漏基线与 Thermal-Mamba V4 SCI 实验套件（总计 `2,500+` 次实验已 100% 跑完）
+### 03 · 三数据集零泄漏基线与 Thermal-Mamba V4 SCI 实验套件（总计 `2,518+` 次实验已 100% 跑完，并通过 `SCI-Skills` M5 验收）
+- **定稿 7 张核心三线表（含 95% CI 与配对精确检验）**：[docs/03_experiments/ALL_PAPER_TABLES.md](docs/03_experiments/ALL_PAPER_TABLES.md)
+- **`SCI-Skills (v3.0.2)` M5 验收报告与 5 张 300 DPI 可追溯实验结论图**：[docs/03_experiments/SCI_SKILLS_AUDIT_REPORT.md](docs/03_experiments/SCI_SKILLS_AUDIT_REPORT.md)、[docs/03_experiments/m5_audit_pack/M5_FIGURE_TRACEABILITY_AND_QA.md](docs/03_experiments/m5_audit_pack/M5_FIGURE_TRACEABILITY_AND_QA.md)
 - **实验总控与三数据集核实结论**：[docs/03_experiments/PROGRESS_AND_FINDINGS.md](docs/03_experiments/PROGRESS_AND_FINDINGS.md)
 - **SCI 文献调研与 V4 方案设计**：[docs/03_experiments/SCI_Research_Plan_and_GPU_Design.md](docs/03_experiments/SCI_Research_Plan_and_GPU_Design.md)
 - **主数据集 MSU DED 无泄漏基线（`1,752/1,752` 零报错）**：[docs/03_experiments/baselines_clean_20261220/summary/BASELINE_SUMMARY.md](docs/03_experiments/baselines_clean_20261220/summary/BASELINE_SUMMARY.md)

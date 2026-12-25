@@ -1,0 +1,107 @@
+figure_id,panel,source_csv,filter_rule,column,series_or_model,plotted_value
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_lr_3d' & protocol=='S2',pool_ap,LR [3D 随机划分 (S2)],31.08
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_rf_3d' & protocol=='S2',pool_ap,RF [3D 随机划分 (S2)],49.99
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_xgb_3d' & protocol=='S2',pool_ap,XGBoost [3D 随机划分 (S2)],46.45
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_hgb_3d' & protocol=='S2',pool_ap,HGB [3D 随机划分 (S2)],47.27
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_lr_3d' & protocol=='S3',pool_ap,LR [3D 跨层块 (S3)],17.89
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_rf_3d' & protocol=='S3',pool_ap,RF [3D 跨层块 (S3)],32.11
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_xgb_3d' & protocol=='S3',pool_ap,XGBoost [3D 跨层块 (S3)],31.74
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_hgb_3d' & protocol=='S3',pool_ap,HGB [3D 跨层块 (S3)],29.79
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_lr_19d' & protocol=='S3',pool_ap,LR [19D 同轴热场 (S3)],57.6
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_rf_19d' & protocol=='S3',pool_ap,RF [19D 同轴热场 (S3)],77.98
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_xgb_19d' & protocol=='S3',pool_ap,XGBoost [19D 同轴热场 (S3)],69.11
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_hgb_19d' & protocol=='S3',pool_ap,HGB [19D 同轴热场 (S3)],64.72
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_lr_27d' & protocol=='S3',pool_ap,LR [27D 双模态热场 (S3)],76.26
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_rf_27d' & protocol=='S3',pool_ap,RF [27D 双模态热场 (S3)],81.93
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_xgb_27d' & protocol=='S3',pool_ap,XGBoost [27D 双模态热场 (S3)],68.11
+Fig1_Protocol_and_Feature_Progression,(a),baselines_clean_20261220/summary/master_summary.csv,model=='tab_hgb_27d' & protocol=='S3',pool_ap,HGB [27D 双模态热场 (S3)],67.42
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_lr_3d' & Protocol=='A1_Random5F',PoolAP,LR [3D 随机 (A1)],52.81
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_rf_3d' & Protocol=='A1_Random5F',PoolAP,RF [3D 随机 (A1)],94.63
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_hgb_3d' & Protocol=='A1_Random5F',PoolAP,HGB [3D 随机 (A1)],94.32
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_catboost_3d' & Protocol=='A1_Random5F',PoolAP,CatBoost [3D 随机 (A1)],94.84
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_lr_3d' & Protocol=='A2_Block10F',PoolAP,LR [3D 跨层块 (A2)],43.57
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_rf_3d' & Protocol=='A2_Block10F',PoolAP,RF [3D 跨层块 (A2)],46.23
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_hgb_3d' & Protocol=='A2_Block10F',PoolAP,HGB [3D 跨层块 (A2)],49.08
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_catboost_3d' & Protocol=='A2_Block10F',PoolAP,CatBoost [3D 跨层块 (A2)],51.49
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_lr_19d' & Protocol=='A2_Block10F',PoolAP,LR [19D OT热场 (A2)],47.88
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_rf_19d' & Protocol=='A2_Block10F',PoolAP,RF [19D OT热场 (A2)],62.3
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_hgb_19d' & Protocol=='A2_Block10F',PoolAP,HGB [19D OT热场 (A2)],60.18
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_catboost_19d' & Protocol=='A2_Block10F',PoolAP,CatBoost [19D OT热场 (A2)],65.69
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_lr_27d' & Protocol=='A2_Block10F',PoolAP,LR [27D OT+PB (A2)],44.69
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_rf_27d' & Protocol=='A2_Block10F',PoolAP,RF [27D OT+PB (A2)],69.89
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_hgb_27d' & Protocol=='A2_Block10F',PoolAP,HGB [27D OT+PB (A2)],76.79
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_catboost_27d' & Protocol=='A2_Block10F',PoolAP,CatBoost [27D OT+PB (A2)],68.82
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_lr_27d' & Protocol=='A3_LOBO3F',PoolAP,LR [27D 跨批次 (A3)],30.18
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_rf_27d' & Protocol=='A3_LOBO3F',PoolAP,RF [27D 跨批次 (A3)],30.74
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_hgb_27d' & Protocol=='A3_LOBO3F',PoolAP,HGB [27D 跨批次 (A3)],31.97
+Fig1_Protocol_and_Feature_Progression,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,Model=='tab_catboost_27d' & Protocol=='A3_LOBO3F',PoolAP,CatBoost [27D 跨批次 (A3)],29.17
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S3' & model_label=='MFN-Mamba',pool_pos_mae,MFN-Mamba,475.01
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S3' & model_label=='ResNet-18',pool_pos_mae,ResNet-18,467.0
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S3' & model_label=='AnalyserPyro++',pool_pos_mae,AnalyserPyro++,455.31
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S3' & model_label=='Res-RCNN (img-only)',pool_pos_mae,Res-RCNN (img-only),452.58
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S3' & model_label=='PyroNet-2D',pool_pos_mae,PyroNet-2D,441.02
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S3' & model_label=='CNN-BiLSTM',pool_pos_mae,CNN-BiLSTM,393.29
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S3' & model_label=='Thermal-Mamba V3',pool_pos_mae,Thermal-Mamba V3,337.9
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S3' & model_label=='Thermal-Mamba V4d',pool_pos_mae,Thermal-Mamba V4d,163.91
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(b),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='AnalyserPyro++',thctr_ap,AnalyserPyro++,67.73
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(b),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='MFN-Mamba',thctr_ap,MFN-Mamba,67.54
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(b),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='Res-RCNN (img-only)',thctr_ap,Res-RCNN (img-only),84.46
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(b),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='ResNet-18',thctr_ap,ResNet-18,84.51
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(b),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='PyroNet-2D',thctr_ap,PyroNet-2D,83.57
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(b),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='Thermal-Mamba V3',thctr_ap,Thermal-Mamba V3,78.73
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(b),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='CNN-BiLSTM',thctr_ap,CNN-BiLSTM,86.51
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(b),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='Thermal-Mamba V4d',thctr_ap,Thermal-Mamba V4d,91.08
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(c),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='AnalyserPyro++',med_ae,AnalyserPyro++,74.49
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(c),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='MFN-Mamba',med_ae,MFN-Mamba,139.61
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(c),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='Res-RCNN (img-only)',med_ae,Res-RCNN (img-only),67.16
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(c),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='ResNet-18',med_ae,ResNet-18,29.03
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(c),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='PyroNet-2D',med_ae,PyroNet-2D,69.73
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(c),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='Thermal-Mamba V3',med_ae,Thermal-Mamba V3,19.73
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(c),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='CNN-BiLSTM',med_ae,CNN-BiLSTM,18.52
+Fig2_MSU_DED_Metrology_and_Forward_Detection,(c),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='MSU_DED' & protocol=='S4' & model_label=='Thermal-Mamba V4d',med_ae,Thermal-Mamba V4d,39.56
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='Aalto_LPBF' & protocol=='A2_Block10F' & model_label=='Res-RCNN (img-only)',mean_ap,Res-RCNN (img-only),49.69
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='Aalto_LPBF' & protocol=='A2_Block10F' & model_label=='CNN-BiLSTM',mean_ap,CNN-BiLSTM,56.38
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='Aalto_LPBF' & protocol=='A2_Block10F' & model_label=='Thermal-Mamba V3',mean_ap,Thermal-Mamba V3,58.73
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='Aalto_LPBF' & protocol=='A2_Block10F' & model_label=='AnalyserPyro++',mean_ap,AnalyserPyro++,60.07
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='Aalto_LPBF' & protocol=='A2_Block10F' & model_label=='ResNet-18',mean_ap,ResNet-18,65.18
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='Aalto_LPBF' & protocol=='A2_Block10F' & model_label=='PyroNet-2D',mean_ap,PyroNet-2D,66.89
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='Aalto_LPBF' & protocol=='A2_Block10F' & model_label=='MFN-Mamba',mean_ap,MFN-Mamba,71.57
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='Aalto_LPBF' & protocol=='A2_Block10F' & model_label=='Thermal-Mamba V4c',mean_ap,Thermal-Mamba V4c,80.61
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(a),m5_audit_pack/m5_statistical_audit_summary.csv,dataset=='Aalto_LPBF' & protocol=='A2_Block10F' & model_label=='Thermal-Mamba V4d',mean_ap,Thermal-Mamba V4d,83.05
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(b),aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv,A3_LOBO3F & tab_hgb_27d,ThCtrAP,HGB (27D),31.97
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(b),m5_audit_pack/m5_statistical_audit_summary.csv,A3_LOBO3F & dl_pyronet2d_3ch_27d,ThCtrAP,PyroNet-2D,28.9
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(b),m5_audit_pack/m5_statistical_audit_summary.csv,A3_LOBO3F & dl_resnet18_3ch_27d,ThCtrAP,ResNet-18,36.43
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(b),m5_audit_pack/m5_statistical_audit_summary.csv,A3_LOBO3F & dl_cnn_bilstm_3ch_27d,ThCtrAP,CNN-BiLSTM,38.12
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(b),m5_audit_pack/m5_statistical_audit_summary.csv,A3_LOBO3F & dl_mfn_mamba_3ch_27d,ThCtrAP,MFN-Mamba,38.13
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(b),m5_audit_pack/m5_statistical_audit_summary.csv,A3_LOBO3F & dl_res_rcnn_3ch_imgonly,ThCtrAP,Res-RCNN (img-only),32.23
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(b),m5_audit_pack/m5_statistical_audit_summary.csv,A3_LOBO3F & dl_thermal_mamba_v3_3ch_27d,ThCtrAP,Thermal-Mamba V3,34.39
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(b),m5_audit_pack/m5_statistical_audit_summary.csv,A3_LOBO3F & tm_v4c_asym_bimodal,ThCtrAP,Thermal-Mamba V4c,28.58
+Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild,(b),m5_audit_pack/m5_statistical_audit_summary.csv,A3_LOBO3F & tm_v4d_asym_bimodal_orth,ThCtrAP,Thermal-Mamba V4d,76.25
+Fig4_Progressive_Ablation_and_Controls,(a),m5_audit_pack/m5_statistical_audit_summary.csv,MSU_DED & S3 & Thermal-Mamba V3,pool_pos_mae,Thermal-Mamba V3,337.9
+Fig4_Progressive_Ablation_and_Controls,(a),m5_audit_pack/m5_statistical_audit_summary.csv,MSU_DED & S3 & Thermal-Mamba V4a,pool_pos_mae,Thermal-Mamba V4a,183.4
+Fig4_Progressive_Ablation_and_Controls,(a),m5_audit_pack/m5_statistical_audit_summary.csv,MSU_DED & S3 & Thermal-Mamba V4b,pool_pos_mae,Thermal-Mamba V4b,165.96
+Fig4_Progressive_Ablation_and_Controls,(a),m5_audit_pack/m5_statistical_audit_summary.csv,MSU_DED & S3 & Thermal-Mamba V4c,pool_pos_mae,Thermal-Mamba V4c,170.75
+Fig4_Progressive_Ablation_and_Controls,(a),m5_audit_pack/m5_statistical_audit_summary.csv,MSU_DED & S3 & Thermal-Mamba V4d,pool_pos_mae,Thermal-Mamba V4d,163.91
+Fig4_Progressive_Ablation_and_Controls,(b),m5_audit_pack/m5_statistical_audit_summary.csv,Aalto_LPBF & A3_LOBO3F & Thermal-Mamba V3,thctr_ap,Thermal-Mamba V3,34.39
+Fig4_Progressive_Ablation_and_Controls,(b),m5_audit_pack/m5_statistical_audit_summary.csv,Aalto_LPBF & A3_LOBO3F & Thermal-Mamba V4c,thctr_ap,Thermal-Mamba V4c,28.58
+Fig4_Progressive_Ablation_and_Controls,(b),m5_audit_pack/m5_statistical_audit_summary.csv,Aalto_LPBF & A3_LOBO3F & Thermal-Mamba V4d,thctr_ap,Thermal-Mamba V4d,76.25
+Fig4_Progressive_Ablation_and_Controls,(c),baselines_clean_20261220/summary/master_summary.csv,"protocol=='S4' & model in ('ctrl_analyserpyropp_3ch_27d_relu','dl_analyserpyropp_3ch_27d')",pool_pos_mae_um,Analyser++ ReLU → 有界头,82.24
+Fig4_Progressive_Ablation_and_Controls,(c),baselines_clean_20261220/summary/master_summary.csv,"protocol=='S4' & model in ('ctrl_pyronet2d_3ch_27d_relu','dl_pyronet2d_3ch_27d')",pool_pos_mae_um,PyroNet-2D ReLU → 有界头,81.04
+Fig4_Progressive_Ablation_and_Controls,(c),baselines_clean_20261220/summary/master_summary.csv,"protocol=='S4' & model in ('ctrl_analyserpyropp_3ch_19d','dl_analyserpyropp_3ch_27d')",pool_pos_mae_um,Analyser++ 同轴19D → 27D,82.24
+Fig4_Progressive_Ablation_and_Controls,(c),baselines_clean_20261220/summary/master_summary.csv,"protocol=='S4' & model in ('ctrl_tm_v3_bounded_3ch_19d','dl_tm_v3_bounded_3ch_27d')",pool_pos_mae_um,TM-V3 同轴19D → 27D,27.68
+Fig5_Hardware_Efficiency_Pareto,(a),tm_v4_sci_20261221/results/hardware_efficiency_profile.csv,model=='PyroNet-2D (3ch+27D)',latency_b1_ms,PyroNet-2D,1.31
+Fig5_Hardware_Efficiency_Pareto,(b),m5_audit_pack/m5_statistical_audit_summary.csv,Aalto_LPBF & A3_LOBO3F & PyroNet-2D,thctr_ap,PyroNet-2D,28.9
+Fig5_Hardware_Efficiency_Pareto,(a),tm_v4_sci_20261221/results/hardware_efficiency_profile.csv,model=='AnalyserPyro++ (3ch+27D)',latency_b1_ms,Analyser++,1.425
+Fig5_Hardware_Efficiency_Pareto,(b),m5_audit_pack/m5_statistical_audit_summary.csv,Aalto_LPBF & A3_LOBO3F & AnalyserPyro++,thctr_ap,Analyser++,29.54
+Fig5_Hardware_Efficiency_Pareto,(a),tm_v4_sci_20261221/results/hardware_efficiency_profile.csv,model=='Res-RCNN (3ch img-only)',latency_b1_ms,Res-RCNN,2.028
+Fig5_Hardware_Efficiency_Pareto,(b),m5_audit_pack/m5_statistical_audit_summary.csv,Aalto_LPBF & A3_LOBO3F & Res-RCNN (img-only),thctr_ap,Res-RCNN,32.23
+Fig5_Hardware_Efficiency_Pareto,(a),tm_v4_sci_20261221/results/hardware_efficiency_profile.csv,model=='CNN-BiLSTM (3ch+27D)',latency_b1_ms,CNN-BiLSTM,1.42
+Fig5_Hardware_Efficiency_Pareto,(b),m5_audit_pack/m5_statistical_audit_summary.csv,Aalto_LPBF & A3_LOBO3F & CNN-BiLSTM,thctr_ap,CNN-BiLSTM,38.12
+Fig5_Hardware_Efficiency_Pareto,(a),tm_v4_sci_20261221/results/hardware_efficiency_profile.csv,model=='ResNet-18 (3ch+27D)',latency_b1_ms,ResNet-18,2.809
+Fig5_Hardware_Efficiency_Pareto,(b),m5_audit_pack/m5_statistical_audit_summary.csv,Aalto_LPBF & A3_LOBO3F & ResNet-18,thctr_ap,ResNet-18,36.43
+Fig5_Hardware_Efficiency_Pareto,(a),tm_v4_sci_20261221/results/hardware_efficiency_profile.csv,model=='MFN-Mamba (3ch+27D)',latency_b1_ms,MFN-Mamba,1.913
+Fig5_Hardware_Efficiency_Pareto,(b),m5_audit_pack/m5_statistical_audit_summary.csv,Aalto_LPBF & A3_LOBO3F & MFN-Mamba,thctr_ap,MFN-Mamba,38.13
+Fig5_Hardware_Efficiency_Pareto,(a),tm_v4_sci_20261221/results/hardware_efficiency_profile.csv,model=='Thermal-Mamba V3 (3ch+27D)',latency_b1_ms,TM-V3,5.764
+Fig5_Hardware_Efficiency_Pareto,(b),m5_audit_pack/m5_statistical_audit_summary.csv,Aalto_LPBF & A3_LOBO3F & Thermal-Mamba V3,thctr_ap,TM-V3,34.39
+Fig5_Hardware_Efficiency_Pareto,(a),tm_v4_sci_20261221/results/hardware_efficiency_profile.csv,model=='Thermal-Mamba V4c (Proposed)',latency_b1_ms,TM-V4d (本文),6.877
+Fig5_Hardware_Efficiency_Pareto,(b),m5_audit_pack/m5_statistical_audit_summary.csv,Aalto_LPBF & A3_LOBO3F & Thermal-Mamba V4d,thctr_ap,TM-V4d (本文),76.25

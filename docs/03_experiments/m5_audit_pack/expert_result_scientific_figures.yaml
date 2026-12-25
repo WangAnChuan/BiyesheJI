@@ -1,0 +1,19 @@
+contract_version: "1.0"
+expert_skill: sci-skills-scientific-figures
+project_id: biyesheji-thermal-mamba-2026
+paper_family: M
+stage_id: M5
+task_id: M5-fig-render-20261225
+task_status: COMPLETE
+inputs_reviewed: [../baselines_clean_20261220/summary/master_summary.csv, ../baselines_clean_20261220/summary/fair_calibration_diagnostic.csv, ../aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv, ../aalto_lpbf_benchmark/summary/aalto_deep_folds_raw.csv, ../tm_v4_sci_20261221/results/hardware_efficiency_profile.csv, m5_statistical_audit_summary.csv, m5_paired_tests.csv]
+outputs: [render_m5_result_figures.py, m5_figures_execution.log, m5_figure_traceability_ledger.csv, M5_FIGURE_TRACEABILITY_AND_QA.md, figures/Fig1_Protocol_and_Feature_Progression.png, figures/Fig2_MSU_DED_Metrology_and_Forward_Detection.png, figures/Fig3_Aalto_LPBF_CrossBlock_and_CrossBuild.png, figures/Fig4_Progressive_Ablation_and_Controls.png, figures/Fig5_Hardware_Efficiency_Pareto.png]
+evidence_status: ["已核实: 5 张核心 RESULT 实验结论图 (各含 300 DPI PNG + 矢量 PDF + 可编辑 SVG 共 15 个文件) 全部由本地 Python 读取实测 CSV 生成，106 条数据序列已建立输入到像素追溯台账", "待核实: 作者对已渲染 5 张 RESULT 图的最终插入确认 (user_final_approval) 及 M6 方法架构 EXPLANATORY 拆图方案的渲染确认"]
+assumptions: ["白底工科学术排版与 Okabe-Ito 色盲友好配色同时满足新疆大学本科毕设规范与 SCI 期刊初稿规范"]
+author_input_needed: ["审阅 5 张已渲染 RESULT 实验结论图并确认允许正式插入论文正文 (manuscript_insertion_status)", "确认 M6 阶段 EXPLANATORY 方法总览图+子模块拆图提案后启动方法图绘制"]
+manual_actions: []
+quality_checks: ["validate_figure_source.py --result-figure: PASS_WITH_WARNINGS (0 failures, reads_input=true, uses_simulation_pattern=false, uses_image_generation_pattern=false)", "inspect_figure_output.py: INSPECTED (all 5 PNGs verified at 300 DPI, all 5 SVGs verified with editable text elements)", "Visual QA at final dimensions: PASS (zero text/legend overlap, zero dual y-axes, explicit n and 95% CI definitions)"]
+conflicts: []
+conflict_resolution_status: NOT_REQUIRED
+merge_permission: orchestrator_only
+recommended_next_action: "由总控合并统计与图形产物，判定 M5 阶段正式通过，并在进入 M6 时请作者确认 RESULT 图最终插入与 EXPLANATORY 方法拆图方案。"
+stage_acceptance_recommendation: PASS_CANDIDATE

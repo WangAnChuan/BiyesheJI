@@ -1,0 +1,19 @@
+contract_version: "1.0"
+expert_skill: sci-skills-statistical-reporting
+project_id: biyesheji-thermal-mamba-2026
+paper_family: M
+stage_id: M5
+task_id: M5-stat-repair-20261225
+task_status: COMPLETE
+inputs_reviewed: [../baselines_clean_20261220/summary/master_summary.csv, ../baselines_clean_20261220/summary/all_folds_raw.csv, ../tm_v4_sci_20261221/summary/v4_master_summary.csv, ../tm_v4_sci_20261221/summary/v4_all_folds_raw.csv, ../aalto_lpbf_benchmark/summary/aalto_deep_master_summary.csv, ../aalto_lpbf_benchmark/summary/aalto_deep_folds_raw.csv, ../aalto_lpbf_benchmark/split_audit_aalto.csv]
+outputs: [compute_m5_statistics.py, m5_execution_record.yaml, m5_statistics_execution.log, m5_statistical_audit_summary.csv, m5_paired_tests.csv, ../ALL_PAPER_TABLES.md]
+evidence_status: ["已核实: 全部 55 折交叉验证 95% Bootstrap CI、跨折 Mean±SD/Median[IQR] 与逐块配对精确 Wilcoxon / 符号翻转置换检验已由本地 Python 3.12.10 实际运行产出", "已核实: A3_LOBO (n=3 独立打印批次) 已显式披露双侧非参数精确检验理论最小 p=0.25 边界及逐批次 3-0 胜负明细，未虚构显著性星号"]
+assumptions: ["独立实验统计单元在跨层协议 (S3/A2) 为连续层块 (n_pos=9)，在跨构建协议 (A3_LOBO) 为独立打印批次 (n_builds=3)"]
+author_input_needed: ["若后续冲刺顶刊审稿人要求 V4d 补充多随机种子均值表，可在开卡时针对 V4d 单模型补跑 Seed 1000/2000 (约 40 分钟 GPU)；当前 55 折交叉验证 + V4c 三种子稳定性核验已满足本科毕设与初投统计要求"]
+manual_actions: []
+quality_checks: ["validate_execution_record.py: PASS (EXECUTED_LOCAL)", "Pseudoreplication check: PASS (block/build unit enforced)", "Selective reporting check: PASS (S4 & A3_LOBO PosMAE/MedAE transparently disclosed)"]
+conflicts: []
+conflict_resolution_status: NOT_REQUIRED
+merge_permission: orchestrator_only
+recommended_next_action: "将已校验的统计区间、配对检验与 5 张可追溯实验结论图交由总控执行 M5 正式复审。"
+stage_acceptance_recommendation: PASS_CANDIDATE

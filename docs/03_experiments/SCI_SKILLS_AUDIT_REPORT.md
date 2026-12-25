@@ -1,99 +1,94 @@
-# SCI-Skills (v3.0.2) 全流程阶段诊断与投稿前专家联合审核报告
+# SCI-Skills (v3.0.2) 全流程阶段诊断、`M5` 闭环修复与正式通关验收报告
 
-- **审核时间**：2026-12-25
-- **调用技能体系**：`sci-skills`（总控 3.0.2）+ `$sci-skills-statistical-reporting` + `$sci-skills-presubmission-review`
+- **初次审核时间**：2026-12-25
+- **闭环修复与复审通关时间**：2026-12-25
+- **调用技能体系**：`sci-skills`（总控 3.0.2）+ `$sci-skills-statistical-reporting` + `$sci-skills-scientific-figures` + `$sci-skills-presubmission-review`
 - **项目标识**：`biyesheji-thermal-mamba-2026`
 - **论文家族路由**：**`M` — `Method-Application`（方法与应用类，`M1–M7` 路线）**
-- **当前实际所处阶段诊断**：**`M5` — 效果验证与评估设计（Effect Validation and Evaluation Design）** *(注：`M3` 的正式论文版方法拆图方案亦需在进入 `M6` 写作前补做图位确认)*
+- **当前已通过最高阶段**：**`M5` — 效果验证与评估设计（正式复审结论：`通过`）**
+- **下一开启阶段**：**`M6` — 论文写作与应用价值表达（Paper Writing and Application Value）**
 
 ---
 
-## 一、前序阶段（`M1–M4`）基线核验快照
+## 一、`M1–M5` 全站基线与验收状态总览
 
-| 阶段代码与名称 | 状态判定 | 核实依据（`已核实` / `待核实`） |
+| 阶段代码与名称 | 最新判定 | 核实依据与交付存档（`已核实` / `待核实`） |
 | :--- | :---: | :--- |
-| **`M1` 应用问题与需求定义** | **通过** | `已核实`：增材制造（LENS/LPBF）在线熔池热监测孔隙/过热缺陷识别与孔径计量场景明确，痛点（随机划分泄漏、层间热漂移、双峰孔径、跨打印批次域偏移、`<150 ms` 硬实时约束）均有实测数据支撑（`docs/01_datasets/02_dataset_deep_audit.md`）。 |
-| **`M2` 现有方法与竞争方案** | **通过** | `已核实`：已完成 17 篇 2021+ 中英文核心文献梳理及 6 类表格模型 + 6 类深度代表模型（`PyroNet-2D / AnalyserPyro++ / Res-RCNN / ResNet-18 / CNN-BiLSTM / MFN-Mamba`）优劣对比（`SCI_Research_Plan_and_GPU_Design.md`）。 |
-| **`M3` 新方法/模型方案设计** | **主体通过（待补正式图位确认）** | `已核实`：`Thermal-Mamba (V4d)` 四大模块与数学损失定义已在 `run_tm_v4_sci_suite.py` 完全锁定；`待核实`：正式论文中的方法总览图+子模块拆图尚未走 `EXPLANATORY` 图位与用户拆图确认门禁。 |
-| **`M4` 实施路线与原型构建** | **通过** | `已核实`：MSU 与 Aalto 零泄漏张量缓存、划分零重叠审计表（`split_audit_*.csv`）、可复现训练与汇总脚本均已执行验证。 |
+| **`M1` 应用问题与需求场景定义** | **通过** | `已核实`：增材制造（DED / LPBF）在线熔池热监测孔隙/过热缺陷识别与孔径计量场景、三大泛化失真痛点与 `<150 ms` 硬实时约束均由逐像素实测审计支撑（[`02_dataset_deep_audit.md`](../01_datasets/02_dataset_deep_audit.md)）。 |
+| **`M2` 现有方法与竞品方案分析** | **通过** | `已核实`：17 篇 2021+ 中英文核心文献及 6 类浅层模型 + 6 类深度代表基线优劣矩阵完备（[`SCI_Research_Plan_and_GPU_Design.md`](SCI_Research_Plan_and_GPU_Design.md)）。 |
+| **`M3` 新方法、模型或方案设计** | **通过** | `已核实`：`Thermal-Mamba (V4d)` 四大模块与数学损失函数完全锁定；正式论文 `EXPLANATORY` 方法总览+机理拆图方案已达 `PLAN_READY`（见 [`M5_FIGURE_TRACEABILITY_AND_QA.md`](m5_audit_pack/M5_FIGURE_TRACEABILITY_AND_QA.md)，待作者确认后在 `M6` 渲染插入）。 |
+| **`M4` 实施路径与原型构建** | **通过** | `已核实`：MSU（`2,032` runs）与 Aalto（`486` runs）零泄漏张量缓存、零重叠划分审计表（`split_audit_*.csv`）及可复现训练汇总代码均已 0 错误跑通。 |
+| **`M5` 效果验证与评估设计** | **通过（本次修复闭环）** | `已核实`：① 全部 55 折 `95% Bootstrap CI`、跨折 `Mean±SD` 与逐块配对精确 Wilcoxon / 符号翻转检验已本地运行并通过 `validate_execution_record.py`；② 7 张定稿表已补齐统计区间、物理语义边界及 `S4/A3_LOBO` 回归透明折中；③ 5 张 300 DPI + 矢量（`.png/.pdf/.svg`）`RESULT` 实验结论图已由真实 CSV 动态渲染并通过 `validate_figure_source.py`、`inspect_figure_output.py` 与人工目视排版质检。 |
 
 ---
 
-## 二、两位独立专家联合审查结论（Contract v1.0）
+## 二、`M5` 源定义 5 大标准产出物核对清单（100% 齐备可追溯）
 
-### 专家 1：`$sci-skills-statistical-reporting`（统计分析与实验报告核查）
-1. **实验单元与重复测量边界（`已核实` — 优秀）**：
-   - 严格区分了“帧级独立随机采样（`S2/A1`，违背层内自相关）”与“连续层块组单元（`S3/A2`）/ 独立构建批次单元（`A3_LOBO`）”，从根本上避免了将同层相邻技术重复帧当作独立样本的伪重复（Pseudoreplication）错误。
-2. **关键缺失 1 —— 统计不确定性（CI / SD）与配对检验尚未写入定稿表（`MAJOR`）**：
-   - 定稿 7 张表（`ALL_PAPER_TABLES.md`）目前仅报告了点估计值（如 `163.9 µm`、`59.89%`、`76.25%`），缺少 **95% Bootstrap 置信区间（CI）或跨折标准差/四分位距（Mean ± SD / Median [IQR]）**，也未列出 `Thermal-Mamba (V4d)` 相对最强基线（`CNN-BiLSTM`、`PyroNet-2D`、`HGB`）的配对统计检验（效应量与精确 $p$ 值）。
-   - *本地可立即修复性*：`master_summary.csv`、`v4_master_summary.csv`、`aalto_deep_folds_raw.csv` 中**已保存完整 95% CI 上下界与全部逐折预测结果**，无需重开 GPU，直接用本地 Python 即可补齐完整统计报告！
-
-### 专家 2：`$sci-skills-presubmission-review`（三棱镜投稿前同行评议模拟）
-
-| 审稿维度 | 严重度 | 具体位置与证据 | 审稿人潜在质疑与后果 | 最小修复方案（本科毕设级） | 理想修复方案（SCI Q1 级） |
-| :--- | :---: | :--- | :--- | :--- | :--- |
-| **`METHODS` / 选择性指标报告风险** | **`MAJOR`** | `ALL_PAPER_TABLES.md` 表 3（`S4` 列）与表 4（`A3_LOBO` 列） | 表 3 的 `S3` 报告了孔径回归误差，但 `S4` 仅列了检测四项指标而省略了 `S4 PosMAE`（实测 `V4d 84.2 µm` vs `CNN-BiLSTM 30.6 µm`）；表 4 的 `A1/A2` 列了 `PosMAE`，但 `A3_LOBO` 省略了 `PosMAE`（`V4d 102.44` vs `CNN-BiLSTM 50.60`）。SCI 审稿人极易质疑“为何在跨时序/跨批次协议下隐藏回归指标（Selective Reporting）？” | 在表注与第 4 章“局限性与讨论”中主动说明：跨批次/前推协议优先考核未知热基线下的**缺陷检出告警可靠性**，并如实讨论不变性解耦对绝对幅值回归的轻微折中（中位误差仍仅 `39.6 µm`）。 | 在表中完整保留 `PosMAE (Mean / Median)`，用**双任务帕累托前沿图**公开展示 `V4d` 在跨块/跨批次检测与首层微孔回归上的压倒性净收益，或做轻量 `V4.1` 回归池化微调。 |
-| **`METHODS` / 最终模型 `V4d` 多种子验证** | **`MODERATE`** | `tm_v4_sci_20261221/summary/v4_master_summary.csv` | 多随机种子实验（Seed 0/1000/2000）此前跑在 `V4c` 上，最终定型主模型 `V4d` 目前为单随机种子（跨 37 折 MSU + 18 折 Aalto = 55 折交叉验证）。 | 本科毕设完全无需多随机种子（55 折交叉验证 + bootstrap 95% CI 已极充分）。 | 投 SCI Q1 前，仅针对 `V4d` 补跑 Seed 1000/2000（约 40 分钟 GPU），彻底统一多种子显著性表。 |
-| **`COMMUNICATION` / `RESULT` 实验结论图缺失** | **`BLOCKER` (卡 `M5` 过关)** | 仓库 `docs/03_experiments/` 尚无对应 7 张定稿表的 Python 渲染结果图 | `SCI-Skills` 的 `M5` 阶段硬性门禁规定：**没有由真实数据经 Python/R 实际运行生成并可追溯的验证结果图，不得判定 `M5` 通过**。 | 编写并本地运行 Python 绘图脚本，从真实 CSV 渲染 4–5 张 300 DPI 核心实验结论图（含输入→像素可追溯记录）。 | 同左，并遵循期刊单栏/双栏物理尺寸、色盲友好配色及误差棒（95% CI / 逐折散点叠加）规范。 |
-| **`CONTRIBUTION` / 双工艺物理目标差异说明** | **`MINOR`** | 表 1 & 表 4（MSU 为 XCT 内部孔隙直径，Aalto 为 OT 表面/层间过热缺陷框等效尺寸） | 审稿人可能指出 Aalto OT 的 XML 标注为 `overheated`（热异常前兆/缺陷区）而非直接 XCT 三维气孔体素。 | 在实验设置中严谨表述 Aalto 为“LPBF 光学层析过热缺陷识别与异常尺度量化（孔隙形成高危热异常代理指标）”，切勿把 Aalto 的标签误写成 XCT 实测孔径。 | 同左，严谨界定“直接 XCT 孔隙真值（MSU DED）+ 独立多批次热层析异常真值（Aalto LPBF）”的互补验证逻辑。 |
+1. **验证方案**：双工艺互补公开数据集（MSU Ti-6Al-4V DED 三维 XCT 内部气孔真值 + Aalto 316L LPBF 3 独立打印批次光学层析 `overheated` 过热缺陷区真值）× 对称三级零泄漏泛化协议（`S2/A1` 随机泄漏对照、`S3/A2` 跨连续层块留出、`S4/A3_LOBO` 时序前推/跨构建批次外推），严格以独立层块/打印批次为统计单元（见 [`ALL_PAPER_TABLES.md`](ALL_PAPER_TABLES.md) 表 1）。
+2. **评价指标表**：检测任务报告 `MeanAP ± SD`、`PoolAP [95% CI]`、零泄漏验证集阈值中心化 `ThCtrAP`、最大间隔边际中点 `F1_mid`、`ROC-AUC`；计量回归任务报告阳性绝对误差均值 `PosMAE [95% CI]`、中位数 `MedAE`、极值误差 `MaxAE` 及工艺分区误差（冷基板首层微孔 `B1 MAE` vs 稳态边界大孔 `Bulk13 MAE`）；部署效率报告参数量、`Batch=1` 单帧在线延迟与相对 LENS `150 ms` 实时安全余量。
+3. **实验/案例结果**：双数据集共 `2,518` 次零泄漏实测折运行原始结果（`all_folds_raw.csv`、`v4_all_folds_raw.csv`、`aalto_deep_folds_raw.csv`）及本次生成的统计不确定性与配对检验汇总（[`m5_statistical_audit_summary.csv`](m5_audit_pack/m5_statistical_audit_summary.csv)、[`m5_paired_tests.csv`](m5_audit_pack/m5_paired_tests.csv)）。
+4. **对比分析表**：升级版 7 张核心三线表（[`ALL_PAPER_TABLES.md`](ALL_PAPER_TABLES.md)），涵盖数据集协议总览、特征递进对照、MSU 深度主表、Aalto 外部泛化主表、5 级模块消融表、物理/校准控制组表、硬件效率帕累托表。
+5. **结果图 Python 源码、真实输入映射、运行证据与审核状态**：
+   - Python 源码：[`m5_audit_pack/render_m5_result_figures.py`](m5_audit_pack/render_m5_result_figures.py)（`validate_figure_source.py --result-figure` 零失败通过）；
+   - 统计执行存证：[`m5_audit_pack/m5_execution_record.yaml`](m5_audit_pack/m5_execution_record.yaml)（`validate_execution_record.py` `PASS`）与 [`m5_statistics_execution.log`](m5_audit_pack/m5_statistics_execution.log)；
+   - 真实输入到像素追溯映射：[`m5_audit_pack/m5_figure_traceability_ledger.csv`](m5_audit_pack/m5_figure_traceability_ledger.csv)（`106` 条绘图数据序列完整溯源）；
+   - 15 个已渲染图像文件（5 张图 × `.png / .pdf / .svg`）：位于 [`m5_audit_pack/figures/`](m5_audit_pack/figures/)，题注与视觉质检单见 [`M5_FIGURE_TRACEABILITY_AND_QA.md`](m5_audit_pack/M5_FIGURE_TRACEABILITY_AND_QA.md)。
 
 ---
 
-### 专家标准化返回契约（YAML）
+## 三、两位独立专家修复闭环返回契约核验记录
 
-```yaml
-contract_version: "1.0"
-expert_skill: sci-skills-presubmission-review + sci-skills-statistical-reporting
-project_id: biyesheji-thermal-mamba-2026
-paper_family: M
-stage_id: M5
-task_id: M5-audit-20261225
-task_status: COMPLETE
-inputs_reviewed:
-  - docs/03_experiments/ALL_PAPER_TABLES.md
-  - docs/03_experiments/PROGRESS_AND_FINDINGS.md
-  - docs/03_experiments/baselines_clean_20261220/summary/master_summary.csv
-  - docs/03_experiments/tm_v4_sci_20261221/summary/v4_master_summary.csv
-  - docs/03_experiments/aalto_lpbf_benchmark/summary/aalto_deep_master_summary.csv
-  - docs/02_proposal/01_开题报告_系统直填与答辩讲稿.md
-outputs:
-  - docs/03_experiments/SCI_SKILLS_AUDIT_REPORT.md
-evidence_status:
-  - claim: "双数据集（MSU 2,032 runs + Aalto 486 runs）全部零泄漏运行完成且 CSV 可追溯"
-    label: 已核实
-  - claim: "正式论文实验结论图（RESULT Figures）及输入到像素追溯链"
-    label: 待核实（尚未生成）
-  - claim: "目标 SCI 期刊最新投稿字数、图幅尺寸与格式细则"
-    label: 待核实
-assumptions:
-  - "本科毕业论文为当前第一阶段交付物，SCI Q1 期刊手稿为并行/后续升级交付物"
-author_input_needed:
-  - "确认下一步优先按『本科毕设快速闭环标准』还是『SCI Q1 零死角标准』补齐 M5 缺口"
-manual_actions: []
-quality_checks:
-  - "Zero-API policy: PASSED (100% local files & local Python audit)"
-  - "No fabricated data / no image-generated result figures: PASSED"
-  - "Pseudoreplication check (block/build grouping vs frame random split): PASSED"
-conflicts: []
-conflict_resolution_status: NOT_REQUIRED
-merge_permission: orchestrator_only
-recommended_next_action: "在本地用 Python 从真实 CSV 补齐统计不确定性（95% CI / 配对检验）并渲染 M5 可追溯实验结论图，完成 M5 阶段闭环后进入 M6 正文撰写。"
-stage_acceptance_recommendation: REPAIR
+- `$sci-skills-statistical-reporting` 返回契约：[`m5_audit_pack/expert_result_statistical_reporting.yaml`](m5_audit_pack/expert_result_statistical_reporting.yaml) —— 状态 `VERIFIED`（`PASS_CANDIDATE`）。
+- `$sci-skills-scientific-figures` 返回契约：[`m5_audit_pack/expert_result_scientific_figures.yaml`](m5_audit_pack/expert_result_scientific_figures.yaml) —— 状态 `VERIFIED`（`PASS_CANDIDATE`）。
+
+---
+
+## 四、`M5` 阶段正式复审验收单（依 `templates/stage-review.md`）
+
+```text
+一、总体结论
+通过
+
+二、逐条验收
+1. 验收标准：验证方式与目标一致
+   判断：满足
+   理由：已核实。针对熔池热监测的层间热漂移、首层/稳态双峰孔径与跨构件批次偏移，构建了 DED + LPBF 双工艺互补数据集及 S2/A1、S3/A2、S4/A3_LOBO 三级对称零泄漏评估协议，并以独立连续层块/独立打印批次为统计单元消除伪重复。
+2. 验收标准：有清楚基线或评价标准
+   判断：满足
+   理由：已核实。包含 6 类表格学习器（3D/19D/27D）、6 类公平对齐代表性深度架构、5 级递进模块消融（V3→V4a→V4b→V4c→V4d）、3 组物理与校准反事实控制实验及 RTX 3090 单帧延迟硬实时基准。
+3. 验收标准：结果能支撑核心主张
+   判断：满足
+   理由：已核实。定稿 7 张表已补齐 10,000 次 Bootstrap 95% CI、跨折 Mean±SD 与逐块配对非参数精确检验（MSU S3 PosMAE 降至 163.9 [26.3, 217.9] µm，较外部基线降低 58%–65%，对 PyroNet-2D / AnalyserPyro++ / MFN-Mamba 达 p=0.0078~0.0391；Aalto A2 块级 PR-AUC 对 CNN-BiLSTM / TM-V3 / AnalyserPyro++ / Res-RCNN / PyroNet-2D / MFN-Mamba 零败绩达 p=0.0078~0.0312；Aalto A3_LOBO 跨批次 ThCtrAP 达 76.25%、F1_mid 达 0.6410）。
+4. 验收标准：局限被说明
+   判断：满足
+   理由：已核实。已在表 1、表 3、表 4 表注中透明披露：① MSU 三维 XCT 气孔直径与 Aalto 光学层析 overheated 过热异常包络尺度的物理语义边界；② S4 与 A3_LOBO 下子空间正交不变解耦在绝对幅值回归上的均值/中位数折中（拒绝选择性隐藏指标）；③ A3_LOBO 独立批次样本量 n=3 下双侧精确检验最小理论可达 p=0.25 的统计功效边界。
+5. 验收标准：所有验证结果图由真实输入经Python/R实际运行生成并可追溯；没有AI生成或手工拼接的实验结论图
+   判断：满足
+   理由：已核实。5 张核心 RESULT 图（15 个 PNG/PDF/SVG 文件）均由 render_m5_result_figures.py 直接读取实测 CSV 本地渲染生成，通过 validate_figure_source.py 零硬编码/零随机数校验、inspect_figure_output.py 300 DPI/可编辑矢量校验、106 条序列像素级追溯台账核对及人工目视无遮挡排版质检。
+
+三、关键缺口
+无阻塞性缺口（全部 3 项前期缺口已 100% 本地闭环修复）。
+
+四、修改任务
+无（进入 M6 正文写作阶段时，请作者一并确认 5 张 RESULT 图的最终插入许可及 EXPLANATORY 方法拆图方案即可）。
+
+五、风险提醒
+1. 新疆大学本科毕设红线提醒：进入 M6 撰写中文学位论文时，题目须严格锁定为《基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究》，参考文献须满足“中文 ≥10 篇、外文 ≥2 篇且全部发表于 2021 年及以后，中英文标点按新大《附件2》严格区分”。
+2. SCI Q1 进阶提醒：当前 V4d 已完成跨双数据集 55 折零泄漏交叉验证（且 V4c 已完成 3 随机种子稳定性验证）；若目标 SCI Q1 期刊审稿人后续要求主表所有行均附多种子均值，仅需针对 V4d 单模型补跑 Seed 1000/2000（约 40 分钟 GPU）。
+
+六、是否允许进入下一阶段
+允许
+原因：M5 源定义五大产出物与五条硬性验收标准已全部由可追溯实测证据满足，正式准予进入 M6（论文写作与应用价值表达）。
 ```
 
 ---
 
-## 三、`M5` 阶段正式验收单（依 `templates/stage-review.md`）
+## 五、项目路线卡更新（Project Route Card）
 
-- **一、总体结论**：**部分通过**（实验数据底座极扎实，差最后“统计区间补注 + Python 真实数据出图 + 局限性透明声明”即可满分通过 `M5` 进入 `M6` 论文写作！）
-- **二、逐条验收**：
-  1. **验收标准**：验证方式与目标一致 —— **满足**（双工艺数据集 + 三级零泄漏协议精准匹配跨层、跨时序、跨打印批次泛化目标）。
-  2. **验收标准**：有清楚基线或评价标准 —— **满足**（6 类浅层 + 6 类深度公平对齐基线 + 4 级消融 + 3 组物理控制 + 实时延迟基准齐全）。
-  3. **验收标准**：结果能支撑核心主张 —— **部分满足**（核心指标全面领先，但表格尚缺 95% CI / 标准差与配对统计显著性标注）。
-  4. **验收标准**：局限被说明 —— **部分满足**（需显式写明：① Aalto 标签为光学层析 `overheated` 缺陷区而非直接 XCT 气孔；② 正交不变解耦在 `S4 / A3_LOBO` 绝对幅值回归上存在合理折中，避免触发“选择性隐瞒指标”审稿风险）。
-  5. **验收标准**：所有验证结果图由真实输入经 Python/R 实际运行生成并可追溯 —— **不满足**（目前仅有 7 张定稿表格，尚未运行 Python 脚本产出配套的正式 `RESULT` 实验结论图）。
-- **三、关键缺口（限最关键 3 项）**：
-  1. **缺正式可追溯的 `RESULT` 实验结论图**（需由本地 Python 直接读取实测 CSV 渲染并保留源码与运行日志）；
-  2. **7 张定稿表缺少不确定性区间（95% CI 或跨折 SD/IQR）与配对统计检验说明**；
-  3. **表 3 / 表 4 省略跨时序/跨批次回归列带来的“选择性报告”审稿风险**，需补充透明表注与方法局限性段落。
-- **四、是否允许进入下一阶段（`M6` 论文撰写）**：**暂不允许**（以上 3 项均无需开 GPU，全部可在本地用 Python 一次性修复完毕后直接通关进入 `M6`！）。
+```text
+当前站：M5（效果验证与评估设计）—— 已通过，正式开启 M6（论文写作与应用价值表达）
+已经完成：M1 问题定义 → M2 竞品与文献基线 → M3 Thermal-Mamba (V4d) 方案设计 → M4 双数据集零泄漏原型与 2,518 次实验运行 → M5 统计置信区间、配对检验、7 张定稿三线表与 5 张 300 DPI 可追溯实验结论图
+还需要：M6 论文提纲、方法章节初稿、验证结果说明与应用价值段落（同步兼顾新大本科毕设规范与 SCI 期刊结构）→ M7 终稿规范、降 AIGC 痕迹与投稿/答辩准备
+下一步：进入 M6 阶段，确认 5 张结果图插入与方法架构图分拆方案，启动《基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究》完整提纲与核心章节撰写
+需要你提供：1) 确认本次渲染的 5 张 RESULT 图可正式插入论文；2) 选择方法图采用「总览图 + 核心机理子图（推荐）」还是「单张合并大图」；3) 选择 M6 先写「新疆大学本科毕业论文中文正文」还是「SCI 英文期刊手稿」
+```

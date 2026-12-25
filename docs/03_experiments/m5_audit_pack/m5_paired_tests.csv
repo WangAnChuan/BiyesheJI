@@ -1,0 +1,81 @@
+dataset,protocol,metric,n_paired_units,unit_definition,reference_model,comparator_model,weighted_pool_diff,unweighted_fold_mean_diff,fold_median_diff,win_tie_loss,exact_weighted_signflip_p,exact_unweighted_signflip_p,wilcoxon_exact_p
+MSU_DED,S3,PosMAE_um (lower=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,PyroNet-2D,-277.12,-91.77,-55.46,8-0-1,0.0078,0.0117,0.0117
+MSU_DED,S3,Fold_PR_AUC_pct (higher=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,PyroNet-2D,-8.99,-0.67,0.0,1-6-2,,1.0,1.0
+MSU_DED,S3,PosMAE_um (lower=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,AnalyserPyro++,-291.41,-77.86,-15.8,8-0-1,0.0078,0.0078,0.0078
+MSU_DED,S3,Fold_PR_AUC_pct (higher=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,AnalyserPyro++,-8.25,1.51,0.0,1-6-2,,1.0,1.0
+MSU_DED,S3,PosMAE_um (lower=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,Res-RCNN (img-only),-288.68,-74.87,-26.81,6-0-3,0.2305,0.3242,0.4258
+MSU_DED,S3,Fold_PR_AUC_pct (higher=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,Res-RCNN (img-only),-7.53,-1.55,0.0,2-5-2,,0.875,1.0
+MSU_DED,S3,PosMAE_um (lower=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,ResNet-18,-303.09,-66.16,-9.77,5-0-4,0.3164,0.3008,0.3008
+MSU_DED,S3,Fold_PR_AUC_pct (higher=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,ResNet-18,-8.08,-1.04,0.0,1-6-2,,1.0,1.0
+MSU_DED,S3,PosMAE_um (lower=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,CNN-BiLSTM,-229.38,-57.22,2.73,4-0-5,0.2422,0.2422,0.7344
+MSU_DED,S3,Fold_PR_AUC_pct (higher=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,CNN-BiLSTM,-8.19,-0.53,0.0,1-6-2,,1.0,1.0
+MSU_DED,S3,PosMAE_um (lower=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,MFN-Mamba,-311.11,-122.94,-110.48,7-0-2,0.0391,0.0469,0.0547
+MSU_DED,S3,Fold_PR_AUC_pct (higher=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,MFN-Mamba,-5.51,0.56,0.0,4-3-2,,0.9375,0.8438
+MSU_DED,S3,PosMAE_um (lower=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,Thermal-Mamba V3,-173.99,-37.05,12.93,4-0-5,0.4375,0.4648,0.9102
+MSU_DED,S3,Fold_PR_AUC_pct (higher=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,Thermal-Mamba V3,-7.09,-0.02,0.0,1-6-2,,1.0,1.0
+MSU_DED,S3,PosMAE_um (lower=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,Thermal-Mamba V4c,-6.85,-5.75,-7.87,5-0-4,0.3477,0.5586,0.6523
+MSU_DED,S3,Fold_PR_AUC_pct (higher=better),9,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,Thermal-Mamba V4c,-0.15,-0.22,0.0,1-6-2,,0.75,0.75
+MSU_DED,S4,PosMAE_um (lower=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,PyroNet-2D,3.11,8.81,-0.23,3-0-2,1.0,0.625,0.8125
+MSU_DED,S4,Fold_PR_AUC_pct (higher=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,PyroNet-2D,1.96,2.22,0.0,1-4-0,,1.0,
+MSU_DED,S4,PosMAE_um (lower=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,AnalyserPyro++,1.92,18.0,-4.99,3-0-2,1.0,0.75,1.0
+MSU_DED,S4,Fold_PR_AUC_pct (higher=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,AnalyserPyro++,16.28,14.39,0.0,2-3-0,,0.5,0.5
+MSU_DED,S4,PosMAE_um (lower=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,Res-RCNN (img-only),-24.38,-2.05,-7.42,3-0-2,0.375,0.9375,1.0
+MSU_DED,S4,Fold_PR_AUC_pct (higher=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,Res-RCNN (img-only),2.84,2.67,0.0,2-3-0,,0.5,0.5
+MSU_DED,S4,PosMAE_um (lower=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,ResNet-18,48.7,48.79,64.14,0-0-5,0.0625,0.0625,0.0625
+MSU_DED,S4,Fold_PR_AUC_pct (higher=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,ResNet-18,5.29,4.69,5.0,3-2-0,,0.25,0.25
+MSU_DED,S4,PosMAE_um (lower=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,CNN-BiLSTM,53.51,61.61,73.56,0-0-5,0.0625,0.0625,0.0625
+MSU_DED,S4,Fold_PR_AUC_pct (higher=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,CNN-BiLSTM,1.86,1.67,0.0,2-3-0,,0.5,0.5
+MSU_DED,S4,PosMAE_um (lower=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,MFN-Mamba,-142.26,-100.56,-143.71,4-0-1,0.125,0.1875,0.1875
+MSU_DED,S4,Fold_PR_AUC_pct (higher=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,MFN-Mamba,5.6,4.7,0.0,2-3-0,,0.5,0.5
+MSU_DED,S4,PosMAE_um (lower=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,Thermal-Mamba V3,56.47,62.3,66.14,0-0-5,0.0625,0.0625,0.0625
+MSU_DED,S4,Fold_PR_AUC_pct (higher=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,Thermal-Mamba V3,4.52,4.37,0.0,2-3-0,,0.5,0.5
+MSU_DED,S4,PosMAE_um (lower=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,Thermal-Mamba V4c,-61.61,-50.83,-28.59,5-0-0,0.0625,0.0625,0.0625
+MSU_DED,S4,Fold_PR_AUC_pct (higher=better),5,Independent 6-layer block with >=1 XCT pore,Thermal-Mamba V4d,Thermal-Mamba V4c,2.94,2.89,0.0,2-3-0,,0.5,0.5
+Aalto_LPBF,A2_Block10F,Fold_PR_AUC_pct (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,PyroNet-2D,4.49,16.17,8.54,6-3-0,,0.0312,0.0312
+Aalto_LPBF,A2_Block10F,Fold_F1_mid (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,PyroNet-2D,-0.058,-0.0491,0.0,3-2-4,,0.875,0.9375
+Aalto_LPBF,A2_Block10F,PosMAE_milli (lower=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,PyroNet-2D,-58.73,-21.75,-11.42,7-0-2,0.3164,0.2617,0.1289
+Aalto_LPBF,A2_Block10F,Fold_PR_AUC_pct (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,AnalyserPyro++,3.9,22.98,6.11,7-2-0,,0.0156,0.0156
+Aalto_LPBF,A2_Block10F,Fold_F1_mid (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,AnalyserPyro++,0.0671,0.0122,0.0305,6-2-1,,0.8594,0.2969
+Aalto_LPBF,A2_Block10F,PosMAE_milli (lower=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,AnalyserPyro++,-10.59,2.76,-7.02,6-0-3,0.5273,0.9219,0.5703
+Aalto_LPBF,A2_Block10F,Fold_PR_AUC_pct (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,Res-RCNN (img-only),8.67,33.37,27.69,7-2-0,,0.0156,0.0156
+Aalto_LPBF,A2_Block10F,Fold_F1_mid (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,Res-RCNN (img-only),0.3237,0.0438,0.0,4-1-4,,0.7812,0.7422
+Aalto_LPBF,A2_Block10F,PosMAE_milli (lower=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,Res-RCNN (img-only),-113.07,-58.01,-20.6,7-0-2,0.0586,0.0195,0.0195
+Aalto_LPBF,A2_Block10F,Fold_PR_AUC_pct (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,ResNet-18,5.35,17.87,7.93,5-3-1,,0.125,0.1562
+Aalto_LPBF,A2_Block10F,Fold_F1_mid (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,ResNet-18,0.0251,0.0489,0.0,4-2-3,,0.125,0.2188
+Aalto_LPBF,A2_Block10F,PosMAE_milli (lower=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,ResNet-18,-56.55,-14.01,-3.19,6-0-3,0.2734,0.5195,0.5703
+Aalto_LPBF,A2_Block10F,Fold_PR_AUC_pct (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,CNN-BiLSTM,4.49,26.67,14.07,8-1-0,,0.0078,0.0078
+Aalto_LPBF,A2_Block10F,Fold_F1_mid (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,CNN-BiLSTM,0.2072,0.1354,0.0,4-3-2,,0.125,0.1562
+Aalto_LPBF,A2_Block10F,PosMAE_milli (lower=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,CNN-BiLSTM,-17.96,-1.95,-1.53,5-0-4,0.3672,0.7852,0.6523
+Aalto_LPBF,A2_Block10F,Fold_PR_AUC_pct (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,MFN-Mamba,4.53,11.49,12.23,6-3-0,,0.0312,0.0312
+Aalto_LPBF,A2_Block10F,Fold_F1_mid (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,MFN-Mamba,-0.0661,-0.0712,0.0011,5-1-3,,0.8125,0.8438
+Aalto_LPBF,A2_Block10F,PosMAE_milli (lower=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,MFN-Mamba,-78.55,-32.89,-3.48,5-0-4,0.2148,0.3398,0.4961
+Aalto_LPBF,A2_Block10F,Fold_PR_AUC_pct (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,Thermal-Mamba V3,5.38,24.32,34.06,8-1-0,,0.0078,0.0078
+Aalto_LPBF,A2_Block10F,Fold_F1_mid (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,Thermal-Mamba V3,0.1337,0.0932,0.0,4-3-2,,0.125,0.1562
+Aalto_LPBF,A2_Block10F,PosMAE_milli (lower=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,Thermal-Mamba V3,-29.73,-11.75,1.39,3-1-5,0.375,0.5938,0.9453
+Aalto_LPBF,A2_Block10F,Fold_PR_AUC_pct (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,Thermal-Mamba V4c,1.7,2.44,0.0,2-4-3,,0.625,0.8125
+Aalto_LPBF,A2_Block10F,Fold_F1_mid (higher=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,Thermal-Mamba V4c,0.0217,-0.0074,0.0,4-2-3,,0.9062,0.8125
+Aalto_LPBF,A2_Block10F,PosMAE_milli (lower=better),9,Contiguous layer block with >=1 OT defect (n=9),Thermal-Mamba V4d,Thermal-Mamba V4c,-19.31,-0.92,1.48,4-0-5,0.4648,0.9375,1.0
+Aalto_LPBF,A3_LOBO3F,Fold_PR_AUC_pct (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,PyroNet-2D,10.8,7.55,8.05,3-0-0,,0.25,0.25
+Aalto_LPBF,A3_LOBO3F,Fold_F1_mid (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,PyroNet-2D,0.5466,0.2107,0.0,1-1-1,,1.0,1.0
+Aalto_LPBF,A3_LOBO3F,PosMAE_milli (lower=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,PyroNet-2D,-26.61,-72.57,-47.97,3-0-0,0.25,0.25,0.25
+Aalto_LPBF,A3_LOBO3F,Fold_PR_AUC_pct (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,AnalyserPyro++,10.82,11.86,11.47,3-0-0,,0.25,0.25
+Aalto_LPBF,A3_LOBO3F,Fold_F1_mid (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,AnalyserPyro++,0.7186,0.2861,0.0276,2-1-0,,0.5,0.5
+Aalto_LPBF,A3_LOBO3F,PosMAE_milli (lower=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,AnalyserPyro++,-7.94,-2.65,-2.21,2-0-1,0.75,0.75,0.75
+Aalto_LPBF,A3_LOBO3F,Fold_PR_AUC_pct (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,Res-RCNN (img-only),0.21,-1.81,0.31,2-0-1,,1.0,1.0
+Aalto_LPBF,A3_LOBO3F,Fold_F1_mid (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,Res-RCNN (img-only),0.4828,0.1742,-0.0005,1-0-2,,1.0,1.0
+Aalto_LPBF,A3_LOBO3F,PosMAE_milli (lower=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,Res-RCNN (img-only),-9.26,-1.8,-3.81,2-0-1,0.5,0.75,0.75
+Aalto_LPBF,A3_LOBO3F,Fold_PR_AUC_pct (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,ResNet-18,11.08,12.66,11.48,3-0-0,,0.25,0.25
+Aalto_LPBF,A3_LOBO3F,Fold_F1_mid (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,ResNet-18,0.6734,0.2753,0.0483,2-1-0,,0.5,0.5
+Aalto_LPBF,A3_LOBO3F,PosMAE_milli (lower=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,ResNet-18,-21.33,-48.18,-11.71,3-0-0,0.25,0.25,0.25
+Aalto_LPBF,A3_LOBO3F,Fold_PR_AUC_pct (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,CNN-BiLSTM,17.95,14.48,19.78,3-0-0,,0.25,0.25
+Aalto_LPBF,A3_LOBO3F,Fold_F1_mid (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,CNN-BiLSTM,0.3758,0.1666,0.0408,3-0-0,,0.25,0.25
+Aalto_LPBF,A3_LOBO3F,PosMAE_milli (lower=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,CNN-BiLSTM,51.84,10.21,8.48,1-0-2,0.75,0.75,0.75
+Aalto_LPBF,A3_LOBO3F,Fold_PR_AUC_pct (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,MFN-Mamba,-0.08,-1.72,-2.43,1-0-2,,0.5,0.5
+Aalto_LPBF,A3_LOBO3F,Fold_F1_mid (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,MFN-Mamba,0.6026,0.2124,-0.0032,1-0-2,,1.0,1.0
+Aalto_LPBF,A3_LOBO3F,PosMAE_milli (lower=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,MFN-Mamba,-18.39,-57.94,-68.9,3-0-0,0.25,0.25,0.25
+Aalto_LPBF,A3_LOBO3F,Fold_PR_AUC_pct (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,Thermal-Mamba V3,3.69,6.78,3.86,2-0-1,,0.5,0.5
+Aalto_LPBF,A3_LOBO3F,Fold_F1_mid (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,Thermal-Mamba V3,0.4916,0.2009,0.028,3-0-0,,0.25,0.25
+Aalto_LPBF,A3_LOBO3F,PosMAE_milli (lower=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,Thermal-Mamba V3,29.27,3.78,8.42,1-0-2,0.5,0.75,0.75
+Aalto_LPBF,A3_LOBO3F,Fold_PR_AUC_pct (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,Thermal-Mamba V4c,18.76,3.39,0.27,2-0-1,,0.75,0.75
+Aalto_LPBF,A3_LOBO3F,Fold_F1_mid (higher=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,Thermal-Mamba V4c,0.5079,0.2142,0.0638,2-0-1,,0.5,0.5
+Aalto_LPBF,A3_LOBO3F,PosMAE_milli (lower=better),3,Independent LPBF print build (n=3; min exact 2-sided p=0.25),Thermal-Mamba V4d,Thermal-Mamba V4c,-2.29,-2.41,-3.17,2-0-1,0.75,0.75,0.75
