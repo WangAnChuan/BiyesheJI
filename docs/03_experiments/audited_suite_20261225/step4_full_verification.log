@@ -1,0 +1,9 @@
+=== [Step 4] Running Forensic Verification & Summary (mode=full) ===
+[PASS] Pre-registration & Zero-Leak Split Audits verified.
+              suite  total_fold_jsons  verified_csvs  max_ap_recompute_diff_pct  max_f1_recompute_diff  max_mae_recompute_diff_unit
+        msu_tabular              1038           1038                        0.0                    0.0                 2.273737e-13
+      aalto_tabular               324            324                        0.0                    0.0                 5.684342e-14
+meltpoolnet_tabular               360            360                        0.0                    0.0                 0.000000e+00
+           msu_deep              1221           1221                        0.0                    0.0                 1.136868e-13
+         aalto_deep               396            396                        0.0                    0.0                 5.684342e-14
+=== [Step 4 FULL VERIFICATION PASSED (0 ERRORS, ZERO PRECISION DRIFT)] ===

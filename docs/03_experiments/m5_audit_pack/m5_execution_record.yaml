@@ -1,13 +1,13 @@
 project_id: biyesheji-thermal-mamba-2026
 paper_family: M
 stage_id: M5
-task_id: M5-stat-repair-20261225
+task_id: M5-audited-3seed-20261226
 execution_status: EXECUTED_LOCAL
 software_version: "Python 3.12.10; numpy 2.5.5; pandas 3.1.1; scipy 1.18.1"
-sample_unit: "MSU DED: contiguous 6-layer block (S3 n=9 positive blocks, S4 n=5 forward blocks); Aalto LPBF: contiguous layer block (A2 n=9 positive blocks) and independent print build (A3_LOBO n=3 builds)"
-random_seed: 20261225
+sample_unit: "MSU DED: independent 6-layer block (S3/S3_Buf1L n=9 positive blocks, S4/S4_Buf1L n=5 forward blocks) and whole-layer group (S_Layer5F n=5), averaged over 3 random seeds first; Aalto LPBF: contiguous intra-build block (A2 n=9 positive blocks) and independent print build (A3_LOBO3F n=3 builds), averaged over 3 random seeds first"
+random_seed: 20261226
 bootstrap_resamples: 10000
-input_files: [../baselines_clean_20261220/summary/master_summary.csv, ../baselines_clean_20261220/summary/all_folds_raw.csv, ../baselines_clean_20261220/summary/fair_calibration_diagnostic.csv, ../tm_v4_sci_20261221/summary/v4_master_summary.csv, ../tm_v4_sci_20261221/summary/v4_all_folds_raw.csv, ../aalto_lpbf_benchmark/summary/aalto_deep_master_summary.csv, ../aalto_lpbf_benchmark/summary/aalto_deep_folds_raw.csv, ../aalto_lpbf_benchmark/tabular_results/aalto_tabular_summary.csv, ../aalto_lpbf_benchmark/split_audit_aalto.csv]
+input_files: [../audited_suite_20261225/final_audited_summaries/msu_deep_multiseed_summary.csv, ../audited_suite_20261225/final_audited_summaries/msu_deep_all_folds_with_nested.csv, ../audited_suite_20261225/final_audited_summaries/aalto_deep_multiseed_summary.csv, ../audited_suite_20261225/final_audited_summaries/aalto_deep_all_folds_with_nested.csv, ../audited_suite_20261225/msu_tabular/msu_tabular_master_summary.csv, ../audited_suite_20261225/aalto_tabular/aalto_tabular_master_summary.csv, ../audited_suite_20261225/metadata/verification_report_full.csv]
 analysis_source: [compute_m5_statistics.py]
 execution_log: [m5_statistics_execution.log]
 output_files: [m5_statistical_audit_summary.csv, m5_paired_tests.csv]

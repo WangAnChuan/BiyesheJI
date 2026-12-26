@@ -1,0 +1,9 @@
+[PROFILE] dl_pyronet2d_3ch_27d         | Params=0.4316M | Lat(B=1)=1.17ms | FPS(B=32)=6947.2
+[PROFILE] dl_analyserpyropp_3ch_27d    | Params=0.4396M | Lat(B=1)=1.29ms | FPS(B=32)=7038.0
+[PROFILE] dl_res_rcnn_3ch_imgonly      | Params=2.4241M | Lat(B=1)=1.81ms | FPS(B=32)=3218.4
+[PROFILE] dl_resnet18_3ch_27d          | Params=11.2564M | Lat(B=1)=2.37ms | FPS(B=32)=5516.9
+[PROFILE] dl_cnn_bilstm_3ch_27d        | Params=0.1180M | Lat(B=1)=1.30ms | FPS(B=32)=23639.3
+[PROFILE] dl_mfn_mamba_3ch_27d         | Params=0.0978M | Lat(B=1)=1.71ms | FPS(B=32)=19204.6
+[PROFILE] dl_tm_v3_3ch_27d             | Params=0.4328M | Lat(B=1)=5.17ms | FPS(B=32)=6146.0
+[PROFILE] tm_v4c_asym_bimodal          | Params=0.4546M | Lat(B=1)=6.26ms | FPS(B=32)=5147.1
+[PROFILE] tm_v4d_asym_bimodal_orth     | Params=0.4546M | Lat(B=1)=6.27ms | FPS(B=32)=5088.9

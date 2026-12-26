@@ -1,0 +1,52 @@
+=== [GPU SUITE LAUNCH] Starting 4 parallel CUDA shards on RTX 3090 ===
+2026-12-26T04:59:50Z
+Sat Dec 26 12:59:50 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.105.08             Driver Version: 580.105.08     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  |   00000000:56:00.0 Off |                  N/A |
+| 30%   26C    P8             25W /  350W |       0MiB /  24576MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Started shard 0 (PID=1223)
+Started shard 1 (PID=1224)
+Started shard 2 (PID=1225)
+Started shard 3 (PID=1226)
+Shard 0 finished cleanly.
+Shard 1 finished cleanly.
+Shard 2 finished cleanly.
+Shard 3 finished cleanly.
+=== Running Uncontended Single-Process Hardware Latency Profile ===
+[PROFILE] dl_pyronet2d_3ch_27d         | Params=0.4316M | Lat(B=1)=1.17ms | FPS(B=32)=6947.2
+[PROFILE] dl_analyserpyropp_3ch_27d    | Params=0.4396M | Lat(B=1)=1.29ms | FPS(B=32)=7038.0
+[PROFILE] dl_res_rcnn_3ch_imgonly      | Params=2.4241M | Lat(B=1)=1.81ms | FPS(B=32)=3218.4
+[PROFILE] dl_resnet18_3ch_27d          | Params=11.2564M | Lat(B=1)=2.37ms | FPS(B=32)=5516.9
+[PROFILE] dl_cnn_bilstm_3ch_27d        | Params=0.1180M | Lat(B=1)=1.30ms | FPS(B=32)=23639.3
+[PROFILE] dl_mfn_mamba_3ch_27d         | Params=0.0978M | Lat(B=1)=1.71ms | FPS(B=32)=19204.6
+[PROFILE] dl_tm_v3_3ch_27d             | Params=0.4328M | Lat(B=1)=5.17ms | FPS(B=32)=6146.0
+[PROFILE] tm_v4c_asym_bimodal          | Params=0.4546M | Lat(B=1)=6.26ms | FPS(B=32)=5147.1
+[PROFILE] tm_v4d_asym_bimodal_orth     | Params=0.4546M | Lat(B=1)=6.27ms | FPS(B=32)=5088.9
+=== Running Step 4 Full Forensic Verification & Multi-Seed Summarizer ===
+=== [Step 4] Running Forensic Verification & Summary (mode=full) ===
+[PASS] Pre-registration & Zero-Leak Split Audits verified.
+              suite  total_fold_jsons  verified_csvs  max_ap_recompute_diff_pct  max_f1_recompute_diff  max_mae_recompute_diff_unit
+        msu_tabular              1038           1038                        0.0                    0.0                 2.273737e-13
+      aalto_tabular               324            324                        0.0                    0.0                 5.684342e-14
+meltpoolnet_tabular               360            360                        0.0                    0.0                 0.000000e+00
+           msu_deep              1221           1221                        0.0                    0.0                 1.136868e-13
+         aalto_deep               396            396                        0.0                    0.0                 5.684342e-14
+=== [Step 4 FULL VERIFICATION PASSED (0 ERRORS, ZERO PRECISION DRIFT)] ===
+=== ALL AUDITED GPU EXPERIMENTS & VERIFICATION 100% COMPLETE ===
+2026-12-26T05:39:29Z

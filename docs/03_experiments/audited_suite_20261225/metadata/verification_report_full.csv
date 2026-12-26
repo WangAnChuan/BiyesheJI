@@ -1,0 +1,6 @@
+suite,total_fold_jsons,verified_csvs,max_ap_recompute_diff_pct,max_f1_recompute_diff,max_mae_recompute_diff_unit
+msu_tabular,1038,1038,0.0,0.0,2.2737367544323206e-13
+aalto_tabular,324,324,0.0,0.0,5.684341886080802e-14
+meltpoolnet_tabular,360,360,0.0,0.0,0.0
+msu_deep,1221,1221,0.0,0.0,1.1368683772161603e-13
+aalto_deep,396,396,0.0,0.0,5.684341886080802e-14

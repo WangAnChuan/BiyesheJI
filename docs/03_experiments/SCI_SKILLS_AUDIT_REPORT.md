@@ -1,7 +1,7 @@
 # SCI-Skills (v3.0.2) 全流程阶段诊断、`M5` 闭环修复与正式通关验收报告
 
 - **初次审核时间**：2026-12-25
-- **闭环修复与复审通关时间**：2026-12-25
+- **闭环修复与复审通关时间**：2026-12-26（已升级对齐 `audited_suite_20261225` 全 3 随机种子、`3,339` 次零漂移审计终版）
 - **调用技能体系**：`sci-skills`（总控 3.0.2）+ `$sci-skills-statistical-reporting` + `$sci-skills-scientific-figures` + `$sci-skills-presubmission-review`
 - **项目标识**：`biyesheji-thermal-mamba-2026`
 - **论文家族路由**：**`M` — `Method-Application`（方法与应用类，`M1–M7` 路线）**
@@ -17,8 +17,8 @@
 | **`M1` 应用问题与需求场景定义** | **通过** | `已核实`：增材制造（DED / LPBF）在线熔池热监测孔隙/过热缺陷识别与孔径计量场景、三大泛化失真痛点与 `<150 ms` 硬实时约束均由逐像素实测审计支撑（[`02_dataset_deep_audit.md`](../01_datasets/02_dataset_deep_audit.md)）。 |
 | **`M2` 现有方法与竞品方案分析** | **通过** | `已核实`：17 篇 2021+ 中英文核心文献及 6 类浅层模型 + 6 类深度代表基线优劣矩阵完备（[`SCI_Research_Plan_and_GPU_Design.md`](SCI_Research_Plan_and_GPU_Design.md)）。 |
 | **`M3` 新方法、模型或方案设计** | **通过** | `已核实`：`Thermal-Mamba (V4d)` 四大模块与数学损失函数完全锁定；正式论文 `EXPLANATORY` 方法总览+机理拆图方案已达 `PLAN_READY`（见 [`M5_FIGURE_TRACEABILITY_AND_QA.md`](m5_audit_pack/M5_FIGURE_TRACEABILITY_AND_QA.md)，待作者确认后在 `M6` 渲染插入）。 |
-| **`M4` 实施路径与原型构建** | **通过** | `已核实`：MSU（`2,032` runs）与 Aalto（`486` runs）零泄漏张量缓存、零重叠划分审计表（`split_audit_*.csv`）及可复现训练汇总代码均已 0 错误跑通。 |
-| **`M5` 效果验证与评估设计** | **通过（本次修复闭环）** | `已核实`：① 全部 55 折 `95% Bootstrap CI`、跨折 `Mean±SD` 与逐块配对精确 Wilcoxon / 符号翻转检验已本地运行并通过 `validate_execution_record.py`；② 7 张定稿表已补齐统计区间、物理语义边界及 `S4/A3_LOBO` 回归透明折中；③ 5 张 300 DPI + 矢量（`.png/.pdf/.svg`）`RESULT` 实验结论图已由真实 CSV 动态渲染并通过 `validate_figure_source.py`、`inspect_figure_output.py` 与人工目视排版质检。 |
+| **`M4` 实施路径与原型构建** | **通过** | `已核实`：在独立审计套件 [`audited_suite_20261225/`](audited_suite_20261225/) 中完成三数据集总计 **`3,339` 次**零泄漏折训练（MSU `1,038` 表格 + `1,221` 深度；Aalto `324` 表格 + `396` 深度；MeltPoolNet `360` 分组表格），全量无损 `float64` 预测 CSV 重算误差严格为 `0.0`（[`verification_report_full.csv`](audited_suite_20261225/metadata/verification_report_full.csv)）。 |
+| **`M5` 效果验证与评估设计** | **通过（全 3 种子终审闭环）** | `已核实`：① 全部 9 个主深度模型完成 3 随机种子（`0/1000/2000`）对称评估及零测试偷看盲选 `TM-Nested-Auto`，独立单元 `95% Bootstrap CI` 与配对精确检验通过 `validate_execution_record.py`；② 定稿三线表（[`ALL_PAPER_TABLES.md`](ALL_PAPER_TABLES.md)）完整纳入 `S3_Buf1L/S4_Buf1L/S_Layer5F`、零阳性 `Fold 8 FAR%` 与 `A3_LOBO` 逐构件分解表；③ 5 张 300 DPI + 矢量 `RESULT` 图全部从 `audited_suite_20261225` 动态重绘并通过全部校验。 |
 
 ---
 
@@ -74,7 +74,7 @@
 
 五、风险提醒
 1. 新疆大学本科毕设红线提醒：进入 M6 撰写中文学位论文时，题目须严格锁定为《基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究》，参考文献须满足“中文 ≥10 篇、外文 ≥2 篇且全部发表于 2021 年及以后，中英文标点按新大《附件2》严格区分”。
-2. SCI Q1 进阶提醒：当前 V4d 已完成跨双数据集 55 折零泄漏交叉验证（且 V4c 已完成 3 随机种子稳定性验证）；若目标 SCI Q1 期刊审稿人后续要求主表所有行均附多种子均值，仅需针对 V4d 单模型补跑 Seed 1000/2000（约 40 分钟 GPU）。
+2. SCI Q1 多种子要求已提前 100% 满足：`audited_suite_20261225` 已将全部 9 个主深度模型在 MSU 全 37 个泛化折与 Aalto `A2/A3` 上补齐完整 3 随机种子（`0/1000/2000`）及零偷看验证盲选 `TM-Nested-Auto`，无需再开启 GPU 补跑。
 
 六、是否允许进入下一阶段
 允许
