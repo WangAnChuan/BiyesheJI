@@ -1,0 +1,10 @@
+model,params_m,latency_b1_ms,fps_b32,lens_150ms_realtime_margin_x,device
+dl_pyronet2d_3ch_27d,0.4316,1.166,6947.2,128.6,NVIDIA GeForce RTX 3090
+dl_analyserpyropp_3ch_27d,0.4396,1.293,7038.0,116.0,NVIDIA GeForce RTX 3090
+dl_res_rcnn_3ch_imgonly,2.4241,1.807,3218.4,83.0,NVIDIA GeForce RTX 3090
+dl_resnet18_3ch_27d,11.2564,2.366,5516.9,63.4,NVIDIA GeForce RTX 3090
+dl_cnn_bilstm_3ch_27d,0.118,1.304,23639.3,115.0,NVIDIA GeForce RTX 3090
+dl_mfn_mamba_3ch_27d,0.0978,1.707,19204.6,87.9,NVIDIA GeForce RTX 3090
+dl_tm_v3_3ch_27d,0.4328,5.166,6146.0,29.0,NVIDIA GeForce RTX 3090
+tm_v4c_asym_bimodal,0.4546,6.258,5147.1,24.0,NVIDIA GeForce RTX 3090
+tm_v4d_asym_bimodal_orth,0.4546,6.273,5088.9,23.9,NVIDIA GeForce RTX 3090

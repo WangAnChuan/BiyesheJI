@@ -1,12 +1,18 @@
 project_id: biyesheji-thermal-mamba-2026
+product_name: SCI-Skills
+product_version: 3.0.2
+contract_version: "1.0"
 title_zh: "基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究"
 advisor_zh: "马梦楠"
 paper_family: M
-current_stage: M6
-passed_stages: [M1, M2, M3, M4, M5]
-pending_stages: [M6, M7]
+current_stage: M4
+passed_stages: [M1, M2, M3]
+provisional_downstream_assets:
+  - "audited_suite_20261225 (3,339 zero-leakage baseline & TM-V3/V4 runs verified with 0.0 float64 drift)"
+  - "m5_audit_pack (V4 statistical CI & 5 traceable 300-DPI figures)"
+pending_stages: [M4, M5, M6, M7]
 data_status: SUFFICIENT
 figure_gate:
-  result_figures_M5: RENDERED_AND_QA_PASSED_AWAITING_FINAL_INSERTION_APPROVAL
-  explanatory_figures_M6: PLAN_READY_AWAITING_RENDER_APPROVAL
-last_updated: "2026-12-25"
+  result_figures_M5_V4: PROVISIONAL_ASSET_AWAITING_V5_UPDATE
+  explanatory_figures_M3_V5: PLAN_READY_AWAITING_USER_DECOMPOSITION_CHOICE_AND_RENDER_APPROVAL
+last_updated: "2026-12-26"
