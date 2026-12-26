@@ -1,0 +1,147 @@
+figure_id,panel,source_csv,filter_rule,column,model_or_series,plotted_value
+FigV5_1_Overall_Core_Advantages,(a),v5_vs_baselines_master_comparison.csv,msu & dl_tm_v3_3ch_27d & S_Layer5F,pool_ap_mean,TM-V3,53.276
+FigV5_1_Overall_Core_Advantages,(a),v5_vs_baselines_master_comparison.csv,msu & tm_v4d_asym_bimodal_orth & S_Layer5F,pool_ap_mean,TM-V4d,56.0815
+FigV5_1_Overall_Core_Advantages,(a),v5_vs_baselines_master_comparison.csv,msu & dl_cnn_bilstm_3ch_27d & S_Layer5F,pool_ap_mean,CNN-BiLSTM,64.9603
+FigV5_1_Overall_Core_Advantages,(a),v5_vs_baselines_master_comparison.csv,msu & tab_xgb_27d & S_Layer5F,pool_ap_mean,XGB-27D (表格树),73.5357
+FigV5_1_Overall_Core_Advantages,(a),v5_vs_baselines_master_comparison.csv,msu & dl_pyronet2d_3ch_27d & S_Layer5F,pool_ap_mean,PyroNet-2D,75.0308
+FigV5_1_Overall_Core_Advantages,(a),v5_vs_baselines_master_comparison.csv,msu & tab_rf_27d & S_Layer5F,pool_ap_mean,RF-27D (表格树),76.3561
+FigV5_1_Overall_Core_Advantages,(a),v5_vs_baselines_master_comparison.csv,msu & dl_resnet18_3ch_27d & S_Layer5F,pool_ap_mean,ResNet-18 (11.26M),85.0105
+FigV5_1_Overall_Core_Advantages,(a),v5_vs_baselines_master_comparison.csv,msu & tm_v5e_full & S_Layer5F,pool_ap_mean,TM-V5e (本文) (0.19M),86.257
+FigV5_1_Overall_Core_Advantages,(b),v5_vs_baselines_master_comparison.csv,msu & dl_mfn_mamba_3ch_27d & S4,pool_pos_mae_mean,MFN-Mamba,239.509
+FigV5_1_Overall_Core_Advantages,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v4d_asym_bimodal_orth & S4,pool_pos_mae_mean,TM-V4d (前代),146.3469
+FigV5_1_Overall_Core_Advantages,(b),v5_vs_baselines_master_comparison.csv,msu & dl_res_rcnn_3ch_imgonly & S4,pool_pos_mae_mean,Res-RCNN,142.4803
+FigV5_1_Overall_Core_Advantages,(b),v5_vs_baselines_master_comparison.csv,msu & dl_analyserpyropp_3ch_27d & S4,pool_pos_mae_mean,AnalyserPyro++,105.5117
+FigV5_1_Overall_Core_Advantages,(b),v5_vs_baselines_master_comparison.csv,msu & dl_pyronet2d_3ch_27d & S4,pool_pos_mae_mean,PyroNet-2D,73.6159
+FigV5_1_Overall_Core_Advantages,(b),v5_vs_baselines_master_comparison.csv,msu & dl_resnet18_3ch_27d & S4,pool_pos_mae_mean,ResNet-18,48.042
+FigV5_1_Overall_Core_Advantages,(b),v5_vs_baselines_master_comparison.csv,msu & dl_cnn_bilstm_3ch_27d & S4,pool_pos_mae_mean,CNN-BiLSTM,51.2923
+FigV5_1_Overall_Core_Advantages,(b),v5_vs_baselines_master_comparison.csv,msu & dl_tm_v3_3ch_27d & S4,pool_pos_mae_mean,TM-V3,27.6618
+FigV5_1_Overall_Core_Advantages,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v5e_full & S4,pool_pos_mae_mean,TM-V5e (本文),13.0353
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,tm_v4d_asym_bimodal_orth & S4 & fold==5,pos_mae_unit_3seed_mean,TM-V4d (有偏Hurdle坍缩),355.4265
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,tm_v4d_asym_bimodal_orth & S4 & fold==6,pos_mae_unit_3seed_mean,TM-V4d (有偏Hurdle坍缩),36.5461
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,tm_v4d_asym_bimodal_orth & S4 & fold==7,pos_mae_unit_3seed_mean,TM-V4d (有偏Hurdle坍缩),54.3392
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,tm_v4d_asym_bimodal_orth & S4 & fold==9,pos_mae_unit_3seed_mean,TM-V4d (有偏Hurdle坍缩),134.0859
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,tm_v4d_asym_bimodal_orth & S4 & fold==10,pos_mae_unit_3seed_mean,TM-V4d (有偏Hurdle坍缩),47.2861
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_pyronet2d_3ch_27d & S4 & fold==5,pos_mae_unit_3seed_mean,PyroNet-2D,135.652
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_pyronet2d_3ch_27d & S4 & fold==6,pos_mae_unit_3seed_mean,PyroNet-2D,50.1352
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_pyronet2d_3ch_27d & S4 & fold==7,pos_mae_unit_3seed_mean,PyroNet-2D,90.969
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_pyronet2d_3ch_27d & S4 & fold==9,pos_mae_unit_3seed_mean,PyroNet-2D,41.1634
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_pyronet2d_3ch_27d & S4 & fold==10,pos_mae_unit_3seed_mean,PyroNet-2D,29.6782
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_cnn_bilstm_3ch_27d & S4 & fold==5,pos_mae_unit_3seed_mean,CNN-BiLSTM,98.0839
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_cnn_bilstm_3ch_27d & S4 & fold==6,pos_mae_unit_3seed_mean,CNN-BiLSTM,67.1888
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_cnn_bilstm_3ch_27d & S4 & fold==7,pos_mae_unit_3seed_mean,CNN-BiLSTM,51.2521
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_cnn_bilstm_3ch_27d & S4 & fold==9,pos_mae_unit_3seed_mean,CNN-BiLSTM,26.8504
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_cnn_bilstm_3ch_27d & S4 & fold==10,pos_mae_unit_3seed_mean,CNN-BiLSTM,24.3948
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_resnet18_3ch_27d & S4 & fold==5,pos_mae_unit_3seed_mean,ResNet-18 (11.26M),85.117
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_resnet18_3ch_27d & S4 & fold==6,pos_mae_unit_3seed_mean,ResNet-18 (11.26M),37.1127
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_resnet18_3ch_27d & S4 & fold==7,pos_mae_unit_3seed_mean,ResNet-18 (11.26M),42.1813
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_resnet18_3ch_27d & S4 & fold==9,pos_mae_unit_3seed_mean,ResNet-18 (11.26M),31.1624
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_resnet18_3ch_27d & S4 & fold==10,pos_mae_unit_3seed_mean,ResNet-18 (11.26M),38.1985
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_tm_v3_3ch_27d & S4 & fold==5,pos_mae_unit_3seed_mean,TM-V3,25.7887
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_tm_v3_3ch_27d & S4 & fold==6,pos_mae_unit_3seed_mean,TM-V3,15.2281
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_tm_v3_3ch_27d & S4 & fold==7,pos_mae_unit_3seed_mean,TM-V3,38.8347
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_tm_v3_3ch_27d & S4 & fold==9,pos_mae_unit_3seed_mean,TM-V3,27.9181
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,dl_tm_v3_3ch_27d & S4 & fold==10,pos_mae_unit_3seed_mean,TM-V3,18.9795
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,tm_v5e_full & S4 & fold==5,pos_mae_unit_3seed_mean,"TM-V5e (本文, 5-0-0 全胜)",24.7597
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,tm_v5e_full & S4 & fold==6,pos_mae_unit_3seed_mean,"TM-V5e (本文, 5-0-0 全胜)",9.4239
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,tm_v5e_full & S4 & fold==7,pos_mae_unit_3seed_mean,"TM-V5e (本文, 5-0-0 全胜)",16.7753
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,tm_v5e_full & S4 & fold==9,pos_mae_unit_3seed_mean,"TM-V5e (本文, 5-0-0 全胜)",8.2979
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(a),msu_v5_all_folds.csv / msu_deep_all_folds_with_nested.csv,tm_v5e_full & S4 & fold==10,pos_mae_unit_3seed_mean,"TM-V5e (本文, 5-0-0 全胜)",1.5158
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,dl_pyronet2d_3ch_27d & A3_LOBO3F & build_idx==0,pos_mae_unit_3seed_mean,PyroNet-2D,86.8347
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,dl_pyronet2d_3ch_27d & A3_LOBO3F & build_idx==1,pos_mae_unit_3seed_mean,PyroNet-2D,67.0661
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,dl_pyronet2d_3ch_27d & A3_LOBO3F & build_idx==2,pos_mae_unit_3seed_mean,PyroNet-2D,134.8594
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,dl_resnet18_3ch_27d & A3_LOBO3F & build_idx==0,pos_mae_unit_3seed_mean,ResNet-18,59.5564
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,dl_resnet18_3ch_27d & A3_LOBO3F & build_idx==1,pos_mae_unit_3seed_mean,ResNet-18,92.8745
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,dl_resnet18_3ch_27d & A3_LOBO3F & build_idx==2,pos_mae_unit_3seed_mean,ResNet-18,128.0124
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,tm_v4d_asym_bimodal_orth & A3_LOBO3F & build_idx==0,pos_mae_unit_3seed_mean,TM-V4d,36.4357
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,tm_v4d_asym_bimodal_orth & A3_LOBO3F & build_idx==1,pos_mae_unit_3seed_mean,TM-V4d,13.5739
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,tm_v4d_asym_bimodal_orth & A3_LOBO3F & build_idx==2,pos_mae_unit_3seed_mean,TM-V4d,112.0797
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,dl_tm_v3_3ch_27d & A3_LOBO3F & build_idx==0,pos_mae_unit_3seed_mean,TM-V3,69.1153
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,dl_tm_v3_3ch_27d & A3_LOBO3F & build_idx==1,pos_mae_unit_3seed_mean,TM-V3,19.2054
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,dl_tm_v3_3ch_27d & A3_LOBO3F & build_idx==2,pos_mae_unit_3seed_mean,TM-V3,85.0229
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,dl_cnn_bilstm_3ch_27d & A3_LOBO3F & build_idx==0,pos_mae_unit_3seed_mean,CNN-BiLSTM,50.6205
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,dl_cnn_bilstm_3ch_27d & A3_LOBO3F & build_idx==1,pos_mae_unit_3seed_mean,CNN-BiLSTM,14.8089
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,dl_cnn_bilstm_3ch_27d & A3_LOBO3F & build_idx==2,pos_mae_unit_3seed_mean,CNN-BiLSTM,71.9739
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,tm_v5e_full & A3_LOBO3F & build_idx==0,pos_mae_unit_3seed_mean,TM-V5e (本文),57.6275
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,tm_v5e_full & A3_LOBO3F & build_idx==1,pos_mae_unit_3seed_mean,TM-V5e (本文),24.4547
+FigV5_2_Forward_FoldByFold_and_CrossBuild,(b),aalto_v5_all_folds.csv / aalto_deep_all_folds_with_nested.csv,tm_v5e_full & A3_LOBO3F & build_idx==2,pos_mae_unit_3seed_mean,TM-V5e (本文),67.1496
+FigV5_3_Ablation_Progression_V4d_to_V5e,(a),v5_vs_baselines_master_comparison.csv,msu & tm_v4d_asym_bimodal_orth & S4,pool_pos_mae_mean,V4d (前代起点),146.3469
+FigV5_3_Ablation_Progression_V4d_to_V5e,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v4d_asym_bimodal_orth & S_Layer5F,pool_ap_mean,V4d (前代起点),56.0815
+FigV5_3_Ablation_Progression_V4d_to_V5e,(c),hardware_efficiency_profile_with_v5.csv,model==tm_v4d_asym_bimodal_orth,params_m,V4d (前代起点),0.4546
+FigV5_3_Ablation_Progression_V4d_to_V5e,(a),v5_vs_baselines_master_comparison.csv,msu & tm_v5a_pths_zla & S4,pool_pos_mae_mean,V5a +PTH/FiLM,158.1158
+FigV5_3_Ablation_Progression_V4d_to_V5e,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v5a_pths_zla & S_Layer5F,pool_ap_mean,V5a +PTH/FiLM,81.4809
+FigV5_3_Ablation_Progression_V4d_to_V5e,(c),hardware_efficiency_profile_with_v5.csv,model==tm_v5a_pths_zla,params_m,V5a +PTH/FiLM,0.4597
+FigV5_3_Ablation_Progression_V4d_to_V5e,(a),v5_vs_baselines_master_comparison.csv,msu & tm_v5b_pcqds & S4,pool_pos_mae_mean,V5b +无偏PC-QDS,9.0544
+FigV5_3_Ablation_Progression_V4d_to_V5e,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v5b_pcqds & S_Layer5F,pool_ap_mean,V5b +无偏PC-QDS,80.2466
+FigV5_3_Ablation_Progression_V4d_to_V5e,(c),hardware_efficiency_profile_with_v5.csv,model==tm_v5b_pcqds,params_m,V5b +无偏PC-QDS,0.4598
+FigV5_3_Ablation_Progression_V4d_to_V5e,(a),v5_vs_baselines_master_comparison.csv,msu & tm_v5c_dpc_paap & S4,pool_pos_mae_mean,V5c +DPC/PAAP,16.3131
+FigV5_3_Ablation_Progression_V4d_to_V5e,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v5c_dpc_paap & S_Layer5F,pool_ap_mean,V5c +DPC/PAAP,66.5028
+FigV5_3_Ablation_Progression_V4d_to_V5e,(c),hardware_efficiency_profile_with_v5.csv,model==tm_v5c_dpc_paap,params_m,V5c +DPC/PAAP,0.4668
+FigV5_3_Ablation_Progression_V4d_to_V5e,(a),v5_vs_baselines_master_comparison.csv,msu & tm_v5d_b2dcsm & S4,pool_pos_mae_mean,V5d +B2D-CSM,17.1921
+FigV5_3_Ablation_Progression_V4d_to_V5e,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v5d_b2dcsm & S_Layer5F,pool_ap_mean,V5d +B2D-CSM,66.6776
+FigV5_3_Ablation_Progression_V4d_to_V5e,(c),hardware_efficiency_profile_with_v5.csv,model==tm_v5d_b2dcsm,params_m,V5d +B2D-CSM,0.1902
+FigV5_3_Ablation_Progression_V4d_to_V5e,(a),v5_vs_baselines_master_comparison.csv,msu & tm_v5e_full & S4,pool_pos_mae_mean,V5e (完整) +DDC/SG-VC,13.0353
+FigV5_3_Ablation_Progression_V4d_to_V5e,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v5e_full & S_Layer5F,pool_ap_mean,V5e (完整) +DDC/SG-VC,86.257
+FigV5_3_Ablation_Progression_V4d_to_V5e,(c),hardware_efficiency_profile_with_v5.csv,model==tm_v5e_full,params_m,V5e (完整) +DDC/SG-VC,0.1902
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(a),hardware_efficiency_profile_with_v5.csv,model==dl_pyronet2d_3ch_27d,params_m,PyroNet-2D,0.4316
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(a),hardware_efficiency_profile_with_v5.csv,model==dl_analyserpyropp_3ch_27d,params_m,Analyser++,0.4396
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(a),hardware_efficiency_profile_with_v5.csv,model==dl_res_rcnn_3ch_imgonly,params_m,Res-RCNN,2.4241
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(a),hardware_efficiency_profile_with_v5.csv,model==dl_cnn_bilstm_3ch_27d,params_m,CNN-BiLSTM,0.118
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(a),hardware_efficiency_profile_with_v5.csv,model==dl_mfn_mamba_3ch_27d,params_m,MFN-Mamba,0.0978
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(a),hardware_efficiency_profile_with_v5.csv,model==dl_resnet18_3ch_27d,params_m,ResNet-18 (11.3M),11.2564
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(a),hardware_efficiency_profile_with_v5.csv,model==dl_tm_v3_3ch_27d,params_m,TM-V3,0.4328
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(a),hardware_efficiency_profile_with_v5.csv,model==tm_v4d_asym_bimodal_orth,params_m,TM-V4d (0.45M),0.4546
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(a),hardware_efficiency_profile_with_v5.csv,model==tm_v5e_full,params_m,TM-V5e (本文),0.1902
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v5e_full & S_Layer5F,pool_ap_mean,TM-V5e(本文),86.257
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v4d_asym_bimodal_orth & S_Layer5F,pool_ap_mean,TM-V4d(前代),56.0815
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_tm_v3_3ch_27d & S_Layer5F,pool_ap_mean,TM-V3(基础),53.276
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_cnn_bilstm_3ch_27d & S_Layer5F,pool_ap_mean,CNN-BiLSTM,64.9603
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_resnet18_3ch_27d & S_Layer5F,pool_ap_mean,ResNet-18(11.3M),85.0105
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tab_rf_27d & S_Layer5F,pool_ap_mean,RF-27D(表格树),76.3561
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v5e_full & S4,mean_ap_mean,TM-V5e(本文),98.1481
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v4d_asym_bimodal_orth & S4,mean_ap_mean,TM-V4d(前代),96.0741
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_tm_v3_3ch_27d & S4,mean_ap_mean,TM-V3(基础),96.545
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_cnn_bilstm_3ch_27d & S4,mean_ap_mean,CNN-BiLSTM,93.5185
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_resnet18_3ch_27d & S4,mean_ap_mean,ResNet-18(11.3M),95.1777
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tab_rf_27d & S4,mean_ap_mean,RF-27D(表格树),96.1111
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v5e_full & S4,pool_pos_mae_mean,TM-V5e(本文),13.0353
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v4d_asym_bimodal_orth & S4,pool_pos_mae_mean,TM-V4d(前代),146.3469
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_tm_v3_3ch_27d & S4,pool_pos_mae_mean,TM-V3(基础),27.6618
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_cnn_bilstm_3ch_27d & S4,pool_pos_mae_mean,CNN-BiLSTM,51.2923
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_resnet18_3ch_27d & S4,pool_pos_mae_mean,ResNet-18(11.3M),48.042
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tab_rf_27d & S4,pool_pos_mae_mean,RF-27D(表格树),33.8853
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v5e_full & S4_Buf1L,pool_pos_mae_mean,TM-V5e(本文),16.8565
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v4d_asym_bimodal_orth & S4_Buf1L,pool_pos_mae_mean,TM-V4d(前代),228.7394
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_tm_v3_3ch_27d & S4_Buf1L,pool_pos_mae_mean,TM-V3(基础),67.6361
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_cnn_bilstm_3ch_27d & S4_Buf1L,pool_pos_mae_mean,CNN-BiLSTM,52.1837
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_resnet18_3ch_27d & S4_Buf1L,pool_pos_mae_mean,ResNet-18(11.3M),130.6834
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tab_rf_27d & S4_Buf1L,pool_pos_mae_mean,RF-27D(表格树),36.1422
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v5e_full & S3,bulk12_pos_mae_um_mean,TM-V5e(本文),17.781
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v4d_asym_bimodal_orth & S3,bulk12_pos_mae_um_mean,TM-V4d(前代),47.1618
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_tm_v3_3ch_27d & S3,bulk12_pos_mae_um_mean,TM-V3(基础),43.6454
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_cnn_bilstm_3ch_27d & S3,bulk12_pos_mae_um_mean,CNN-BiLSTM,58.7138
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_resnet18_3ch_27d & S3,bulk12_pos_mae_um_mean,ResNet-18(11.3M),77.4699
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tab_rf_27d & S3,bulk12_pos_mae_um_mean,RF-27D(表格树),450.4594
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v5e_full & S3,zero_pos_fold_far_pct_mean,TM-V5e(本文),0.2237
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v4d_asym_bimodal_orth & S3,zero_pos_fold_far_pct_mean,TM-V4d(前代),0.4473
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_tm_v3_3ch_27d & S3,zero_pos_fold_far_pct_mean,TM-V3(基础),0.671
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_cnn_bilstm_3ch_27d & S3,zero_pos_fold_far_pct_mean,CNN-BiLSTM,0.671
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_resnet18_3ch_27d & S3,zero_pos_fold_far_pct_mean,ResNet-18(11.3M),0.4473
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tab_rf_27d & S3,zero_pos_fold_far_pct_mean,RF-27D(表格树),0.0
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,aalto & tm_v5e_full & A3_LOBO3F,pool_pos_mae_mean,TM-V5e(本文),62.2545
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,aalto & tm_v4d_asym_bimodal_orth & A3_LOBO3F,pool_pos_mae_mean,TM-V4d(前代),99.3286
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,aalto & dl_tm_v3_3ch_27d & A3_LOBO3F,pool_pos_mae_mean,TM-V3(基础),77.4435
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,aalto & dl_cnn_bilstm_3ch_27d & A3_LOBO3F,pool_pos_mae_mean,CNN-BiLSTM,65.1862
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,aalto & dl_resnet18_3ch_27d & A3_LOBO3F,pool_pos_mae_mean,ResNet-18(11.3M),122.338
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,aalto & tab_rf_27d & A3_LOBO3F,pool_pos_mae_mean,RF-27D(表格树),106.2714
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v5e_full & S3,pool_ap_mean,TM-V5e(本文),57.8011
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tm_v4d_asym_bimodal_orth & S3,pool_ap_mean,TM-V4d(前代),71.3397
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_tm_v3_3ch_27d & S3,pool_ap_mean,TM-V3(基础),70.2866
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_cnn_bilstm_3ch_27d & S3,pool_ap_mean,CNN-BiLSTM,90.2481
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & dl_resnet18_3ch_27d & S3,pool_ap_mean,ResNet-18(11.3M),79.9204
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,msu & tab_rf_27d & S3,pool_ap_mean,RF-27D(表格树),84.0912
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,aalto & tm_v5e_full & A3_LOBO3F,mean_ap_mean,TM-V5e(本文),50.5041
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,aalto & tm_v4d_asym_bimodal_orth & A3_LOBO3F,mean_ap_mean,TM-V4d(前代),62.0141
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,aalto & dl_tm_v3_3ch_27d & A3_LOBO3F,mean_ap_mean,TM-V3(基础),42.8263
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,aalto & dl_cnn_bilstm_3ch_27d & A3_LOBO3F,mean_ap_mean,CNN-BiLSTM,39.0866
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,aalto & dl_resnet18_3ch_27d & A3_LOBO3F,mean_ap_mean,ResNet-18(11.3M),46.499
+FigV5_4_Efficiency_Pareto_and_Honest_Matrix,(b),v5_vs_baselines_master_comparison.csv,aalto & tab_rf_27d & A3_LOBO3F,mean_ap_mean,RF-27D(表格树),40.8157
