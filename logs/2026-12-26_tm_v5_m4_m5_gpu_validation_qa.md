@@ -64,3 +64,12 @@
    - `docs/03_experiments/m5_audit_pack/figures_qualitative_v5/FigQual_3_FullWall_CScan_and_All17Pores_Lineup.*`
    - `docs/03_experiments/m5_audit_pack/figures_qualitative_v5/FigQual_4_Aalto_LPBF_OT_ObjectBoxes_Comparison.*`
    - `docs/03_experiments/m5_audit_pack/figures_qualitative_v5/msu_s4buf1l_spatial_cscan_3seed_oof.csv` 与 `qualitative_9cases_5models_verified_ledger.csv`
+
+---
+
+## 七、图一/图四高反差置信度调制与逐框漏检（`×漏`）/误检（`×误检#k`）显式定位升级（同日追加）
+1. **用户追问与要求**：询问图一中漏检和误检如何体现，并要求**强化视觉反差，漏检的有几个框就标几个框**。
+2. **视觉编码升级**：
+   - **置信度调制明暗反差**：将未过验证集阈值的画面（正常通过 `TN` 与整层漏检 `FN`）自动压暗冷却熄灭伪红点，而将过阈值报警画面（检出 `TP` 与误报 `FP`）保留高饱和热斑，配合子图边框红/橙/绿交通灯编码，一眼区分报警与静默；
+   - **逐框命中/漏检独立标示（漏几个框画几个红框）**：不再整层一刀切涂色，而是对每个官方 `<bndbox>` 独立核验——命中框画亮绿实线 `√` 框，整层未报警或框内峰值 `CAM < 0.25` 的局部漏响应框逐个画亮红粗虚线 `×漏` 框（例如直观揭示前代 `TM-V4d` 在 `Build 2 Layer 986` 命中右上 2 框但漏掉左下 2 框，直接解释其严重度坍缩至 `34 vs 206`，而 `TM-V5e` 全部 `4/4` 框命中）；
+   - **假阳性伪影区显式框出**：在无缺陷负样本误报（`FP`）子图中，对 `CAM >= 0.58` 的连通高激活条纹/扫描纹伪影区自动标出亮红虚线 `×误检#k` 框，与 `TM-V5e` 的 `√ 0 误检` 静默底图形成强烈对比。

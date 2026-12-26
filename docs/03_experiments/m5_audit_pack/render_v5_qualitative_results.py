@@ -37,6 +37,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Circle, FancyBboxPatch, Patch, Rectangle, Wedge
 import numpy as np
 import pandas as pd
+from scipy.ndimage import label as cc_label
 
 OUT_DIR = Path(__file__).resolve().parent
 FIG_DIR = OUT_DIR / "figures_qualitative_v5"
@@ -161,32 +162,220 @@ def draw_scale_bar(ax: plt.Axes, bar_um: float, total_px_w: int, total_px_h: int
     )
 
 
-def draw_xml_boxes(ax: plt.Axes, boxes: list[dict], edge_col: str = "#22D3EE", pad_px: float = 1.8, lw: float = 1.6) -> None:
-    for b in boxes:
-        w = max(3.2, (b["xmax"] - b["xmin"]) + 2 * pad_px)
-        h = max(3.2, (b["ymax"] - b["ymin"]) + 2 * pad_px)
+def draw_xml_boxes(ax: plt.Axes, boxes: list[dict], edge_col: str = "#22D3EE", pad_px: float = 1.8, lw: float = 1.7) -> None:
+    import matplotlib.patheffects as pe
+    for k, b in enumerate(boxes, start=1):
+        w = max(3.6, (b["xmax"] - b["xmin"]) + 2 * pad_px)
+        h = max(3.6, (b["ymax"] - b["ymin"]) + 2 * pad_px)
+        x0, y0 = b["xmin"] - pad_px, b["ymin"] - pad_px
         ax.add_patch(
             Rectangle(
-                (b["xmin"] - pad_px, b["ymin"] - pad_px),
+                (x0, y0),
                 w,
                 h,
                 fill=False,
                 edgecolor=edge_col,
                 linewidth=lw,
                 linestyle="-",
+                path_effects=[pe.withStroke(linewidth=lw + 1.1, foreground="#0F172A")],
                 zorder=10,
             )
         )
+        ax.text(
+            x0 - 1.5,
+            y0 + 0.5 * h,
+            f"#{k}",
+            ha="right",
+            va="center",
+            fontsize=6.1,
+            fontweight="bold",
+            color=edge_col,
+            path_effects=[pe.withStroke(linewidth=2.0, foreground="#0F172A")],
+            zorder=11,
+        )
 
 
-def overlay_cam_on_gray(ax: plt.Axes, base_gray: np.ndarray, cam: np.ndarray, vmin_g: float, vmax_g: float) -> None:
+def overlay_decision_cam_on_gray(
+    ax: plt.Axes,
+    base_gray: np.ndarray,
+    cam: np.ndarray,
+    det: int,
+    prob: float,
+    vmin_g: float,
+    vmax_g: float,
+) -> np.ndarray:
+    """
+    Confidence & Decision-Modulated Attribution Overlay:
+    - Alarmed cells (det == 1, i.e. TP or FP): vivid high-contrast heatmap weighted by confidence.
+    - Non-alarmed cells (det == 0, i.e. TN or FN): strongly cooled/dimmed (<0.28) so normal or
+      missed frames never display misleading bright-red hot spots.
+    """
     ax.imshow(base_gray, cmap="gray", vmin=vmin_g, vmax=vmax_g)
     c_norm = np.clip(cam, 0.0, 1.0)
-    rgba = plt.cm.turbo(c_norm)
-    rgba[..., 3] = np.clip((c_norm - 0.18) / 0.82, 0.0, 1.0) * 0.78
-    ax.imshow(rgba, zorder=4)
-    if float(c_norm.max()) > 0.62:
-        ax.contour(c_norm, levels=[0.62], colors=["#FFFFFF"], linewidths=0.85, linestyles=":", zorder=5)
+    if det == 1:
+        eff = np.clip(c_norm * (0.42 + 0.58 * prob), 0.0, 1.0)
+        rgba = plt.cm.turbo(eff)
+        rgba[..., 3] = np.clip((eff - 0.16) / 0.84, 0.0, 1.0) * 0.84
+        ax.imshow(rgba, zorder=4)
+        if float(eff.max()) > 0.58:
+            ax.contour(eff, levels=[0.58], colors=["#FFFFFF"], linewidths=0.85, linestyles=":", zorder=5)
+    else:
+        # Sub-threshold non-alarmed state: dim cool residual so eye immediately sees 'not triggered'!
+        eff = np.clip(c_norm * max(0.12, prob) * 0.45, 0.0, 0.28)
+        rgba = plt.cm.Blues(eff / 0.35)
+        rgba[..., 3] = np.clip((c_norm - 0.30) / 0.70, 0.0, 1.0) * 0.26
+        ax.imshow(rgba, zorder=4)
+    return c_norm
+
+
+def draw_per_box_hit_or_miss(
+    ax: plt.Axes,
+    boxes: list[dict],
+    cam: np.ndarray,
+    det: int,
+    pad_px: float = 1.9,
+    hit_cam_thresh: float = 0.25,
+) -> tuple[int, int]:
+    """
+    Evaluates each official GT <bndbox> individually against the model's spatial CAM & alarm decision:
+    - Hit box (det == 1 and local peak CAM >= hit_cam_thresh): bright emerald-green solid box + '√'.
+    - Missed box (det == 0 or local peak CAM < hit_cam_thresh): bright crimson-red dashed box + red tint + '×漏'.
+    Returns (n_hit, n_miss).
+    """
+    import matplotlib.patheffects as pe
+    H, W = cam.shape
+    n_hit, n_miss = 0, 0
+    for b in boxes:
+        r0 = max(0, int(np.floor(b["ymin"])) - 2)
+        r1 = min(H, int(np.ceil(b["ymax"])) + 3)
+        c0 = max(0, int(np.floor(b["xmin"])) - 2)
+        c1 = min(W, int(np.ceil(b["xmax"])) + 3)
+        peak = float(cam[r0:r1, c0:c1].max()) if (r1 > r0 and c1 > c0) else 0.0
+        is_hit = (det == 1) and (peak >= hit_cam_thresh)
+
+        w = max(3.8, (b["xmax"] - b["xmin"]) + 2 * pad_px)
+        h = max(3.8, (b["ymax"] - b["ymin"]) + 2 * pad_px)
+        x0, y0 = b["xmin"] - pad_px, b["ymin"] - pad_px
+
+        if is_hit:
+            n_hit += 1
+            ax.add_patch(
+                Rectangle(
+                    (x0, y0),
+                    w,
+                    h,
+                    fill=False,
+                    edgecolor="#22C55E",
+                    linewidth=2.0,
+                    linestyle="-",
+                    path_effects=[pe.withStroke(linewidth=3.1, foreground="#052E16")],
+                    zorder=10,
+                )
+            )
+            ax.text(
+                x0 - 1.3,
+                y0 + 0.5 * h,
+                "√",
+                ha="right",
+                va="center",
+                fontsize=6.6,
+                fontweight="bold",
+                color="#4ADE80",
+                path_effects=[pe.withStroke(linewidth=2.2, foreground="#052E16")],
+                zorder=11,
+            )
+        else:
+            n_miss += 1
+            ax.add_patch(
+                Rectangle((x0, y0), w, h, facecolor="#EF4444", edgecolor="none", alpha=0.22, zorder=9)
+            )
+            ax.add_patch(
+                Rectangle(
+                    (x0, y0),
+                    w,
+                    h,
+                    fill=False,
+                    edgecolor="#FF3B5C",
+                    linewidth=2.0,
+                    linestyle="--",
+                    path_effects=[pe.withStroke(linewidth=3.1, foreground="#FFFFFF")],
+                    zorder=10,
+                )
+            )
+            ax.text(
+                x0 - 1.3,
+                y0 + 0.5 * h,
+                "×漏",
+                ha="right",
+                va="center",
+                fontsize=5.9,
+                fontweight="bold",
+                color="#FFE4E6",
+                bbox={"boxstyle": "round,pad=0.10", "facecolor": "#DC2626", "edgecolor": "#FFFFFF", "lw": 0.5, "alpha": 0.92},
+                zorder=11,
+            )
+    return n_hit, n_miss
+
+
+def draw_fp_connected_boxes(ax: plt.Axes, cam: np.ndarray, cam_thresh: float = 0.58, min_area_px: int = 26, max_boxes: int = 3) -> int:
+    """
+    On false-positive negative frames (y_true == 0, det == 1), extracts connected high-activation
+    false-alarm artifact blobs and draws explicit crimson dashed '×误检' boxes around them.
+    """
+    H, W = cam.shape
+    mask = cam >= cam_thresh
+    labeled, n_cc = cc_label(mask)
+    comps = []
+    for cid in range(1, n_cc + 1):
+        ys, xs = np.where(labeled == cid)
+        if len(ys) >= min_area_px:
+            comps.append((float(cam[ys, xs].max()), int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())))
+    comps.sort(key=lambda t: t[0], reverse=True)
+    comps = comps[:max_boxes]
+    if not comps and float(cam.max()) > 0.35:
+        rm, cm = np.unravel_index(int(np.argmax(cam)), cam.shape)
+        comps = [(float(cam.max()), max(2, cm - 10), max(2, rm - 10), min(W - 3, cm + 10), min(H - 3, rm + 10))]
+
+    for idx, (_, x0, y0, x1, y1) in enumerate(comps):
+        w = max(8, x1 - x0)
+        h = max(8, y1 - y0)
+        ax.add_patch(
+            Rectangle((x0, y0), w, h, facecolor="#F43F5E", edgecolor="none", alpha=0.14, zorder=8)
+        )
+        ax.add_patch(
+            Rectangle((x0, y0), w, h, fill=False, edgecolor="#FF2E4C", linewidth=1.8, linestyle="--", zorder=10)
+        )
+        ty = max(H * 0.16, min(H * 0.80, float(y0) - 2.0 if y0 > H * 0.25 else float(y1) + 8.0))
+        tx = max(W * 0.14, min(W * 0.86, 0.5 * (x0 + x1)))
+        ax.text(
+            tx,
+            ty,
+            f"×误检#{idx+1}",
+            ha="center",
+            va="center",
+            fontsize=5.9,
+            fontweight="bold",
+            color="#FFFFFF",
+            bbox={"boxstyle": "round,pad=0.12", "facecolor": "#DC2626", "edgecolor": "#FFFFFF", "lw": 0.55, "alpha": 0.92},
+            zorder=11,
+        )
+    return len(comps)
+
+
+def style_diagnostic_border(ax: plt.Axes, status_kind: str, is_v5: bool = False) -> None:
+    """Color-codes panel borders: red=error(FN/FP), amber=partial box miss, green/warm-orange=clean pass/full hit."""
+    if status_kind == "error":
+        col, lw = C_ERR, 2.3
+    elif status_kind == "partial":
+        col, lw = "#D97706", 2.0
+    elif is_v5:
+        col, lw = C_V5, 2.3
+    else:
+        col, lw = "#16A34A", 1.35
+    for sp in ax.spines.values():
+        sp.set_visible(True)
+        sp.set_color(col)
+        sp.set_linewidth(lw)
 
 
 # =============================================================================
@@ -241,32 +430,45 @@ def plot_fig_qual1_multibaseline_gradcam(payload: dict, meta: dict) -> list[Path
             for c_i, (mkey, _, mcol) in enumerate(col_models[1:], start=1):
                 axm = axes[r_i, c_i]
                 cam = payload[f"{cid}_cam_{mkey}"]
-                overlay_cam_on_gray(axm, pyro_c, cam, vmin_g=1020.0, vmax_g=1830.0)
-                if y_true == 1:
-                    axm.add_patch(
-                        Circle((c0, r0), radius=0.5 * d_true * PX_PER_UM, fill=False, edgecolor="#22D3EE", linestyle="--", linewidth=1.45, zorder=9)
-                    )
-                if mkey == "v5e" and rec.get("roi_box_raw") is not None:
-                    bx, by, bw, bh = rec["roi_box_raw"]
-                    axm.add_patch(
-                        Rectangle((bx, by), bw, bh, fill=False, edgecolor="#FDE047", linestyle=":", linewidth=1.2, zorder=8)
-                    )
-
                 det = int(rec[f"{mkey}_det"])
                 prob = float(rec[f"{mkey}_prob"])
                 d_pred = float(rec[f"{mkey}_size_um"])
+
+                overlay_decision_cam_on_gray(axm, pyro_c, cam, det=det, prob=prob, vmin_g=1020.0, vmax_g=1830.0)
+                if mkey == "v5e" and rec.get("roi_box_raw") is not None:
+                    bx, by, bw, bh = rec["roi_box_raw"]
+                    axm.add_patch(
+                        Rectangle((bx, by), bw, bh, fill=False, edgecolor="#FDE047", linestyle=":", linewidth=1.25, zorder=8)
+                    )
+
                 if y_true == 1:
-                    st_txt = f"√ 检出 TP | P={prob:.2f}" if det == 1 else f"× 漏检 FN | P={prob:.2f}"
-                    draw_status_pill(axm, st_txt, C_TP if det == 1 else C_ERR)
-                    err = d_pred - d_true
-                    draw_bottom_metric(axm, f"预测 {d_pred:.0f} µm ({err:+.0f} µm)", edge_col=mcol if mkey == "v5e" else "#CBD5E1")
+                    r_px = 0.5 * d_true * PX_PER_UM
+                    if det == 1:
+                        axm.add_patch(
+                            Circle((c0, r0), radius=r_px, fill=False, edgecolor="#22C55E", linestyle="-", linewidth=1.9, zorder=9)
+                        )
+                        draw_status_pill(axm, f"√ 命中 1/1 孔 | P={prob:.2f}", C_TP)
+                        err = d_pred - d_true
+                        draw_bottom_metric(axm, f"预测 {d_pred:.0f} µm ({err:+.0f} µm)", edge_col=mcol if mkey == "v5e" else "#CBD5E1")
+                        style_diagnostic_border(axm, "ok", is_v5=(mkey == "v5e"))
+                    else:
+                        axm.add_patch(Circle((c0, r0), radius=r_px, facecolor="#EF4444", edgecolor="none", alpha=0.22, zorder=8))
+                        axm.add_patch(
+                            Circle((c0, r0), radius=r_px, fill=False, edgecolor="#FF3B5C", linestyle="--", linewidth=2.1, zorder=9)
+                        )
+                        draw_status_pill(axm, f"× 漏检 1/1 孔 (FN) | P={prob:.2f}", C_ERR)
+                        draw_bottom_metric(axm, f"低于报警阈值 (潜预测 {d_pred:.0f} µm)", edge_col=C_ERR, txt_col=C_ERR)
+                        style_diagnostic_border(axm, "error")
                 else:
                     if det == 1:
-                        draw_status_pill(axm, f"× 条纹误报 FP | P={prob:.2f}", C_ERR)
-                        draw_bottom_metric(axm, f"背景条纹致虚报 {d_pred:.0f} µm 孔!", edge_col=C_ERR, txt_col=C_ERR)
+                        n_fp = draw_fp_connected_boxes(axm, cam, cam_thresh=0.58, min_area_px=60, max_boxes=2)
+                        draw_status_pill(axm, f"× 误检 {n_fp} 处条纹区 (FP) | P={prob:.2f}", C_ERR, fs=7.0)
+                        draw_bottom_metric(axm, f"条纹噪声致虚报 {d_pred:.0f} µm 假孔!", edge_col=C_ERR, txt_col=C_ERR)
+                        style_diagnostic_border(axm, "error")
                     else:
-                        draw_status_pill(axm, f"√ 正常无孔 TN | P={prob:.2f}", C_TP)
-                        draw_bottom_metric(axm, "抑制纵向条纹 | 零误报通过", edge_col=C_TP if mkey == "v5e" else "#CBD5E1")
+                        draw_status_pill(axm, f"√ 0 误检 · 无孔通过 (TN) | P={prob:.2f}", C_TP, fs=6.95)
+                        draw_bottom_metric(axm, "热力静默冷却 | 零误报通过", edge_col=C_TP if mkey == "v5e" else "#CBD5E1")
+                        style_diagnostic_border(axm, "ok", is_v5=(mkey == "v5e"))
 
         else:
             ot_img = payload[f"{cid}_x3ch"][0]  # (128, 128)
@@ -278,33 +480,45 @@ def plot_fig_qual1_multibaseline_gradcam(payload: dict, meta: dict) -> list[Path
             ax0.imshow(ot_img, cmap="magma", vmin=0.04, vmax=vmax_ot)
             draw_xml_boxes(ax0, boxes, edge_col="#22D3EE", lw=1.7)
             if y_true == 1:
-                draw_status_pill(ax0, f"官方XML真值: {len(boxes)}处过热框", "#0F172A")
+                draw_status_pill(ax0, f"官方XML真值: 共 {len(boxes)} 处缺陷框", "#0F172A")
                 draw_bottom_metric(ax0, f"真值严重度 Sev = {sev_gt:.1f}")
             else:
-                draw_status_pill(ax0, "官方XML真值: 无缺陷良品", C_TP)
-                draw_bottom_metric(ax0, "0 处缺陷框 (正常激光扫描纹)")
+                draw_status_pill(ax0, "官方XML真值: 0 处缺陷框", C_TP)
+                draw_bottom_metric(ax0, "无缺陷良品 (正常激光扫描纹)")
 
             for c_i, (mkey, _, mcol) in enumerate(col_models[1:], start=1):
                 axm = axes[r_i, c_i]
                 cam = payload[f"{cid}_cam_{mkey}"]
-                overlay_cam_on_gray(axm, ot_img, cam, vmin_g=0.04, vmax_g=vmax_ot)
-                if y_true == 1:
-                    draw_xml_boxes(axm, boxes, edge_col="#22D3EE", lw=1.45)
-
                 det = int(rec[f"{mkey}_det"])
                 prob = float(rec[f"{mkey}_prob"])
                 sev_p = float(rec[f"{mkey}_sev"])
+
+                overlay_decision_cam_on_gray(axm, ot_img, cam, det=det, prob=prob, vmin_g=0.04, vmax_g=vmax_ot)
                 if y_true == 1:
-                    st_txt = f"√ 检出 TP | P={prob:.2f}" if det == 1 else f"× 漏检 FN | P={prob:.2f}"
-                    draw_status_pill(axm, st_txt, C_TP if det == 1 else C_ERR)
-                    draw_bottom_metric(axm, f"严重度: 预测 {sev_p:.0f} vs 真值 {sev_gt:.0f}", edge_col=mcol if mkey == "v5e" else "#CBD5E1")
+                    n_tot = len(boxes)
+                    n_hit, n_miss = draw_per_box_hit_or_miss(axm, boxes, cam, det=det, hit_cam_thresh=0.25)
+                    if det == 0:
+                        draw_status_pill(axm, f"× 漏检 {n_miss}/{n_tot} 框 (FN) | P={prob:.2f}", C_ERR, fs=7.0)
+                        draw_bottom_metric(axm, f"整层未报警 | 漏掉全部 {n_miss} 框", edge_col=C_ERR, txt_col=C_ERR)
+                        style_diagnostic_border(axm, "error")
+                    elif n_miss > 0:
+                        draw_status_pill(axm, f"△ 命中 {n_hit}/{n_tot} | 漏 {n_miss} 框 | P={prob:.2f}", "#D97706", fs=6.95)
+                        draw_bottom_metric(axm, f"局部漏 {n_miss} 框 → 严重度坍缩 {sev_p:.0f} vs {sev_gt:.0f}", edge_col="#D97706", txt_col="#92400E", fs=6.65)
+                        style_diagnostic_border(axm, "partial")
+                    else:
+                        draw_status_pill(axm, f"√ 命中 {n_hit}/{n_tot} 框 (0漏检) | P={prob:.2f}", C_TP, fs=6.95)
+                        draw_bottom_metric(axm, f"全部 {n_tot} 框激活 | 严重度 {sev_p:.0f} vs {sev_gt:.0f}", edge_col=mcol if mkey == "v5e" else "#16A34A", fs=6.75)
+                        style_diagnostic_border(axm, "ok", is_v5=(mkey == "v5e"))
                 else:
                     if det == 1:
-                        draw_status_pill(axm, f"× 跨构件误报 FP | P={prob:.2f}", C_ERR)
-                        draw_bottom_metric(axm, "扫描纹批次漂移引发误报!", edge_col=C_ERR, txt_col=C_ERR)
+                        n_fp = draw_fp_connected_boxes(axm, cam, cam_thresh=0.58, min_area_px=26, max_boxes=3)
+                        draw_status_pill(axm, f"× 误检 {n_fp} 处扫描区 (FP) | P={prob:.2f}", C_ERR, fs=6.95)
+                        draw_bottom_metric(axm, f"跨构件漂移虚报 {n_fp} 处假缺陷!", edge_col=C_ERR, txt_col=C_ERR)
+                        style_diagnostic_border(axm, "error")
                     else:
-                        draw_status_pill(axm, f"√ 正常良品 TN | P={prob:.2f}", C_TP)
-                        draw_bottom_metric(axm, "SG-VC 特异性保护零误报", edge_col=C_TP if mkey == "v5e" else "#CBD5E1")
+                        draw_status_pill(axm, f"√ 0 误检 · 正常良品 (TN)", C_TP, fs=7.0)
+                        draw_bottom_metric(axm, "热力静默冷却 | SG-VC 零误报", edge_col=C_TP if mkey == "v5e" else "#CBD5E1")
+                        style_diagnostic_border(axm, "ok", is_v5=(mkey == "v5e"))
 
         axes[r_i, 0].set_ylabel(
             rtitle,
@@ -316,45 +530,60 @@ def plot_fig_qual1_multibaseline_gradcam(payload: dict, meta: dict) -> list[Path
             va="center",
             ha="center",
         )
+        for sp in axes[r_i, 0].spines.values():
+            sp.set_visible(True)
+            sp.set_linewidth(1.3)
+            sp.set_color("#0F172A")
 
     for c_i, (mkey, htxt, hcol) in enumerate(col_models):
         axes[0, c_i].set_title(htxt, fontsize=8.9, fontweight="bold", color=C_V5 if mkey == "v5e" else "#0F172A", pad=8)
         for r_i in range(4):
-            ax = axes[r_i, c_i]
-            ax.set_xticks([])
-            ax.set_yticks([])
-            for sp in ax.spines.values():
-                sp.set_visible(True)
-                sp.set_linewidth(1.9 if mkey == "v5e" else 0.8)
-                sp.set_color(C_V5 if mkey == "v5e" else "#475569")
+            axes[r_i, c_i].set_xticks([])
+            axes[r_i, c_i].set_yticks([])
 
-    # Colorbar for normalized spatial CAM intensity
-    cax = fig.add_axes([0.24, 0.052, 0.56, 0.013])
+    # Colorbar + high-contrast visual key
+    cax = fig.add_axes([0.13, 0.072, 0.36, 0.013])
     sm = plt.cm.ScalarMappable(cmap="turbo", norm=plt.Normalize(vmin=0.0, vmax=1.0))
     sm.set_array([])
     cb = fig.colorbar(sm, cax=cax, orientation="horizontal")
-    cb.set_label("同口径空间特征归因强度 Normalized Grad-CAM / LayerCAM ∈ [0, 1]（3 种子测试折真实权重梯度均值）", fontsize=8.0, fontweight="bold")
+    cb.set_label("置信度调制有效激活强度 M(u,v) ∈ [0, 1]（未报警自动冷却熄灭）", fontsize=7.8, fontweight="bold")
     cb.outline.set_edgecolor("#64748B")
+
+    key_handles = [
+        Patch(facecolor="none", edgecolor="#22C55E", lw=2.0, label="绿实线框 (√) = 命中真实缺陷框"),
+        Patch(facecolor="#FCA5A5", edgecolor="#FF3B5C", lw=1.8, ls="--", label="红虚线框 (×漏) = 漏检真实缺陷框 (漏几个标几个)"),
+        Patch(facecolor="#FECDD3", edgecolor="#FF2E4C", lw=1.8, ls="--", label="红虚线框 (×误检#k) = 无缺陷帧假阳性误检伪影区"),
+    ]
+    fig.legend(
+        handles=key_handles,
+        loc="lower left",
+        bbox_to_anchor=(0.52, 0.046),
+        ncol=1,
+        frameon=True,
+        facecolor="#FFFFFF",
+        edgecolor="#CBD5E1",
+        fontsize=7.4,
+    )
 
     fig.text(
         0.52,
-        0.004,
-        "注：②–⑥ 列对全部 5 个模型统一计算末层二维空间特征对缺陷分类输出的梯度归因图（在 GAP 卷积模型上严格等价于经典 Grad-CAM，序列/注意力模型为逐位置 LayerCAM）。\n"
-        "青色虚线圆 = MSU XCT 真实孔隙（16.0 µm/px 物方标尺）；青色方框 = Aalto 官方人工标注 <bndbox>；⑥ 列黄色点线框 = TM-V5e DPC-Stem 自动去条纹并锁定的 128×128 过热质心窗口（框外条纹噪声硬归零）。",
+        0.002,
+        "注：②–⑥ 列显示置信度调制有效归因热力图（报警帧显示完整 Grad-CAM/LayerCAM 热斑，未报警帧压暗冷却）。逐框判定准则（弱监督归因诊断）：整层未过验证集阈值（FN）时该层全部真值框标为红虚线“×漏”；\n"
+        "整层报警时，框内峰值 CAM ≥ 0.25 标为绿实线命中框“√”，< 0.25 标为局部漏响应红虚线框“×漏”（如第3行⑤列 TM-V4d 漏掉左下 2 框）；无缺陷帧误报（FP）时对 CAM ≥ 0.58 的高激活伪影连通域标出“×误检”红框。",
         ha="center",
         va="bottom",
-        fontsize=7.9,
+        fontsize=7.65,
         color="#1E293B",
-        bbox={"boxstyle": "round,pad=0.32", "facecolor": "#F8FAFC", "edgecolor": "#CBD5E1", "lw": 0.85},
+        bbox={"boxstyle": "round,pad=0.28", "facecolor": "#F8FAFC", "edgecolor": "#CBD5E1", "lw": 0.85},
     )
     fig.suptitle(
-        "五类深度模型同口径空间特征归因热力图（Grad-CAM / LayerCAM）对比：抗纵向条纹噪声与跨未见构件缺陷聚焦",
-        fontsize=11.6,
+        "五类深度模型同口径空间特征归因热力图（Grad-CAM / LayerCAM）高反差对比：逐框命中/漏检与伪影误检区显式定位",
+        fontsize=11.5,
         fontweight="bold",
         y=0.985,
         x=0.52,
     )
-    fig.subplots_adjust(bottom=0.095)
+    fig.subplots_adjust(bottom=0.122)
     return save_all(fig, "FigQual_1_MultiBaseline_GradCAM_Comparison")
 
 
@@ -857,35 +1086,47 @@ def plot_fig_qual4_aalto_boxes_and_cam(payload: dict, aalto_cases: list[dict]) -
         for col_idx, mkey, mcol in m_specs:
             axm = axes[r_i, col_idx]
             cam = payload[f"{acid}_cam_{mkey}"]
-            overlay_cam_on_gray(axm, ot_img, cam, vmin_g=0.05, vmax_g=vmax_ot)
             det = int(ameta[f"{mkey}_det"])
             prob = float(ameta[f"{mkey}_prob"])
             sev_p = float(ameta[f"{mkey}_sev"])
+            overlay_decision_cam_on_gray(axm, ot_img, cam, det=det, prob=prob, vmin_g=0.05, vmax_g=vmax_ot)
 
             if y_true == 1:
-                draw_xml_boxes(axm, boxes, edge_col="#22C55E" if det == 1 else "#EF4444")
-                draw_status_pill(axm, f"√ 检出 TP | P={prob:.2f}" if det == 1 else f"× 漏检 FN | P={prob:.2f}", C_TP if det == 1 else C_ERR)
+                n_tot = len(boxes)
+                n_hit, n_miss = draw_per_box_hit_or_miss(axm, boxes, cam, det=det, hit_cam_thresh=0.25)
+                if det == 0:
+                    draw_status_pill(axm, f"× 漏检 {n_miss}/{n_tot} 框 (FN) | P={prob:.2f}", C_ERR, fs=7.0)
+                    style_diagnostic_border(axm, "error")
+                elif n_miss > 0:
+                    draw_status_pill(axm, f"△ 命中 {n_hit}/{n_tot} | 漏 {n_miss} 框 | P={prob:.2f}", "#D97706", fs=6.95)
+                    style_diagnostic_border(axm, "partial")
+                else:
+                    draw_status_pill(axm, f"√ 命中 {n_hit}/{n_tot} 框 (0漏检) | P={prob:.2f}", C_TP, fs=6.95)
+                    style_diagnostic_border(axm, "ok", is_v5=(mkey == "v5e"))
 
+                # Sleek ultra-compact bottom bar (y=0.012..0.112 -> pixel y > 113.5, strictly below ALL defect boxes!)
                 bg_box = FancyBboxPatch(
-                    (0.05, 0.03), 0.90, 0.21, boxstyle="round,pad=0.02",
+                    (0.04, 0.014), 0.92, 0.098, boxstyle="round,pad=0.012",
                     transform=axm.transAxes, facecolor="#FFFFFF", edgecolor=mcol if mkey == "v5e" else "#94A3B8",
-                    linewidth=1.0, alpha=0.94, zorder=12
+                    linewidth=0.95, alpha=0.93, zorder=12
                 )
                 axm.add_patch(bg_box)
-                gt_w = min(0.52, 0.52 * (sev_gt / max_bar_scale))
-                pr_w = min(0.52, 0.52 * (sev_p / max_bar_scale))
-                axm.add_patch(Rectangle((0.31, 0.15), gt_w, 0.055, transform=axm.transAxes, facecolor="#334155", zorder=13))
-                axm.add_patch(Rectangle((0.31, 0.065), pr_w, 0.055, transform=axm.transAxes, facecolor=mcol if det == 1 else C_ERR, zorder=13))
-                axm.text(0.07, 0.178, f"真值 {sev_gt:.0f}", transform=axm.transAxes, fontsize=6.8, fontweight="bold", color="#334155", va="center", zorder=14)
-                axm.text(0.07, 0.092, f"预测 {sev_p:.0f}", transform=axm.transAxes, fontsize=6.8, fontweight="bold", color=mcol if det == 1 else C_ERR, va="center", zorder=14)
+                gt_w = min(0.22, 0.22 * (sev_gt / max_bar_scale))
+                pr_w = min(0.22, 0.22 * (sev_p / max_bar_scale))
+                axm.text(0.06, 0.063, f"真:{sev_gt:.0f}", transform=axm.transAxes, fontsize=6.4, fontweight="bold", color="#334155", va="center", zorder=14)
+                axm.add_patch(Rectangle((0.25, 0.040), gt_w, 0.046, transform=axm.transAxes, facecolor="#334155", zorder=13))
+                axm.text(0.50, 0.063, f"预:{sev_p:.0f}", transform=axm.transAxes, fontsize=6.4, fontweight="bold", color=mcol if det == 1 else C_ERR, va="center", zorder=14)
+                axm.add_patch(Rectangle((0.70, 0.040), pr_w, 0.046, transform=axm.transAxes, facecolor=mcol if det == 1 else C_ERR, zorder=13))
             else:
                 if det == 1:
-                    axm.add_patch(Rectangle((4, 4), 120, 120, fill=False, edgecolor=C_ERR, linewidth=2.3, linestyle="--", zorder=11))
-                    draw_status_pill(axm, f"× 误报 FP | P={prob:.2f}", C_ERR)
-                    draw_bottom_metric(axm, "跨构件分布漂移致误报!", edge_col=C_ERR, txt_col=C_ERR)
+                    n_fp = draw_fp_connected_boxes(axm, cam, cam_thresh=0.58, min_area_px=26, max_boxes=3)
+                    draw_status_pill(axm, f"× 误检 {n_fp} 处扫描区 (FP) | P={prob:.2f}", C_ERR, fs=6.95)
+                    draw_bottom_metric(axm, f"跨构件漂移虚报 {n_fp} 处假缺陷!", edge_col=C_ERR, txt_col=C_ERR)
+                    style_diagnostic_border(axm, "error")
                 else:
-                    draw_status_pill(axm, f"√ 正常良品 TN | P={prob:.2f}", C_TP)
-                    draw_bottom_metric(axm, "SG-VC 特异性保护零误报", edge_col=C_TP)
+                    draw_status_pill(axm, f"√ 0 误检 · 正常良品 (TN)", C_TP, fs=7.0)
+                    draw_bottom_metric(axm, "热力静默冷却 | SG-VC 零误报", edge_col=C_TP)
+                    style_diagnostic_border(axm, "ok", is_v5=(mkey == "v5e"))
 
         axes[r_i, 0].set_ylabel(
             row_titles[r_i],
@@ -897,26 +1138,25 @@ def plot_fig_qual4_aalto_boxes_and_cam(payload: dict, aalto_cases: list[dict]) -
             va="center",
             ha="center",
         )
+        for sp in axes[r_i, 0].spines.values():
+            sp.set_visible(True)
+            sp.set_linewidth(1.3)
+            sp.set_color("#0F172A")
 
     for c_i in range(5):
         axes[0, c_i].set_title(col_headers[c_i], fontsize=8.9, fontweight="bold", color=C_V5 if c_i == 4 else "#0F172A", pad=8)
         for r_i in range(4):
-            ax = axes[r_i, c_i]
-            ax.set_xticks([])
-            ax.set_yticks([])
-            for sp in ax.spines.values():
-                sp.set_visible(True)
-                sp.set_linewidth(1.9 if c_i == 4 else 0.8)
-                sp.set_color(C_V5 if c_i == 4 else "#475569")
+            axes[r_i, c_i].set_xticks([])
+            axes[r_i, c_i].set_yticks([])
 
     fig.text(
         0.52,
         0.006,
-        "注：样本来自 A3_LOBO3F 留一构件测试集（训练期未见该构件，未使用边界框监督）。②–⑤ 列底图叠加各模型自身 3 种子真实权重计算的同口径 Grad-CAM/LayerCAM 热力图；\n"
-        "方框 = 官方人工标注缺陷位置 (<bndbox>，绿框=模型检出 TP，红框=漏检 FN)；底部双条对比真值与预测严重度。诚实披露：A3 整体排序 MeanAP 上 TM-V4d (62.0%) 仍高于 TM-V5e (50.5%)，但严重度回归 MAE 上 TM-V5e (62.2) 显著优于 TM-V4d (99.3)。",
+        "注：样本来自 A3_LOBO3F 留一构件测试集（训练期未见该构件，无边界框监督）。②–⑤ 列采用置信度调制热力图（未报警自动压暗冷却），并按各官方 <bndbox> 框内响应逐框标示：\n"
+        "绿实线框 (√) = 命中框，红虚线框 (×漏) = 整层漏检或框内无响应漏检框，红虚线 (×误检#k) = 无缺陷帧假阳性伪影区。诚实披露：A3 整体排序 MeanAP 上 TM-V4d (62.0%) 仍高于 TM-V5e (50.5%)，严重度 MAE 上 TM-V5e (62.2) 优于 TM-V4d (99.3)。",
         ha="center",
         va="bottom",
-        fontsize=7.9,
+        fontsize=7.8,
         color="#1E293B",
         bbox={"boxstyle": "round,pad=0.32", "facecolor": "#F8FAFC", "edgecolor": "#CBD5E1", "lw": 0.85},
     )
