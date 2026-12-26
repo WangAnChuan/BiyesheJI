@@ -36,3 +36,14 @@
 2. **客观评估结论**：
    - **并非“盲目吹嘘每个子指标 100% 第一”，而是在最贴近工业真实在线监测的 7 大核心维度上取得全面领先，并清晰界定了 2 项物理互补边界**；
    - 新增可追溯可视化绘图脚本 `docs/03_experiments/m5_audit_pack/render_v5_comparison_figures.py`，直接从无损 `float64` 汇总 CSV 渲染 4 张 `300 DPI PNG + Vector PDF + SVG` 对比图（`figures_v5/FigV5_1` 至 `FigV5_4`）及 `146` 条像素级数据溯源台账 `v5_comparison_traceability_ledger.csv`，全部通过逐图视觉排版质检（零文字遮挡、零硬编码）。
+
+---
+
+## 五、样本级定性结果可视化（同日追加）
+1. **用户追问**：此前目标检测课题有可视化对比图，本课题是分类任务是否就没有结果可视化。
+2. **回答**：可以有。本任务是“帧级缺陷判别 + 孔径回归”，可视化对象为真实测试帧上的真值孔径圆 vs 各模型预测孔径圆、TP/FN/FP 状态，以及薄壁墙二维剖面缺陷还原。
+3. **实现**：新增 `docs/03_experiments/m5_audit_pack/render_v5_qualitative_results.py`，在无卡服务器上用纯 CPU 复现 Mamba 前向（与 GPU 预测 CSV 差值 `<= 2.5e-6`），抽取 8 个留出测试案例（MSU 4 + Aalto A3_LOBO 4），生成 `figures_qualitative_v5/FigQual_1..3`（PNG/PDF/SVG）、`msu_s4_spatial_cscan_3seed_oof.csv` 与 `qualitative_8cases_verified_ledger.csv`。核实 XCT 配准表 `(Row-1, Column)` 与熔池峰值像素 4/4 完全重合。
+4. **诚实边界**：
+   - 单帧案例按 V5e 优势筛选，属说明性案例；
+   - S4 剖面（3 种子多数投票）：V5e 检出 13/17（低于 ResNet-18 的 16/17），但孔径误差 12.0 µm 远低于 ResNet-18 43.5 µm 与 V4d 143.7 µm；
+   - PAAP 注意力 α(u,v) 在多个样本上峰值落在熔池外围或背景，不能作为定位证据，图中已标注“仅供诊断”。
