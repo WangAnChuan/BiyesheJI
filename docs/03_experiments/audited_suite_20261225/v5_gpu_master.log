@@ -1,0 +1,31 @@
+=== [1/4] Stage M4 Unit-Test & Zero-Leakage Assertions (2026-12-26T16:13:14+08:00) ===
+=== [Stage M4 Unit-Test & Zero-Leakage Verification Suite for Thermal-Mamba V5] ===
+[PASS 1/6] Pre-registered zero-leakage split audits verified (uses_test_truth=False, cross_split_history=0).
+[PASS 2/6] Active test-corruption perturbation test: 0.0 drift on train/val features, scaler, and PC-QDS anchors.
+[PASS 3/6] DPC-Stem s_uv routing verified on real data (MSU localized=100.0%, Aalto full-plate=0.0%, 256 tokens).
+[PASS 4/6] tm_v5a_pths_zla    | params=0.4597M | use_ddc=False | B=1 vs B=32 diff < 1e-5
+[PASS 4/6] tm_v5b_pcqds       | params=0.4598M | use_ddc=False | B=1 vs B=32 diff < 1e-5
+[PASS 4/6] tm_v5c_dpc_paap    | params=0.4668M | use_ddc=False | B=1 vs B=32 diff < 1e-5
+[PASS 4/6] tm_v5d_b2dcsm      | params=0.1902M | use_ddc=False | B=1 vs B=32 diff < 1e-5
+[PASS 4/6] tm_v5e_full        | params=0.1902M | use_ddc=True  | B=1 vs B=32 diff < 1e-5
+[PASS 6/6] End-to-end DDC+SG-VC smoke run, .pt reload (prob_diff=0.00e+00, size_diff=0.00e+00) & float64 verifier (AP_diff=0.00e+00) PASSED!
+=== [ALL STAGE M4 UNIT TESTS & ZERO-LEAKAGE ASSERTIONS PASSED (0 ERRORS)] ===
+=== [2/4] Uncontended Single-Process RTX 3090 Latency & VRAM Profiling (2026-12-26T16:13:27+08:00) ===
+  [SKIP] hardware_efficiency_profile_with_v5.csv already recorded uncontended.
+=== [3/4] Launching 4-Shard Parallel Zero-Leakage V5 Suite (375 Runs: MSU 259 + Aalto 116) (2026-12-26T16:13:27+08:00) ===
+  Started shard 0 (PID=10557)
+  Started shard 1 (PID=10560)
+  Started shard 2 (PID=10563)
+  Started shard 3 (PID=10566)
+  [OK] Shard 0 completed cleanly (2026-12-26T17:48:32+08:00)
+  [OK] Shard 1 completed cleanly (2026-12-26T17:48:32+08:00)
+  [OK] Shard 2 completed cleanly (2026-12-26T17:48:37+08:00)
+  [OK] Shard 3 completed cleanly (2026-12-26T17:48:37+08:00)
+=== [4/4] Stage M5 Lossless Float64 Recompute Verification & Exact Paired Statistical Tests (2026-12-26T17:48:37+08:00) ===
+=== [Stage M5 Verification, Master Comparison & Paired Statistical Inference for V5] ===
+[PASS] Lossless float64 recompute verification on V5:
+        suite  total_fold_jsons  verified_csvs  max_ap_recompute_diff_pct  max_f1_recompute_diff  max_mae_recompute_diff_unit
+  msu_deep_v5               304            304                        0.0                    0.0                 1.136868e-13
+aalto_deep_v5               116            116                        0.0                    0.0                 1.421085e-14
+[PASS] Saved V5 master comparison, bootstrap 95% CIs, and 216 exact paired tests to /root/autodl-tmp/audited_suite_20261225/final_audited_summaries.
+=== [V5_GPU_ALL_DONE] All 475 V5 runs verified & summarized cleanly at 2026-12-26T17:48:47+08:00 ===

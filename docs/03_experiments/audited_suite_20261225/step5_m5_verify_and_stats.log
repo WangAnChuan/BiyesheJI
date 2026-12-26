@@ -1,0 +1,6 @@
+=== [Stage M5 Verification, Master Comparison & Paired Statistical Inference for V5] ===
+[PASS] Lossless float64 recompute verification on V5:
+        suite  total_fold_jsons  verified_csvs  max_ap_recompute_diff_pct  max_f1_recompute_diff  max_mae_recompute_diff_unit
+  msu_deep_v5               259            259                        0.0                    0.0                 1.136868e-13
+aalto_deep_v5               116            116                        0.0                    0.0                 1.421085e-14
+[PASS] Saved V5 master comparison, bootstrap 95% CIs, and 216 exact paired tests to /root/autodl-tmp/audited_suite_20261225/final_audited_summaries.

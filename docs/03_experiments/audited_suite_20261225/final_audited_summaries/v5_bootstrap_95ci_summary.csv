@@ -1,0 +1,9 @@
+dataset,protocol,model,n_pos_units,unit_mean_ap,ap_boot95_lo,ap_boot95_hi,unit_mean_f1_mid,f1_boot95_lo,f1_boot95_hi,weighted_pos_mae,mae_boot95_lo,mae_boot95_hi
+MSU_DED,S3,tm_v5e_full,9,94.36,89.03,99.19,0.8405,0.717,0.9465,441.33,12.65,609.43
+MSU_DED,S3_Buf1L,tm_v5e_full,9,94.62,89.06,100.0,0.8146,0.7089,0.915,452.88,29.44,612.7
+MSU_DED,S4,tm_v5e_full,5,98.15,94.44,100.0,0.8466,0.7516,0.9354,13.04,5.34,20.29
+MSU_DED,S4_Buf1L,tm_v5e_full,5,96.85,90.56,100.0,0.8254,0.6881,0.9319,16.86,4.66,32.59
+MSU_DED,S_Layer5F,tm_v5e_full,5,92.75,87.58,97.91,0.8195,0.6977,0.9379,414.35,8.51,550.64
+Aalto_LPBF,A1_Random5F,tm_v5e_full,5,99.36,99.19,99.63,0.9642,0.9516,0.9754,11.7,11.06,12.3
+Aalto_LPBF,A2_IntraBuildBlock10F,tm_v5e_full,9,69.41,49.5,87.73,0.4266,0.1883,0.6857,28.97,21.85,38.64
+Aalto_LPBF,A3_LOBO3F,tm_v5e_full,3,50.5,30.97,88.73,0.3612,0.0596,0.6015,62.25,24.45,67.15

@@ -5,14 +5,14 @@ contract_version: "1.0"
 title_zh: "基于熔池热特征的增材制造孔隙缺陷识别与泛化评估研究"
 advisor_zh: "马梦楠"
 paper_family: M
-current_stage: M4
-passed_stages: [M1, M2, M3]
+current_stage: M5
+passed_stages: [M1, M2, M3, M4]
 provisional_downstream_assets:
-  - "audited_suite_20261225 (3,339 zero-leakage baseline & TM-V3/V4 runs verified with 0.0 float64 drift)"
-  - "m5_audit_pack (V4 statistical CI & 5 traceable 300-DPI figures)"
-pending_stages: [M4, M5, M6, M7]
+  - "audited_suite_20261225 (3,339 baseline/V3/V4 runs + 375 complete Thermal-Mamba V5 runs = 3,714 zero-leakage verified runs with 0.0 float64 AP/F1 drift)"
+  - "m5_audit_pack/figures (5 traceable 300-DPI V4 RESULT figures awaiting V5 CSV re-render)"
+pending_stages: [M5, M6, M7]
 data_status: SUFFICIENT
 figure_gate:
-  result_figures_M5_V4: PROVISIONAL_ASSET_AWAITING_V5_UPDATE
-  explanatory_figures_M3_V5: PLAN_READY_AWAITING_USER_DECOMPOSITION_CHOICE_AND_RENDER_APPROVAL
+  result_figures_M5_V5: PLAN_READY_REAL_INPUTS_VERIFIED_AWAITING_USER_RENDER_TRIGGER
+  explanatory_figures_M3_V5: PLAN_READY_AWAITING_USER_DECOMPOSITION_CHOICE_OPTION_A_OR_B
 last_updated: "2026-12-26"

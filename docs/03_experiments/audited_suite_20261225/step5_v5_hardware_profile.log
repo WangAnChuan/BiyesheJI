@@ -1,0 +1,14 @@
+[PROFILE] dl_pyronet2d_3ch_27d         | Params=0.4316M | Lat(B=1)=1.24ms | FPS(B=32)=6973.3 | VRAM=58.8MB
+[PROFILE] dl_analyserpyropp_3ch_27d    | Params=0.4396M | Lat(B=1)=1.36ms | FPS(B=32)=7016.7 | VRAM=58.8MB
+[PROFILE] dl_res_rcnn_3ch_imgonly      | Params=2.4241M | Lat(B=1)=1.90ms | FPS(B=32)=3218.6 | VRAM=63.9MB
+[PROFILE] dl_resnet18_3ch_27d          | Params=11.2564M | Lat(B=1)=2.65ms | FPS(B=32)=5371.3 | VRAM=100.8MB
+[PROFILE] dl_cnn_bilstm_3ch_27d        | Params=0.1180M | Lat(B=1)=1.37ms | FPS(B=32)=22499.7 | VRAM=64.4MB
+[PROFILE] dl_mfn_mamba_3ch_27d         | Params=0.0978M | Lat(B=1)=1.87ms | FPS(B=32)=17053.5 | VRAM=51.4MB
+[PROFILE] dl_tm_v3_3ch_27d             | Params=0.4328M | Lat(B=1)=5.82ms | FPS(B=32)=5412.3 | VRAM=178.2MB
+[PROFILE] tm_v4c_asym_bimodal          | Params=0.4546M | Lat(B=1)=6.99ms | FPS(B=32)=4540.4 | VRAM=178.3MB
+[PROFILE] tm_v4d_asym_bimodal_orth     | Params=0.4546M | Lat(B=1)=7.04ms | FPS(B=32)=4535.2 | VRAM=178.3MB
+[PROFILE] tm_v5a_pths_zla              | Params=0.4597M | Lat(B=1)=7.39ms | FPS(B=32)=4327.0 | VRAM=178.6MB
+[PROFILE] tm_v5b_pcqds                 | Params=0.4598M | Lat(B=1)=7.39ms | FPS(B=32)=4308.1 | VRAM=178.6MB
+[PROFILE] tm_v5c_dpc_paap              | Params=0.4668M | Lat(B=1)=9.09ms | FPS(B=32)=3493.9 | VRAM=177.9MB
+[PROFILE] tm_v5d_b2dcsm                | Params=0.1902M | Lat(B=1)=7.72ms | FPS(B=32)=4085.6 | VRAM=177.6MB
+[PROFILE] tm_v5e_full                  | Params=0.1902M | Lat(B=1)=8.00ms | FPS(B=32)=4056.5 | VRAM=177.6MB

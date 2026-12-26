@@ -1,0 +1,3 @@
+suite,total_fold_jsons,verified_csvs,max_ap_recompute_diff_pct,max_f1_recompute_diff,max_mae_recompute_diff_unit
+msu_deep_v5,259,259,0.0,0.0,1.1368683772161603e-13
+aalto_deep_v5,116,116,0.0,0.0,1.4210854715202004e-14

@@ -1,0 +1,11 @@
+=== [Stage M4 Unit-Test & Zero-Leakage Verification Suite for Thermal-Mamba V5] ===
+[PASS 1/6] Pre-registered zero-leakage split audits verified (uses_test_truth=False, cross_split_history=0).
+[PASS 2/6] Active test-corruption perturbation test: 0.0 drift on train/val features, scaler, and PC-QDS anchors.
+[PASS 3/6] DPC-Stem s_uv routing verified on real data (MSU localized=100.0%, Aalto full-plate=0.0%, 256 tokens).
+[PASS 4/6] tm_v5a_pths_zla    | params=0.4597M | use_ddc=False | B=1 vs B=32 diff < 1e-5
+[PASS 4/6] tm_v5b_pcqds       | params=0.4598M | use_ddc=False | B=1 vs B=32 diff < 1e-5
+[PASS 4/6] tm_v5c_dpc_paap    | params=0.4668M | use_ddc=False | B=1 vs B=32 diff < 1e-5
+[PASS 4/6] tm_v5d_b2dcsm      | params=0.1902M | use_ddc=False | B=1 vs B=32 diff < 1e-5
+[PASS 4/6] tm_v5e_full        | params=0.1902M | use_ddc=True  | B=1 vs B=32 diff < 1e-5
+[PASS 6/6] End-to-end DDC+SG-VC smoke run, .pt reload (prob_diff=0.00e+00, size_diff=0.00e+00) & float64 verifier (AP_diff=0.00e+00) PASSED!
+=== [ALL STAGE M4 UNIT TESTS & ZERO-LEAKAGE ASSERTIONS PASSED (0 ERRORS)] ===
