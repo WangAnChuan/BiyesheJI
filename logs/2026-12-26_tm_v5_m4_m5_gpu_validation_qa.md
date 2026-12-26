@@ -47,3 +47,20 @@
    - 单帧案例按 V5e 优势筛选，属说明性案例；
    - S4 剖面（3 种子多数投票）：V5e 检出 13/17（低于 ResNet-18 的 16/17），但孔径误差 12.0 µm 远低于 ResNet-18 43.5 µm 与 V4d 143.7 µm；
    - PAAP 注意力 α(u,v) 在多个样本上峰值落在熔池外围或背景，不能作为定位证据，图中已标注“仅供诊断”。
+
+
+---
+
+## 六、PAAP 机理释义、五模型同口径 Grad-CAM 热力对比与 16 µm/pixel 真实物方比例孔隙截面重绘（同日追加）
+1. **用户追问**：① `PAAP` 是什么意思？② 如何与基线模型做同口径热力图/注意力对比？③ 孔径识别差异仍不够直观，要求重绘得尽可能真实。
+2. **核心澄清与技术方案**：
+   - **`PAAP` 含义与局限**：`Phase-Anchored Spatial Attention Second-Order Pooling`（相变锚定空间注意力二阶池化），利用 `1630 °C` 固液相变掩膜引导聚合一阶均值与二阶温度离散度；因外部基线模型无 `PAAP` 层，单画 `PAAP` 无法与基线形成同口径横向对比。
+   - **五模型同口径空间特征归因热力图（`Grad-CAM / LayerCAM`）**：从服务器 `ResNet-18`、`CNN-BiLSTM`、`PyroNet-2D`、`TM-V4d`、`TM-V5e` 共 `135` 份真实测试折权重（`9` 案例 × `5` 模型 × `3` 随机种子，CPU/GPU 预测概率逐一校验最大偏差 `<= 9.28e-5`）统一提取末层二维空间特征对缺陷分类输出的梯度归因热力图（在 GAP 卷积模型上严格等价于经典 `Grad-CAM`，在序列/注意力模型上为逐位置 `LayerCAM`，`TM-V5e` 经 `DPC-Stem` 精确逆仿射变换投影回原图 `200×201` 坐标系）。
+   - **真实物方标尺（`16.0 µm/pixel`）XCT 孔隙截面与零挑样全集排布**：核实原始文献（Marshall et al., 2016）Stratonics 双波长高温计物方空间分辨率为 **`16.0 µm/pixel`**（`96×96 px = 1.536×1.536 mm` 局部真实视场，配 `500 µm` 标尺与 `250 µm` 网格），将 Nikon XT H225 XCT 配准等效孔径按 `1:1` 物方几何比例渲染为暗腔孔截面，以**红色斜线环标示欠估缺失危险区（`ΔD < 0`）**、**蓝色斜线环标示过估虚大膨胀区（`ΔD > 0`）**；同时新增 `S4_Buf1L` 在线监测段**全部 `17/17` 颗真实孔隙零挑样 `1:1` 截面矩阵与误差轨迹**。
+3. **更新产出物**（均含 `300 DPI PNG + Vector PDF + SVG` 并通过逐图视觉 QA）：
+   - `docs/03_experiments/m5_audit_pack/render_v5_qualitative_results.py`
+   - `docs/03_experiments/m5_audit_pack/figures_qualitative_v5/FigQual_1_MultiBaseline_GradCAM_Comparison.*`
+   - `docs/03_experiments/m5_audit_pack/figures_qualitative_v5/FigQual_2_Realistic_PoreSize_Physical_Comparison.*`
+   - `docs/03_experiments/m5_audit_pack/figures_qualitative_v5/FigQual_3_FullWall_CScan_and_All17Pores_Lineup.*`
+   - `docs/03_experiments/m5_audit_pack/figures_qualitative_v5/FigQual_4_Aalto_LPBF_OT_ObjectBoxes_Comparison.*`
+   - `docs/03_experiments/m5_audit_pack/figures_qualitative_v5/msu_s4buf1l_spatial_cscan_3seed_oof.csv` 与 `qualitative_9cases_5models_verified_ledger.csv`
