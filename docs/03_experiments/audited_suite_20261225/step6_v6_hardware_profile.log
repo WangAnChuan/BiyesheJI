@@ -1,0 +1,15 @@
+[PROFILE] dl_pyronet2d_3ch_27d         | Params=0.4316M | Lat(B=1)=1.24ms | FPS(B=32)=6944.1 | VRAM=58.8MB
+[PROFILE] dl_analyserpyropp_3ch_27d    | Params=0.4396M | Lat(B=1)=1.40ms | FPS(B=32)=6991.3 | VRAM=58.8MB
+[PROFILE] dl_res_rcnn_3ch_imgonly      | Params=2.4241M | Lat(B=1)=1.83ms | FPS(B=32)=3211.1 | VRAM=63.9MB
+[PROFILE] dl_resnet18_3ch_27d          | Params=11.2564M | Lat(B=1)=2.53ms | FPS(B=32)=5331.8 | VRAM=100.8MB
+[PROFILE] dl_cnn_bilstm_3ch_27d        | Params=0.1180M | Lat(B=1)=1.39ms | FPS(B=32)=22826.6 | VRAM=64.4MB
+[PROFILE] dl_mfn_mamba_3ch_27d         | Params=0.0978M | Lat(B=1)=1.86ms | FPS(B=32)=17045.6 | VRAM=51.4MB
+[PROFILE] dl_tm_v3_3ch_27d             | Params=0.4328M | Lat(B=1)=5.99ms | FPS(B=32)=5668.4 | VRAM=178.2MB
+[PROFILE] tm_v4c_asym_bimodal          | Params=0.4546M | Lat(B=1)=6.73ms | FPS(B=32)=4798.7 | VRAM=178.3MB
+[PROFILE] tm_v4d_asym_bimodal_orth     | Params=0.4546M | Lat(B=1)=6.67ms | FPS(B=32)=4886.2 | VRAM=178.3MB
+[PROFILE] tm_v5e_full                  | Params=0.1902M | Lat(B=1)=7.34ms | FPS(B=32)=4304.3 | VRAM=177.6MB
+[PROFILE] tm_v6_full                   | Params=0.9007M | Lat(B=1)=7.23ms | FPS(B=32)=4296.4 | VRAM=181.0MB
+[PROFILE] tm_v6_wo_ood_gate            | Params=0.9007M | Lat(B=1)=6.80ms | FPS(B=32)=4636.0 | VRAM=181.0MB
+[PROFILE] tm_v6_wo_peak_pyr            | Params=0.7840M | Lat(B=1)=6.80ms | FPS(B=32)=4586.9 | VRAM=180.5MB
+[PROFILE] tm_v6_wo_wide_csm            | Params=0.6282M | Lat(B=1)=9.11ms | FPS(B=32)=3539.6 | VRAM=179.0MB
+[PROFILE] tm_v6_wo_lmb_ddc             | Params=0.9005M | Lat(B=1)=7.17ms | FPS(B=32)=4086.4 | VRAM=181.0MB

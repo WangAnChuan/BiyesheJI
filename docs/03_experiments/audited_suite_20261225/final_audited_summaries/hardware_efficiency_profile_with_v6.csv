@@ -1,0 +1,16 @@
+model,family,params_m,latency_b1_ms,fps_b32,peak_vram_b1_mb,lens_150ms_realtime_margin_x,speedup_vs_tm_v4d_x,speedup_vs_tm_v5e_x,device
+dl_pyronet2d_3ch_27d,Step3 Baseline / V3 / V4,0.4316,1.24,6944.1,58.81,120.9,5.38,5.92,NVIDIA GeForce RTX 3090
+dl_analyserpyropp_3ch_27d,Step3 Baseline / V3 / V4,0.4396,1.402,6991.3,58.84,107.0,4.76,5.24,NVIDIA GeForce RTX 3090
+dl_res_rcnn_3ch_imgonly,Step3 Baseline / V3 / V4,2.4241,1.833,3211.1,63.89,81.8,3.64,4.0,NVIDIA GeForce RTX 3090
+dl_resnet18_3ch_27d,Step3 Baseline / V3 / V4,11.2564,2.532,5331.8,100.75,59.2,2.63,2.9,NVIDIA GeForce RTX 3090
+dl_cnn_bilstm_3ch_27d,Step3 Baseline / V3 / V4,0.118,1.387,22826.6,64.4,108.1,4.81,5.29,NVIDIA GeForce RTX 3090
+dl_mfn_mamba_3ch_27d,Step3 Baseline / V3 / V4,0.0978,1.865,17045.6,51.44,80.4,3.58,3.94,NVIDIA GeForce RTX 3090
+dl_tm_v3_3ch_27d,Step3 Baseline / V3 / V4,0.4328,5.987,5668.4,178.22,25.1,1.11,1.23,NVIDIA GeForce RTX 3090
+tm_v4c_asym_bimodal,Step3 Baseline / V3 / V4,0.4546,6.728,4798.7,178.31,22.3,0.99,1.09,NVIDIA GeForce RTX 3090
+tm_v4d_asym_bimodal_orth,Step3 Baseline / V3 / V4,0.4546,6.669,4886.2,178.31,22.5,1.0,1.1,NVIDIA GeForce RTX 3090
+tm_v5e_full,Thermal-Mamba V5,0.1902,7.34,4304.3,177.62,20.4,0.91,1.0,NVIDIA GeForce RTX 3090
+tm_v6_full,Thermal-Mamba V6,0.9007,7.227,4296.4,181.02,20.8,0.92,1.02,NVIDIA GeForce RTX 3090
+tm_v6_wo_ood_gate,Thermal-Mamba V6,0.9007,6.795,4636.0,181.02,22.1,0.98,1.08,NVIDIA GeForce RTX 3090
+tm_v6_wo_peak_pyr,Thermal-Mamba V6,0.784,6.799,4586.9,180.52,22.1,0.98,1.08,NVIDIA GeForce RTX 3090
+tm_v6_wo_wide_csm,Thermal-Mamba V6,0.6282,9.105,3539.6,178.99,16.5,0.73,0.81,NVIDIA GeForce RTX 3090
+tm_v6_wo_lmb_ddc,Thermal-Mamba V6,0.9005,7.169,4086.4,181.02,20.9,0.93,1.02,NVIDIA GeForce RTX 3090

@@ -36,7 +36,7 @@ import pandas as pd
 import torch
 from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold, StratifiedShuffleSplit
 
-SUITE_ROOT = Path("/root/autodl-tmp/audited_suite_20261225")
+SUITE_ROOT = Path(os.environ.get("AUDITED_SUITE_ROOT", "/root/autodl-tmp/audited_suite_20261225"))
 CACHE_DIR = SUITE_ROOT / "caches"
 META_DIR = SUITE_ROOT / "metadata"
 
@@ -48,7 +48,13 @@ PART_NPZ = Path("/root/autodl-tmp/fresh_reproduction_20261128/forensic_benchmark
 AALTO_ORIG = Path("/root/autodl-tmp/supplementary_datasets/aalto_lpbf_ot/original/Original Images and manual labels")
 AALTO_CROP_ZIP = Path("/root/autodl-tmp/supplementary_datasets/aalto_lpbf_ot/zenodo_14996806/Croped Defects and Classification.zip")
 AALTO_CACHE_SRC = Path("/root/autodl-tmp/aalto_lpbf_benchmark/aalto_ot_pb_cache_128.pt")
-AALTO_TAB_SRC = Path("/root/autodl-tmp/aalto_lpbf_benchmark/aalto_tabular_27d.csv")
+_default_aalto_tab = CACHE_DIR / "aalto_tabular_27d.csv"
+AALTO_TAB_SRC = Path(
+    os.environ.get(
+        "AALTO_TAB_SRC",
+        str(_default_aalto_tab if _default_aalto_tab.exists() else "/root/autodl-tmp/aalto_lpbf_benchmark/aalto_tabular_27d.csv"),
+    )
+)
 
 MP_DIR = Path("/root/autodl-tmp/supplementary_datasets/meltpoolnet")
 
