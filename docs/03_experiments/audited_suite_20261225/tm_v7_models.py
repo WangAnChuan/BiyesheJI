@@ -907,8 +907,8 @@ class ThermalMambaV7Loss(nn.Module):
             return (w_norm * (huber_lin + 0.35 * huber_log)).mean()
 
         # Exact HL-Gauss Gaussian-smoothed categorical target over physical bin centers
-        centers = model.reg_head.bin_centers.unsqueeze(0)  # (1, M)
-        sigma = torch.clamp(model.reg_head.hl_sigma, min=1e-3)
+        centers = model.reg_head.bin_centers.to(true_sizes.device).unsqueeze(0)  # (1, M)
+        sigma = torch.clamp(model.reg_head.hl_sigma.to(true_sizes.device), min=1e-3)
         dist_sq = (centers - true_sizes.unsqueeze(-1)).pow(2)
         q_target = F.softmax(-dist_sq / (2.0 * sigma * sigma), dim=-1)
         log_p = F.log_softmax(hl_logits, dim=-1)

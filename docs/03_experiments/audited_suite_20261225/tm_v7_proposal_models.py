@@ -327,16 +327,16 @@ class ProposalBoundedSizingHead(nn.Module):
                 nn.GELU(),
                 nn.Linear(64, 1),
             )
-            self.register_buffer("bin_centers", torch.linspace(0.02, 1.20, num_bins))
-            self.register_buffer("hl_sigma", torch.tensor(0.05, dtype=torch.float32))
+            self.register_buffer("_bin_centers", torch.linspace(0.02, 1.20, num_bins))
+            self.register_buffer("_hl_sigma", torch.tensor(0.05, dtype=torch.float32))
 
     @property
-    def bin_centers_ref(self) -> torch.Tensor:
-        return self.inner.bin_centers if self.inner is not None else self.bin_centers
+    def bin_centers(self) -> torch.Tensor:
+        return self.inner.bin_centers if self.inner is not None else self._bin_centers
 
     @property
-    def hl_sigma_ref(self) -> torch.Tensor:
-        return self.inner.hl_sigma if self.inner is not None else self.hl_sigma
+    def hl_sigma(self) -> torch.Tensor:
+        return self.inner.hl_sigma if self.inner is not None else self._hl_sigma
 
     def fit_train_only(self, tr_pos_sizes: np.ndarray) -> np.ndarray:
         if self.inner is not None:
@@ -519,7 +519,7 @@ class ThermalMambaV7Proposal(nn.Module):
             "pi_tr": round(pi_tr, 5),
             "train_prior_logit": round(prior_l, 5),
             "hl_bins_min_max": [round(float(bins_np[0]), 4), round(float(bins_np[-1]), 4)],
-            "hl_sigma": round(float(self.reg_head.hl_sigma_ref.item()), 5) if self.use_hl_gauss else 0.0,
+            "hl_sigma": round(float(self.reg_head.hl_sigma.item()), 5) if self.use_hl_gauss else 0.0,
         }
 
     def encode_visual(self, x: torch.Tensor) -> torch.Tensor:
@@ -605,9 +605,8 @@ class ThermalMambaV7Proposal(nn.Module):
 
 # Make `ThermalMambaV7Loss` seamlessly read `model.reg_head.bin_centers` / `hl_sigma` on ProposalBoundedSizingHead
 def _patch_proposal_reg_attrs(mdl: ThermalMambaV7Proposal) -> ThermalMambaV7Proposal:
-    if mdl.reg_head.inner is not None:
-        mdl.reg_head.bin_centers = mdl.reg_head.inner.bin_centers
-        mdl.reg_head.hl_sigma = mdl.reg_head.inner.hl_sigma
+    # `ProposalBoundedSizingHead` exposes dynamic @property `bin_centers` / `hl_sigma`
+    # delegating to `self.inner` so `.to(device)` never leaves stale CPU references.
     return mdl
 
 

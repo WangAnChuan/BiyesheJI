@@ -707,18 +707,22 @@ def profile_hardware_with_v7(dev: torch.device, out_path: Path) -> pd.DataFrame:
     rows = []
     for mname, fam in to_prof:
         torch.cuda.empty_cache()
-        if fam == "step3":
-            mdl, _, _, _ = build_step3_model_and_loss(mname, "msu")
-            fam_lbl = "Step3 Baseline / V3 / V4"
-        elif fam == "v5":
-            mdl, _, _ = build_v5_model_and_loss(mname, "msu")
-            fam_lbl = "Thermal-Mamba V5"
-        elif fam == "v6":
-            mdl, _, _ = build_v6_model_and_loss(mname, "msu")
-            fam_lbl = "Thermal-Mamba V6"
-        else:
-            mdl, _, _ = build_v7_model_and_loss(mname, "msu")
-            fam_lbl = "Thermal-Mamba V7 Candidate"
+        try:
+            if fam == "step3":
+                mdl, _, _, _ = build_step3_model_and_loss(mname, "msu")
+                fam_lbl = "Step3 Baseline / V3 / V4"
+            elif fam == "v5":
+                mdl, _, _ = build_v5_model_and_loss(mname, "msu")
+                fam_lbl = "Thermal-Mamba V5"
+            elif fam == "v6":
+                mdl, _, _ = build_v6_model_and_loss(mname, "msu")
+                fam_lbl = "Thermal-Mamba V6"
+            else:
+                mdl, _, _ = build_v7_model_and_loss(mname, "msu")
+                fam_lbl = "Thermal-Mamba V7 Candidate"
+        except AssertionError as exc:
+            print(f"[PROFILE-SKIP] {mname}: {exc}")
+            continue
         mdl = mdl.to(dev).eval()
         pm = sum(p.numel() for p in mdl.parameters()) / 1e6
 
