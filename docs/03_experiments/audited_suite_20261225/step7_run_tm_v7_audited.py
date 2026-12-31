@@ -6,11 +6,12 @@ Thermal-Mamba V7 Candidate Tournament, Subtractive Ablation, Hardware Profiler,
 Lossless Float64 Verification & Paired Nonparametric Statistical Testing.
 
 Supports Two Clean Execution Modes on GPU Server (`/root/autodl-tmp/audited_suite_20261225/`):
-  1. `--mode tournament` (Fast ~15-25 min Seed-0 shoot-out across all 4 distinct candidates:
-     `v7a_thermodual_vssd`, `v7b_freq_vssd_qmf`, `v7c_mambaout_tabm`, `v7d_vssd_sam`
-     on key generalization protocols, or all protocols on Seed 0).
+  1. `--mode tournament` (Fast ~15-25 min Seed-0 shoot-out across all 7 candidates:
+     `v7a_thermodual_vssd`, `v7b_freq_vssd_qmf`, `v7c_mambaout_tabm`, `v7d_vssd_sam`,
+     `v7e_multiscale_vssd_sam`, `v7p_proposal_bissd`, `v7p_proposal_bimamba`).
   2. `--mode full` (3-seed `0, 1000, 2000` full matrix for the selected winner + 4 clean
-     subtractive ablations `v7_wo_ibn`, `v7_wo_ple_tabm`, `v7_wo_mod_balance`, `v7_wo_hl_gauss`).
+     subtractive ablations `v7_wo_peak_pool`, `v7_wo_asym_tabm`, `v7_wo_mod_balance`, `v7_wo_hl_gauss`
+     or the 4 Proposal Page-5 ablations `v7p_wo_phase_ch`, `v7p_wo_bimamba`, `v7p_wo_dual_gate`, `v7p_wo_bounded_head`).
 
 Zero-Leakage Guarantee (100% Identical Protocol to V3/V4/V5/V6 & Baselines):
   - Frozen caches & audited splits (`splits_msu_audited.npz`, `splits_aalto_audited.npz`)

@@ -40,13 +40,13 @@
 ### Stage 1A：7 候选极速初筛“硬骨头淘汰赛”（必跑，~15–20 分钟，63 次，4–6 分片）
 - **命令**：`bash launch_v7_tournament.sh fast_gate 4`（显存宽裕可开 `6` 分片，约 12 分钟）
 - **参战 7 模型（Seed 0）**：
-  1. `v7p_proposal_bissd`（`2.50M`，**开题脉络旗舰**，精确 Mamba-2 `BiSSD` + `SAM`）
-  2. `v7p_proposal_bimamba`（`2.02M`，**开题字面原生 CUDA `mamba_ssm` BiMamba** + `SAM`）
-  3. `v7a_thermodual_vssd`（`2.91M`，第一性原理基准 `IBN-ConvNeXt + 8×8 NC-SSD + PLE-TabM + HL-Gauss`）
-  4. `v7b_freq_vssd_qmf`（`2.92M`，频域相位归一化 `PPNorm` + `QMF` 不确定性动态融合）
-  5. `v7c_mambaout_tabm`（`2.79M`，纯门控大核卷积 `MambaOut` 对照挑战者）
-  6. `v7d_vssd_sam`（`2.91M`，`v7a` + `SAM` 平坦极小值优化）
-  7. `v7e_multiscale_vssd_sam`（`3.25M`，`16×16 + 8×8` 双尺度 `NC-SSD` + 物理引导交叉注意力 + `SAM`）
+  1. `v7p_proposal_bissd`（`2.49M`，**开题脉络旗舰（已修根因）**，`16×16` 暗场安全双分支 SE + 二维正交行列双向 `BiSSD` + `19D+稀疏8D` 双通路门控 + 有界平滑尾部 `HL-Gauss` + `SAM`）
+  2. `v7p_proposal_bimamba`（`2.12M`，**开题字面原生 CUDA `mamba_ssm` BiMamba** + `SAM`）
+  3. `v7d_vssd_sam`（`3.16M`，**第一性原理旗舰（已修根因）**，`16×16` 暗场安全 ConvNeXt + `NC-SSD` + `[Mean, SpatialMax]` + `19D+稀疏8D PLE-TabM` + 有界平滑尾部 `HL-Gauss` + `SAM`）
+  4. `v7a_thermodual_vssd`（`3.16M`，`v7d` 的无 `SAM` AdamW 基准对照）
+  5. `v7b_freq_vssd_qmf`（`3.16M`，带底噪保护频域相位归一化 `NoiseGuardedFreqNorm` + `QMF` 不确定性动态融合）
+  6. `v7c_mambaout_tabm`（`3.04M`，纯门控大核卷积 `MambaOut` 对照挑战者 + `SAM`）
+  7. `v7e_multiscale_vssd_sam`（`3.24M`，`32×32 + 16×16` 双尺度 `NC-SSD` + 物理引导交叉注意力 + `SAM`）
 - **初筛协议（最能拉开差距的 2 大核心战场）**：
   - `MSU S4`（6 折）：检验建造前推检测（目标 `PoolAP ≥ 88%`, `F1 ≥ 0.85`）与无偏计量（目标 `PosMAE ≤ 9 µm`）；
   - `Aalto A3_LOBO3F`（3 折）：检验跨未见构件泛化（目标 `MeanAP ≥ 60%`, `PoolAP ≥ 55%`, `F1 ≥ 0.60`, `PosMAE ≤ 65`）。
@@ -80,7 +80,7 @@
        - `v7p_wo_dual_gate`（去双通路物理门控，退回普通拼接）
        - `v7p_wo_bounded_head`（去 `[0.02, 1.20] mm` 物理有界头，退回无界 ReLU）
      - 若 `<WINNER>` 属于纯第一性原理线（`v7a–v7e`），自动运行 4 项核心支柱消融：
-       - `v7_wo_ibn` / `v7_wo_ple_tabm` / `v7_wo_mod_balance` / `v7_wo_hl_gauss`
+       - `v7_wo_peak_pool` / `v7_wo_asym_tabm` / `v7_wo_mod_balance` / `v7_wo_hl_gauss`
   4. **自动执行全量 `float64` 无损复算校验 + 精确配对非参数检验**（对比 `TM-V6 / V5e / V4d / V3`、`CNN-BiLSTM`、`ResNet-18`、`PyroNet-2D`、`RF-27D`、`XGB-27D`）。
 
 ---
